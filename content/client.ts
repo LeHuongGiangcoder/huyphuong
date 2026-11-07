@@ -378,6 +378,11 @@ export const skyBridge = {
 export const romanticSky = {
   background: "romantic-sky",
   halo: "lantern-halo",
+  /**
+   * Nhân tốc độ bay của mọi đèn (1 = đúng bộ kit). Chỉ đổi vận tốc bay lên,
+   * không đổi nhịp chao — đèn vẫn giữ chênh lệch xa/gần với nhau.
+   */
+  speedScale: 1.6,
   /** Lặp ngoài khung: đèn ra khỏi -26% thì vào lại ở 126% */
   wrap: { top: -0.26, bottom: 1.26 },
   lanterns: [
@@ -407,6 +412,7 @@ export const romanticSky = {
 } satisfies {
   background: BackgroundName;
   halo: ElementName | null;
+  speedScale: number;
   wrap: { top: number; bottom: number };
   lanterns: {
     id: string;

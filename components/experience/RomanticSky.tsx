@@ -74,7 +74,7 @@ export function RomanticSky() {
       const time = media.matches ? 0 : t;
       for (const { s, el, float } of lanterns) {
         const a = (time * TAU) / s.period + s.phase;
-        const ny = R.wrap.top + mod(s.y - R.wrap.top - s.speed * time, span);
+        const ny = R.wrap.top + mod(s.y - R.wrap.top - s.speed * R.speedScale * time, span);
         place(
           el,
           float,
