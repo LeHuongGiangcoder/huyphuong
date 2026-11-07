@@ -459,8 +459,30 @@ body[data-locked="true"] {
   /* Mép trên dưới của ảnh nền tan vào màu nền tông — hai section kề nhau
      nối qua một dải đêm thay vì một đường cắt */
   .fade-edges-y {
-    -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
-    mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(
+      transparent,
+      rgb(0 0 0 / 0.12) 6%,
+      rgb(0 0 0 / 0.4) 12%,
+      rgb(0 0 0 / 0.75) 18%,
+      #000 26%,
+      #000 74%,
+      rgb(0 0 0 / 0.75) 82%,
+      rgb(0 0 0 / 0.4) 88%,
+      rgb(0 0 0 / 0.12) 94%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      transparent,
+      rgb(0 0 0 / 0.12) 6%,
+      rgb(0 0 0 / 0.4) 12%,
+      rgb(0 0 0 / 0.75) 18%,
+      #000 26%,
+      #000 74%,
+      rgb(0 0 0 / 0.75) 82%,
+      rgb(0 0 0 / 0.4) 88%,
+      rgb(0 0 0 / 0.12) 94%,
+      transparent
+    );
   }
 
   /* ------------------------------------------------------------

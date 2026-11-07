@@ -111,6 +111,11 @@ export type SectionDesign = {
    * một wrapper chung bên ngoài vẽ — dùng cho hai section nằm trong `skyBridge`.
    */
   transparent?: boolean;
+  /**
+   * Cảnh động vẽ thay cho ảnh nền — hiện có "romanticSky": trời đèn và mây
+   * watercolor trôi (bộ Romantic Lantern & Cloud, xem `romanticSky`).
+   */
+  scene?: "romanticSky";
   /** Dải ngăn cưỡi lên đường nối với section phía trên. */
   divider?: DividerName | null;
   decor?: DecorPlacement[];
@@ -160,13 +165,8 @@ export const design: Record<SectionId, SectionDesign> = {
     wash: "up",
     decor: [{ name: "temple-line", at: "bottom-0 inset-x-0 w-full", sizes: "100vw" }],
   },
-  thankYou: {
-    anchor: "thank-you",
-    tone: "night",
-    background: "sky-lanterns-dusk",
-    overlay: 0,
-    immersive: true,
-  },
+  /* Màn cuối: trời đèn bay chậm, mây trôi — nền do `romanticSky` vẽ */
+  thankYou: { anchor: "thank-you", tone: "night", scene: "romanticSky" },
   gallery: { anchor: "gallery", tone: "night" },
 };
 
@@ -361,6 +361,81 @@ export const skyBridge = {
     blur: number;
     body: [number, number, number, number];
   }[];
+};
+
+/**
+ * Trời đèn của màn cuối (bộ Romantic Lantern & Cloud Kit). Đèn tự bay lên
+ * theo thời gian, không theo cuộn; mây trôi nhấp nhô quanh chỗ của nó.
+ *
+ * Toạ độ là tâm phần THÂN, tính theo khung 941 × 1672 của tranh nền — khung
+ * này cao đúng một màn hình. `w` là bề rộng thân / bề rộng khung. `speed` là
+ * phần chiều cao khung đi được mỗi giây. `body` là [trái, trên, phải, dưới]
+ * của thân trong canvas PNG — để bề rộng là của thân, không phải khoảng trong suốt.
+ *
+ * `opacity` ở đây là chiều sâu của chính bộ kit (đèn xa nhạt hơn đèn gần), do
+ * người thiết kế bộ kit đặt — không phải làm mờ hoạ tiết.
+ */
+export const romanticSky = {
+  background: "romantic-sky",
+  halo: "lantern-halo",
+  /** Lặp ngoài khung: đèn ra khỏi -26% thì vào lại ở 126% */
+  wrap: { top: -0.26, bottom: 1.26 },
+  lanterns: [
+    { id: "far-right", name: "romantic-lantern-far", x: 0.85, y: 0.51, w: 0.055, speed: 0.0018, sway: 1, period: 15, phase: 0.8, opacity: 0.38, blur: 0.6 },
+    { id: "far-left", name: "romantic-lantern-far", x: 0.26, y: 0.55, w: 0.04, speed: 0.0016, sway: 1, period: 16, phase: 3.4, opacity: 0.3, blur: 0.7 },
+    { id: "far-low-right", name: "romantic-lantern-far", x: 0.81, y: 0.72, w: 0.045, speed: 0.0017, sway: 1, period: 17, phase: 2.9, opacity: 0.35, blur: 0.65 },
+    { id: "right-edge", name: "romantic-lantern-mid", x: 0.96, y: 0.27, w: 0.145, speed: 0.0046, sway: 2, period: 12, phase: 1.2, opacity: 0.83, blur: 0.4 },
+    { id: "left-edge", name: "romantic-lantern-mid", x: 0.035, y: 0.415, w: 0.125, speed: 0.0042, sway: 2, period: 11.5, phase: 2.4, opacity: 0.82, blur: 0.4 },
+    { id: "mid-center", name: "romantic-lantern-mid", x: 0.6, y: 0.59, w: 0.145, speed: 0.004, sway: 2.5, period: 13, phase: 1.8, opacity: 0.85, blur: 0.4 },
+    { id: "low-left", name: "romantic-lantern-mid", x: 0.14, y: 0.67, w: 0.07, speed: 0.0032, sway: 1.5, period: 14, phase: 4.1, opacity: 0.66, blur: 0.5 },
+    { id: "low-center", name: "romantic-lantern-mid", x: 0.36, y: 0.755, w: 0.065, speed: 0.003, sway: 1.5, period: 14.5, phase: 5.1, opacity: 0.78, blur: 0.45 },
+    { id: "bottom-right", name: "romantic-lantern-mid", x: 0.69, y: 0.845, w: 0.065, speed: 0.0033, sway: 1.5, period: 15.5, phase: 2.1, opacity: 0.72, blur: 0.5 },
+    { id: "hero", name: "romantic-lantern-hero", x: 0.51, y: 0.16, w: 0.29, speed: 0.0055, sway: 3, period: 10, phase: 0, opacity: 0.98, blur: 0.3 },
+  ],
+  clouds: [
+    { id: "main-cloud", name: "romantic-cloud-main", x: 0.56, y: 0.21, w: 0.65, ax: 12, ay: 4, periodX: 26, periodY: 19, phase: 0, opacity: 0.38, blur: 0.45 },
+    { id: "wisp-cloud", name: "romantic-cloud-wisp", x: 0.7, y: 0.29, w: 0.72, ax: 16, ay: 5, periodX: 34, periodY: 23, phase: 1.9, opacity: 0.3, blur: 0.8 },
+  ],
+  /** Khung thân trong canvas PNG, đo ở alpha > 32 (đèn) / > 8 (mây) */
+  body: {
+    "romantic-lantern-hero": [230, 126, 978, 1095],
+    "romantic-lantern-mid": [299, 183, 1002, 1038],
+    "romantic-lantern-far": [494, 420, 759, 726],
+    "romantic-cloud-main": [66, 38, 1719, 855],
+    "romantic-cloud-wisp": [49, 79, 2139, 646],
+  },
+} satisfies {
+  background: BackgroundName;
+  halo: ElementName | null;
+  wrap: { top: number; bottom: number };
+  lanterns: {
+    id: string;
+    name: ElementName;
+    x: number;
+    y: number;
+    w: number;
+    speed: number;
+    sway: number;
+    period: number;
+    phase: number;
+    opacity: number;
+    blur: number;
+  }[];
+  clouds: {
+    id: string;
+    name: ElementName;
+    x: number;
+    y: number;
+    w: number;
+    ax: number;
+    ay: number;
+    periodX: number;
+    periodY: number;
+    phase: number;
+    opacity: number;
+    blur: number;
+  }[];
+  body: Partial<Record<ElementName, [number, number, number, number]>>;
 };
 
 /**

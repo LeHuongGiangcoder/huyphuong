@@ -5,8 +5,7 @@ import { agenda } from "@/content/client";
 
 /**
  * "The Celebration": trình tự buổi tiệc. Giờ in to màu nhấn, bên dưới là tên
- * phần và một câu nghiêng — đọc như một tờ chương trình in tay. Hàng chùa vẽ
- * nét ở đáy section nằm trong `design.agenda.decor`.
+ * phần và một câu nghiêng — đọc như một tờ chương trình in tay.
  */
 export function Agenda() {
   return (
@@ -14,8 +13,6 @@ export function Agenda() {
       section="agenda"
       width="prose"
       labelledBy="agenda-title"
-      /* Chừa chỗ cho hàng chùa vẽ nét ở đáy (ảnh cao ~42% bề ngang) */
-      className="pb-[min(46vw,20rem)]"
     >
       <SectionHead title={agenda.title} titleId="agenda-title" subtitle={agenda.subtitle} />
 

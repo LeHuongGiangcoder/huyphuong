@@ -1,0 +1,19 @@
+*{box-sizing:border-box}
+body{margin:0;background:#18121c;color:#eadbc3;font-family:Georgia,'Times New Roman',serif}
+.romantic-demo{width:min(100%,440px,calc((100svh - 68px)*941/1672));margin:10px auto 0}
+.romantic-scene{position:relative;isolation:isolate;aspect-ratio:941/1672;overflow:clip;background:#2b202e}
+.romantic-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}
+.romantic-cloud-layer,.romantic-lantern-layer{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.romantic-cloud-layer{z-index:1}
+.romantic-lantern-layer{z-index:2}
+.romantic-sprite{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:var(--aspect);opacity:var(--opacity);transform:translate(-50%,-50%);pointer-events:none}
+.romantic-float{position:absolute;inset:0;transform-origin:50% 70%}
+.romantic-art{position:absolute;display:block;max-width:none;filter:blur(var(--blur,.3px))}
+.romantic-glow{position:absolute;width:180%;height:180%;left:-40%;top:-40%;opacity:.78}
+.romantic-tools{min-height:48px;display:flex;align-items:center;justify-content:center;gap:7px;font:10px Arial,sans-serif;flex-wrap:wrap}
+.romantic-tools button{border:1px solid #78634d;border-radius:30px;padding:7px 10px;background:transparent;color:#dfc8a7;font:10px Arial,sans-serif;cursor:pointer}
+.romantic-tools button:disabled{opacity:.45;cursor:default}
+.romantic-tools button:focus-visible{outline:2px solid #e7cf9e;outline-offset:3px}
+.romantic-tools span{color:#a5927c;min-width:28px;text-align:center}
+@supports not (overflow:clip){.romantic-scene{overflow:hidden}}
+@media(prefers-reduced-motion:reduce){.romantic-art{filter:none}}

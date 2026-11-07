@@ -14,6 +14,7 @@ export const assets = {
   backgrounds: {
     "lantern-closeup": { src: "/brand/backgrounds/lantern-closeup.jpg", width: 941, height: 1672 },
     "lantern-clouds": { src: "/brand/backgrounds/lantern-clouds.jpg", width: 941, height: 1672 },
+    "romantic-sky": { src: "/brand/backgrounds/romantic-sky.png", width: 941, height: 1672 },
     "sky-lanterns-dusk": { src: "/brand/backgrounds/sky-lanterns-dusk.jpg", width: 941, height: 1672 },
     "sky-lanterns-violet": { src: "/brand/backgrounds/sky-lanterns-violet.jpg", width: 941, height: 1672 },
     "sky-night-clouds": { src: "/brand/backgrounds/sky-night-clouds.jpg", width: 941, height: 1672 },
@@ -32,6 +33,11 @@ export const assets = {
     "lantern-paper": { src: "/brand/elements/lantern-paper.png", width: 1086, height: 1448 },
     "lanterns-line": { src: "/brand/elements/lanterns-line.png", width: 700, height: 696 },
     "rings-line": { src: "/brand/elements/rings-line.png", width: 600, height: 570 },
+    "romantic-cloud-main": { src: "/brand/elements/romantic-cloud-main.png", width: 1774, height: 887 },
+    "romantic-cloud-wisp": { src: "/brand/elements/romantic-cloud-wisp.png", width: 2172, height: 724 },
+    "romantic-lantern-far": { src: "/brand/elements/romantic-lantern-far.png", width: 1312, height: 1199 },
+    "romantic-lantern-hero": { src: "/brand/elements/romantic-lantern-hero.png", width: 1196, height: 1315 },
+    "romantic-lantern-mid": { src: "/brand/elements/romantic-lantern-mid.png", width: 1295, height: 1214 },
     "temple-line": { src: "/brand/elements/temple-line.png", width: 1400, height: 582 },
   },
 
