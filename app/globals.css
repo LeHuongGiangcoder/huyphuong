@@ -288,6 +288,18 @@ body[data-locked="true"] {
     );
   }
 
+  /* Kéo tranh trời watercolor (vốn ngả hồng) về tím chàm của cả site, để
+     hero nối liền các section bên dưới. Chỉ chỉnh tranh trời, không đụng
+     chùa và đèn — vàng của chúng vẫn giữ nguyên. */
+  .sky-grade-night {
+    filter: saturate(0.78) hue-rotate(-16deg) brightness(0.8);
+  }
+
+  /* Dải phủ ở đáy một cảnh, tan dần về màu nền tông */
+  .dissolve-bottom {
+    background-image: linear-gradient(transparent, var(--t-section-bg) 92%);
+  }
+
   /* Quầng sáng quanh đèn lớn khi được thắp */
   .lantern-halo {
     border-radius: 50%;

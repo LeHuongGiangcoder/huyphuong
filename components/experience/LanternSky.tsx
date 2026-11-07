@@ -339,7 +339,7 @@ export function LanternSky() {
     <div ref={rootRef} aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <div ref={skyRef} className="absolute inset-0 will-change-transform">
         {/* eslint-disable-next-line @next/next/no-img-element -- ảnh nền đã tối ưu sẵn ở 1080×1920 */}
-        <img src={S.assets.sky} alt="" className="absolute inset-0 size-full object-cover" />
+        <img src={S.assets.sky} alt="" className="sky-grade-night absolute inset-0 size-full object-cover" />
         <div ref={horizonRef} className="night-horizon absolute -inset-x-[20%] top-[52%] -bottom-[20%] opacity-0" />
       </div>
       <canvas ref={canvasRef} className="absolute inset-0 size-full" />
@@ -353,6 +353,9 @@ export function LanternSky() {
           className="fade-bottom absolute -bottom-[0.7%] left-[calc(50%-min(55%,55svh))] w-[min(110%,110svh)] opacity-0"
         />
       </div>
+      {/* Đáy cảnh tan vào màu đêm của tông — cuộn xuống không thấy đường cắt
+          giữa trời tím của hero và nền đêm của section sau */}
+      <div className="dissolve-bottom absolute inset-x-0 bottom-0 h-[26%]" />
     </div>
   );
 }
