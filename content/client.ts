@@ -591,12 +591,12 @@ export const dresscode = {
   swatchShape: "/dresscode-swatch.png",
   /** Để mảng rỗng thì phần bảng màu tự ẩn. Tên hiện dưới từng ô màu. */
   swatches: [
-    { name: "Nâu sữa", hex: "#705e4f" },
-    { name: "Vàng nghệ", hex: "#6b523b" },
-    { name: "Xanh lam khói", hex: "#5b5d76" },
-    { name: "Bạc", hex: "#747277" },
-    { name: "Hồng đất", hex: "#614851" },
-    { name: "Vàng rêu", hex: "#60544b" },
+    { name: "Nâu sữa", hex: "#b98f68" },
+    { name: "Vàng nghệ", hex: "#dc9a2c" },
+    { name: "Xanh lam khói", hex: "#6f86bd" },
+    { name: "Bạc", hex: "#b5b3c0" },
+    { name: "Hồng đất", hex: "#c4707f" },
+    { name: "Vàng rêu", hex: "#a3a04a" },
   ],
 };
 

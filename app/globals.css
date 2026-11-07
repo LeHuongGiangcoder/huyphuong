@@ -312,6 +312,17 @@ body[data-locked="true"] {
   }
 
   /* Mép dưới ảnh hoà vào nền thay vì cắt cứng */
+  /* Vùng tối mềm sau một khối chữ đặt giữa tranh động — đèn bay ngang
+     qua sau chữ thì chữ vẫn đọc được. Màu là màu nền tông, mép tan hẳn. */
+  .scrim-radial {
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--t-section-bg) 62%, transparent),
+      color-mix(in srgb, var(--t-section-bg) 34%, transparent) 55%,
+      transparent
+    );
+  }
+
   /* Mép trên tan vào màu nền tông — cảnh nối với section phía trước */
   .fade-top {
     -webkit-mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.5) 6%, #000 14%);
