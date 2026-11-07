@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 import { Decor } from "./Decor";
+import { RomanticSky } from "@/components/experience/RomanticSky";
 import { design, type SectionId } from "@/content/client";
 import { background as resolveBackground, divider as resolveDivider, texture as resolveTexture } from "@/lib/assets";
 
@@ -63,7 +64,9 @@ export function SectionWrapper({
         <div aria-hidden className={`absolute inset-0 -z-30 wash-${spec.wash}`} />
       ) : null}
 
-      {background && spec.backgroundFit === "top" && background.width && background.height ? (
+      {spec.scene === "romanticSky" ? (
+        <RomanticSky />
+      ) : background && spec.backgroundFit === "top" && background.width && background.height ? (
         /* Ảnh rộng bằng màn hình, đúng tỉ lệ, neo đầu section, trôi cùng chữ */
         <div aria-hidden className="absolute inset-0 -z-20 overflow-clip">
           <Image
