@@ -348,39 +348,46 @@ body[data-locked="true"] {
      Component trong components/ui/Heading.tsx dùng đúng các class này, nên
      section chỉ cần chọn vai trò (tiêu đề, giờ, câu dẫn…), không chọn font.
 
-       type-title     tiêu đề section          "The Wedding Day"
-       type-subtitle  dòng phụ dưới tiêu đề    "a day to remember"
-       type-kicker    nhãn nhỏ in hoa          "Trân trọng kính mời"
-       type-numeral   số: ngày, giờ            "05:00 PM"
-       type-heading   tiêu đề một mục          "Lời ngỏ"
-       type-lead      câu nghiêng dẫn chuyện   "Huy ngỏ lời yêu Phương…"
-       type-note      ghi chú nhỏ, mờ hơn
-       type-script    chữ viết tay
-       type-names     tên cô dâu chú rể
+       type-title     tiêu đề section — một bậc   "NGÀY TRỌNG ĐẠI"
+       type-subtitle  dòng phụ dưới tiêu đề       "một ngày để nhớ mãi"
+       type-kicker    nhãn nhỏ in hoa             "ĐỊA ĐIỂM"
+       type-numeral   số: ngày, giờ               "20.12.2026"
+       type-heading   tiêu đề một mục             "Lời ngỏ"
+       type-lead      câu nghiêng dẫn chuyện      "Huy ngỏ lời yêu Phương…"
+       type-note      ghi chú nhỏ, mờ hơn         địa chỉ, hạn trả lời
+       type-script    chữ viết tay                chữ ký
+       type-names     tên cô dâu chú rể           hero
+
+     Không dùng in hoa nhỏ (small-caps) ở bất kỳ đâu: font không có bộ
+     small-caps thật, trình duyệt tự thu nhỏ chữ hoa nên nét mảnh lệch nhau
+     và chữ đầu từ to vống lên.
 
      `type-vi` đổi họ chữ sang Old Standard cho chữ có dấu: Bentham không
      có ơ ư ạ…ỹ, để nó tự rơi về font khác là một chữ hai kiểu nét.
      Heading tự gắn class này (lib/typography.ts) — không cần nhớ.
      ============================================================ */
 
+  /* Mọi tiêu đề section đều là đúng class này — không biến thể, không ghi đè
+     cỡ. In hoa toàn bộ thay vì in hoa nhỏ: in hoa nhỏ làm chữ đầu mỗi từ to
+     hơn hẳn phần còn lại, nhìn thành "chữ to chữ nhỏ". */
   .type-title {
-    font-family: var(--t-font-display);
-    font-size: var(--t-text-h2);
-    line-height: var(--t-leading-h2);
-    letter-spacing: var(--t-tracking-h2);
-    font-variant-caps: small-caps;
+    font-family: var(--t-font-body);
+    font-size: var(--t-text-title);
+    line-height: var(--t-leading-title);
+    letter-spacing: var(--t-tracking-title);
+    text-transform: uppercase;
     font-weight: var(--t-weight-display);
     color: var(--t-section-accent);
     text-wrap: balance;
   }
 
+  /* Dòng phụ dưới tiêu đề: nghiêng, nhỏ, nhạt — đứng sau tiêu đề một bậc rõ ràng */
   .type-subtitle {
-    font-family: var(--t-font-display);
-    font-size: var(--t-text-h4);
-    line-height: var(--t-leading-h4);
-    letter-spacing: 0.04em;
-    font-variant-caps: small-caps;
-    color: var(--t-section-accent);
+    font-family: var(--t-font-body);
+    font-size: var(--t-text-body);
+    line-height: var(--t-leading-body);
+    font-style: italic;
+    color: var(--t-section-muted);
   }
 
   .type-kicker {
@@ -398,7 +405,6 @@ body[data-locked="true"] {
     font-family: var(--t-font-body);
     font-size: var(--t-text-h3);
     line-height: var(--t-leading-h3);
-    font-variant-caps: small-caps;
     font-variant-numeric: lining-nums;
     color: var(--t-section-accent);
   }
@@ -441,34 +447,9 @@ body[data-locked="true"] {
     color: var(--t-section-fg);
   }
 
-  /* Tiêu đề nghiêng như lời mời viết tay — "Will You Join Us?" */
-  .type-italic {
-    font-family: var(--t-font-body);
-    font-style: italic;
-    font-variant-caps: normal;
-    letter-spacing: 0;
-  }
-
   /* Đứng cuối để thắng các vai trò ở trên khi cùng gắn lên một phần tử */
   .type-vi {
     font-family: var(--t-font-body);
-  }
-
-  /* Link chữ in hoa nhỏ — "View location", "Thêm vào lịch" */
-  .link-quiet {
-    font-family: var(--t-font-display);
-    font-variant-caps: small-caps;
-    letter-spacing: 0.06em;
-    color: var(--t-section-accent);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.3em;
-    text-decoration-color: var(--t-section-line);
-    transition: text-decoration-color var(--t-duration-fast) var(--t-ease);
-  }
-
-  .link-quiet:hover {
-    text-decoration-color: currentColor;
   }
 
   /* ------------------------------------------------------------
@@ -482,6 +463,71 @@ body[data-locked="true"] {
     mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
   }
 
+  /* ------------------------------------------------------------
+     Một bầu trời chung cho hai section liền nhau (SkyBridge).
+
+     Wrapper là lưới một cột, hai hàng: hàng 1 section trên, hàng 2 section
+     dưới. Các lớp nền và lớp đèn là anh em của hai section (không nằm trong
+     section nào), nên đường nối giữa hai hàng không bao giờ là mép cắt — chỉ
+     mép ngoài của wrapper cắt artwork.
+
+       tranh trên   hàng 1, phủ quá đường nối một dải blend, luôn đục
+       tranh dưới   hàng 2, bắt đầu trước đường nối một dải blend, alpha 0 → 1
+                    qua 2×blend; chỉ tranh dưới fade, không fade cả hai xuống đen
+       bầu trời     hàng 2, khung toạ độ của đèn, mép trên = đường nối
+     ------------------------------------------------------------ */
+  .sky-bridge {
+    --sky-blend: clamp(88px, 32vw, 160px);
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sky-bridge > section:nth-of-type(1) {
+    grid-area: 1 / 1;
+  }
+  .sky-bridge > section:nth-of-type(2) {
+    grid-area: 2 / 1;
+  }
+  .sky-bridge-upper,
+  .sky-bridge-lower,
+  .sky-bridge-sky {
+    position: relative;
+    pointer-events: none;
+  }
+  .sky-bridge-upper {
+    grid-area: 1 / 1;
+    z-index: -2;
+    margin-bottom: calc(-1 * var(--sky-blend) - 1px);
+    /* Mép trên tan vào màu đêm của section phía trước */
+    -webkit-mask-image: linear-gradient(transparent, #000 12%);
+    mask-image: linear-gradient(transparent, #000 12%);
+  }
+  .sky-bridge-lower {
+    grid-area: 2 / 1;
+    z-index: -2;
+    margin-top: calc(-1 * var(--sky-blend));
+    overflow: clip;
+  }
+  .sky-bridge-lower > img {
+    --sky-fade: linear-gradient(
+      transparent 0,
+      rgb(0 0 0 / 0.15625) calc(var(--sky-blend) * 0.5),
+      rgb(0 0 0 / 0.5) var(--sky-blend),
+      rgb(0 0 0 / 0.84375) calc(var(--sky-blend) * 1.5),
+      #000 calc(var(--sky-blend) * 2),
+      #000 72%,
+      transparent 100%
+    );
+    -webkit-mask-image: var(--sky-fade);
+    mask-image: var(--sky-fade);
+  }
+  .sky-bridge-sky {
+    grid-area: 2 / 1;
+    z-index: -1;
+  }
+
   /* Trời chuyển dần từ đêm xuống tím ấm (`wash: "down"`) hoặc ngược lại */
   .wash-down {
     background-image: linear-gradient(var(--t-section-bg) 10%, var(--t-color-plum));
@@ -491,17 +537,26 @@ body[data-locked="true"] {
     background-image: linear-gradient(var(--t-color-plum), var(--t-section-bg) 90%);
   }
 
-  /* Chấm màu như nét màu nước — bảng màu trang phục */
-  .swatch-watercolor {
-    border-radius: 47% 53% 51% 49% / 52% 46% 54% 48%;
-    /* Phẳng ở giữa, đậm dần ra mép như vệt màu nước khô — không bóng sáng */
-    background: radial-gradient(
-      circle at 50% 50%,
-      color-mix(in srgb, var(--swatch) 92%, white) 0%,
-      var(--swatch) 62%,
-      color-mix(in srgb, var(--swatch) 82%, black) 100%
-    );
-    filter: blur(0.8px);
+  /* Ô màu theo dáng một hình vẽ — bảng màu trang phục.
+     Hình (`--swatch-shape`) làm khuôn qua mask nên ô mang đúng mã `--swatch`;
+     lớp ::after phủ lại chính hình đó, bỏ màu, hoà soft-light để giữ vân màu
+     nước và đốm sáng mà không kéo lệch sắc. */
+  .swatch-shape {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--swatch);
+    -webkit-mask: var(--swatch-shape) center / contain no-repeat;
+    mask: var(--swatch-shape) center / contain no-repeat;
+  }
+  .swatch-shape::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--swatch-shape) center / contain no-repeat;
+    /* Hạ sáng để vân xoay quanh xám 50% — soft-light giữ nguyên màu ở xám
+       giữa, nên phần lớn thân ô mang đúng mã, chỉ đốm lửa và nếp giấy lệch. */
+    filter: grayscale(1) brightness(0.72);
+    mix-blend-mode: soft-light;
   }
 
   /* ------------------------------------------------------------

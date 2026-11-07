@@ -1,5 +1,6 @@
 import { ExperienceProvider } from "@/components/experience/ExperienceProvider";
 import { GuestProvider } from "@/components/experience/GuestProvider";
+import { SkyBridge } from "@/components/experience/SkyBridge";
 import { Agenda } from "@/components/sections/Agenda";
 import { Dresscode } from "@/components/sections/Dresscode";
 import { Gallery } from "@/components/sections/Gallery";
@@ -11,7 +12,7 @@ import { ThankYou } from "@/components/sections/ThankYou";
 import { WeddingInfo } from "@/components/sections/WeddingInfo";
 import { Motion } from "@/components/ui/Motion";
 import { MusicToggle } from "@/components/ui/MusicToggle";
-import { sections, type SectionId } from "@/content/client";
+import { sections, skyBridge, type SectionId } from "@/content/client";
 
 /**
  * Mỗi section một entry. Thêm section mới thì khai tên trong `SectionId`
@@ -50,8 +51,19 @@ export default function Page() {
 
         <main>
           {/* Thứ tự render đúng theo mảng `sections` trong content/client.ts */}
-          {flow.map((id) => {
+          {flow.map((id, i) => {
             const Section = SECTIONS[id];
+            // Cặp `skyBridge` đứng liền nhau thì chung một bầu trời: bọc cả hai
+            if (id === skyBridge.upper && flow[i + 1] === skyBridge.lower) {
+              const Lower = SECTIONS[skyBridge.lower];
+              return (
+                <SkyBridge key={id}>
+                  <Section />
+                  <Lower />
+                </SkyBridge>
+              );
+            }
+            if (id === skyBridge.lower && flow[i - 1] === skyBridge.upper) return null;
             return <Section key={id} />;
           })}
         </main>

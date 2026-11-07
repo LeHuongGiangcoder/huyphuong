@@ -226,13 +226,32 @@ export function LanternSky() {
             sparks.push({
               x: hx,
               y: hy,
-              vx: -Math.sin(head) * (8 + Math.random() * 18) + (Math.random() - 0.5) * 14,
-              vy: 6 + Math.random() * 16,
+              vx: -Math.sin(head) * (3 + Math.random() * 7) + (Math.random() - 0.5) * 6,
+              vy: 2 + Math.random() * 6,
               born: now,
-              life: 900 + Math.random() * 1300,
+              life: 1800 + Math.random() * 2200,
               size: (0.8 + Math.random() * 1.8) * Math.max(1, k * 2),
             });
           }
+        }
+      }
+
+      // Vẽ xong rồi vòm vẫn rắc kim tuyến: mỗi hạt rời ra từ một điểm ngẫu nhiên
+      // trên vòm rồi rơi xuống, cùng kiểu với lúc đầu sao đang vẽ
+      if (settled && now - lastSpark > 45 && !reduced.matches) {
+        lastSpark = now;
+        const count = 1 + (Math.random() < 0.5 ? 1 : 0);
+        for (let i = 0; i < count; i++) {
+          const a = from + (to - from) * (0.08 + Math.random() * 0.84);
+          sparks.push({
+            x: cx + Math.cos(a) * r,
+            y: cy + Math.sin(a) * r,
+            vx: -Math.sin(a) * (2 + Math.random() * 5) + (Math.random() - 0.5) * 5,
+            vy: 2 + Math.random() * 6,
+            born: now,
+            life: 1800 + Math.random() * 2200,
+            size: (0.8 + Math.random() * 1.8) * Math.max(1, k * 2),
+          });
         }
       }
 
@@ -246,7 +265,7 @@ export function LanternSky() {
         }
         const sec = (now - s.born) / 1000;
         const x = s.x + s.vx * sec;
-        const y = s.y + s.vy * sec + 14 * sec * sec;
+        const y = s.y + s.vy * sec + 3 * sec * sec;
         const twinkle = 0.6 + 0.4 * Math.sin(now / 70 + i);
         ctx.fillStyle = `rgba(255, 240, 210, ${(1 - age) * twinkle})`;
         ctx.beginPath();

@@ -125,6 +125,12 @@ export const typeScale = {
   h1: { size: "clamp(2.75rem, 12vw, 4.75rem)", line: "1", tracking: "-0.01em" },
   /** Tiêu đề section — Bentham in hoa nhỏ, cần to hơn serif thường mới đủ dáng */
   h2: { size: "clamp(2.125rem, 9vw, 3.25rem)", line: "1.08", tracking: "0.01em" },
+  /**
+   * Tiêu đề section — MỘT bậc duy nhất cho mọi section. In hoa toàn bộ, giãn
+   * chữ, nên chữ nào cũng cao bằng nhau; cỡ vừa đủ để tiêu đề dài nhất
+   * ("Chương trình tiệc cưới") gọn trong hai dòng trên điện thoại.
+   */
+  title: { size: "clamp(1.5rem, 6.4vw, 2.25rem)", line: "1.3", tracking: "0.1em" },
   h3: { size: "clamp(1.375rem, 3.2vw, 2rem)", line: "1.18", tracking: "0em" },
   h4: { size: "clamp(1.125rem, 2.2vw, 1.375rem)", line: "1.3", tracking: "0em" },
   /* Old Standard có x-height thấp — các bậc thân bài nhích lên một chút so

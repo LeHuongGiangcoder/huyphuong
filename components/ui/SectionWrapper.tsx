@@ -51,7 +51,8 @@ export function SectionWrapper({
       data-tone={spec.tone}
       aria-labelledby={labelledBy}
       className={[
-        "relative isolate overflow-x-clip bg-tone-bg text-tone-fg",
+        /* `transparent`: nền do wrapper chung bên ngoài vẽ (SkyBridge) */
+        `relative isolate overflow-x-clip text-tone-fg ${spec.transparent ? "" : "bg-tone-bg"}`,
         flush ? "" : "py-section",
         className,
       ]

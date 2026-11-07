@@ -89,11 +89,9 @@ export function Rsvp() {
       /* Chừa chỗ cho hàng chùa vẽ nét ở đáy (ảnh cao ~42% bề ngang) */
       className="pb-[min(46vw,20rem)]"
     >
-      {/* Tiêu đề RSVP nghiêng như lời mời viết tay — `type-italic` */}
       <SectionHead
         title={personalized && guest ? `${rsvp.greeting} ${guest.name}` : rsvp.title}
         titleId="rsvp-title"
-        titleClassName="type-italic"
       />
 
       <Reveal>
@@ -145,24 +143,33 @@ export function Rsvp() {
             {attending === "yes" ? (
               <fieldset className="flex flex-col gap-tight">
                 <FieldLabel as="legend">{fields.guests.label}</FieldLabel>
-                {/* Một hàng chip số thay cho năm dòng radio — gọn trên điện thoại */}
-                <div className="flex flex-wrap gap-tight">
-                  {Array.from({ length: fields.guests.max }, (_, i) => i + 1).map((n) => (
-                    <label key={n} className="cursor-pointer">
-                      <input
-                        type="radio"
-                        name="guests"
-                        value={String(n)}
-                        checked={guests === n}
-                        onChange={() => setGuests(n)}
-                        aria-label={`${n} người`}
-                        className="peer sr-only"
-                      />
-                      <span className="glass flex size-tap items-center justify-center rounded-btn type-numeral text-h4 transition-colors duration-200 peer-checked:border-tone-accent peer-checked:bg-tone-accent/25 peer-focus-visible:outline-2 peer-focus-visible:outline-tone-accent">
-                        {n}
-                      </span>
-                    </label>
-                  ))}
+                {/* Bộ đếm − số + : một con số, hai nút tăng giảm trong khoảng 1…max */}
+                <div className="flex items-center gap-stack">
+                  <button
+                    type="button"
+                    onClick={() => setGuests((n) => Math.max(1, n - 1))}
+                    disabled={guests <= 1}
+                    aria-label="Bớt một người"
+                    className="glass flex size-tap items-center justify-center rounded-btn text-h4 leading-none hover:border-tone-accent focus-visible:outline-2 focus-visible:outline-tone-accent disabled:cursor-not-allowed disabled:text-tone-muted"
+                  >
+                    −
+                  </button>
+                  <output
+                    aria-live="polite"
+                    aria-label={`${guests} người`}
+                    className="min-w-[2ch] text-center type-numeral text-h3 text-tone-accent"
+                  >
+                    {guests}
+                  </output>
+                  <button
+                    type="button"
+                    onClick={() => setGuests((n) => Math.min(fields.guests.max, n + 1))}
+                    disabled={guests >= fields.guests.max}
+                    aria-label="Thêm một người"
+                    className="glass flex size-tap items-center justify-center rounded-btn text-h4 leading-none hover:border-tone-accent focus-visible:outline-2 focus-visible:outline-tone-accent disabled:cursor-not-allowed disabled:text-tone-muted"
+                  >
+                    +
+                  </button>
                 </div>
               </fieldset>
             ) : null}

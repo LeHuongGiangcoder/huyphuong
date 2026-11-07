@@ -106,6 +106,11 @@ export type SectionDesign = {
   wash?: "down" | "up";
   /** Vân giấy lặp kín nền. */
   texture?: TextureName | null;
+  /**
+   * Section không tự vẽ nền (không màu tông, không ảnh): nền và hoạ tiết do
+   * một wrapper chung bên ngoài vẽ — dùng cho hai section nằm trong `skyBridge`.
+   */
+  transparent?: boolean;
   /** Dải ngăn cưỡi lên đường nối với section phía trên. */
   divider?: DividerName | null;
   decor?: DecorPlacement[];
@@ -129,36 +134,24 @@ export const design: Record<SectionId, SectionDesign> = {
     riêng, đứng yên khi chữ cuộn qua, rồi tan qua dải đêm sang tranh kế tiếp.
     Đèn lớn → chuyện tình dưới trời đèn → trời mây → tím dần → bình minh tím ấm.
   */
-  weddingInfo: {
-    anchor: "wedding-info",
-    tone: "night",
-    background: "lantern-closeup",
-    overlay: 0,
-    immersive: true,
-  },
-  /* Section dài hơn một màn hình: tranh trôi cùng chữ thay vì đứng yên, để
-     dòng thời gian luôn nằm dưới chùm đèn chứ không trôi đè lên chúng */
-  loveStory: {
-    anchor: "love-story",
-    tone: "night",
-    background: "sky-lanterns-violet",
-    backgroundFit: "top",
-    overlay: 0,
-  },
+  /* Ngày trọng đại + chuyện tình chung một bầu trời: hai tranh nền và bốn
+     chiếc đèn bay xuyên đường nối do `skyBridge` vẽ, hai section chỉ còn chữ.
+     Chiếc đèn lớn của ngày trọng đại vẫn là lớp riêng, xem `lanternFlight`. */
+  weddingInfo: { anchor: "wedding-info", tone: "night", transparent: true },
+  loveStory: { anchor: "love-story", tone: "night", transparent: true },
   agenda: {
     anchor: "agenda",
     tone: "night",
     background: "sky-night-clouds",
     overlay: 0,
     immersive: true,
-    decor: [{ name: "temple-line", at: "bottom-0 inset-x-0 w-full", sizes: "100vw" }],
   },
   dresscode: {
     anchor: "dresscode",
     tone: "night",
     wash: "down",
     decor: [
-      { name: "lantern-glow", at: "top-[10%] right-[6%] w-[22%] max-w-[9rem]", sway: true, parallax: 30 },
+      { name: "lantern-glow", at: "top-[2%] right-[6%] w-[22%] max-w-[9rem]", sway: true, parallax: 30 },
     ],
   },
   rsvp: {
@@ -181,8 +174,8 @@ export const design: Record<SectionId, SectionDesign> = {
 
 export const couple = {
   /** Tên hiển thị lớn ở hero và màn mở thiệp */
-  groom: "Huy",
-  bride: "Phương",
+  groom: "Quý Huy",
+  bride: "Hà Phương",
   /** Tên đầy đủ, dùng trong phần thông tin lễ cưới */
   groomFull: "Họ Tên Đầy Đủ Chú Rể",
   brideFull: "Họ Tên Đầy Đủ Cô Dâu",
@@ -221,7 +214,7 @@ export const ceremony = {
   dateShort: "20.12.2026",
   timeLabel: "17:00",
   /** Ngày âm — gia đình tự đọc, không tính tự động. */
-  lunar: "Tức ngày 02 tháng 11 năm Bính Ngọ",
+  lunar: "Tức ngày 12 tháng 11 năm Bính Ngọ",
 };
 
 export const venue = {
@@ -273,6 +266,101 @@ export const coupleVideoInterlude: VideoInterlude = {
   poster: "/videos/couple-lanterns.jpg",
   at: 7800,
   fade: 1400,
+};
+
+/**
+ * Chiếc đèn giấy lớn của "Ngày Trọng Đại" (gói design-kits/Lantern-Wedding-Motion).
+ *
+ * Khi section vào khung nhìn, đèn đứng giữa rồi trôi theo một đường cong nhẹ
+ * sang trái và lên trên, nhường chỗ cho ngày giờ và địa điểm; xong thì lơ lửng.
+ * Toạ độ tính theo phần của bề rộng (x) và chiều cao (y) section, neo vào TÂM
+ * của cả canvas PNG đèn — số âm là có chủ ý: đèn nằm một phần ngoài mép trái.
+ * `to` cũng là vị trí tĩnh khi tắt JS hoặc bật giảm chuyển động.
+ *
+ * Chữ trong section hiện theo `delay` của từng <Reveal>, tính từ lúc đèn bắt
+ * đầu bay chứ không phải lúc cuộn tới.
+ */
+export const lanternFlight = {
+  lantern: "lantern-paper",
+  halo: "lantern-halo",
+  /** Bề rộng đèn, theo phần bề rộng section. Giữ nguyên suốt đường bay. */
+  width: 0.88,
+  from: { x: 0.5, y: 0.45 },
+  via: { x: 0.18, y: 0.24 },
+  to: { x: -0.14, y: 0.12 },
+  /**
+   * Bắt đầu bay khi mép trên section chạm mốc này của khung nhìn (cú pháp
+   * ScrollTrigger). "top 35%" = khách đã cuộn vào section gần 2/3 màn hình.
+   */
+  start: "top 35%",
+  duration: 5200,
+  /* Vào thật êm, trôi đều, dừng rất chậm — đèn thả trôi chứ không phóng đi */
+  ease: "0.45,0,0.2,1",
+  /** Nghiêng tối đa giữa đường bay (độ), hai đầu về 0 */
+  tilt: 1.6,
+  /** Chữ hiện: dịch lên bao nhiêu px, trong bao lâu */
+  reveal: { distance: 14, duration: 1300 },
+  /** Lơ lửng sau khi dừng: một chu kỳ lên-xuống */
+  idle: { duration: 9000, lift: 5, tilt: 0.45 },
+} satisfies {
+  lantern: ElementName;
+  halo: ElementName | null;
+  [key: string]: unknown;
+};
+
+/**
+ * Một bầu trời chung cho hai section liền nhau (gói design-kits/Lantern-CrossSection-Kit).
+ *
+ * Hai section được bọc trong một wrapper: tranh trên phủ quá đường nối một
+ * dải `blend`, tranh dưới bắt đầu trước đường nối một dải `blend` và hiện dần
+ * qua alpha mask — không còn vệt ngang giữa hai tranh. Bốn chiếc đèn nằm ở một
+ * lớp chung bên ngoài cả hai section, trôi lên xuyên đường nối theo cuộn mà
+ * không bị cắt. `blend` = clamp(88px, 32% bề rộng, 160px), ở globals.css.
+ *
+ * Toạ độ đèn (x, y) là tâm phần thân nhìn thấy, theo khung tranh dưới: x theo
+ * bề rộng, y theo chiều cao tranh tính từ đường nối. `w` là bề rộng thân đèn.
+ * `body` là khung thân đèn trong canvas PNG [trái, trên, phải, dưới] (px của
+ * file gốc) — đổi file đèn thì đo lại.
+ *
+ * Cuộn: bắt đầu khi đường nối ở `scroll.start` khung nhìn, xong ở `scroll.end`
+ * (số âm = đường nối đã lên quá mép trên). Khoảng này càng dài, đèn bay càng
+ * chậm theo cuộn; `smoothing` (ms) càng lớn, đèn càng trôi lững thững theo sau.
+ * Mỗi đèn trôi lên `travel` chiều cao tranh và dạt ngang `dx` bề rộng.
+ * `amp`/`period`/`phase`: nhịp lơ lửng riêng (px, giây, rad).
+ */
+export const skyBridge = {
+  upper: "weddingInfo",
+  lower: "loveStory",
+  upperBackground: "lantern-clouds",
+  lowerBackground: "sky-wishes-clean",
+  halo: "lantern-halo",
+  scroll: { start: 0.88, end: -0.1, smoothing: 350 },
+  lanterns: [
+    { name: "lantern-near", x: 0.73, y: 0.33, w: 0.24, travel: 0.34, dx: 0.14, amp: 5, period: 7.2, phase: 0, blur: 0.25, body: [216, 124, 1068, 1112] },
+    { name: "lantern-mid", x: 0.36, y: 0.42, w: 0.12, travel: 0.41, dx: -0.13, amp: 4, period: 9.6, phase: 1.7, blur: 0.35, body: [449, 374, 862, 836] },
+    { name: "lantern-far-a", x: 0.55, y: 0.52, w: 0.06, travel: 0.24, dx: 0.035, amp: 2, period: 12, phase: 3.6, blur: 0.55, body: [394, 331, 901, 873] },
+    { name: "lantern-far-b", x: 0.75, y: 0.6, w: 0.08, travel: 0.31, dx: 0.06, amp: 3, period: 10.8, phase: 2.8, blur: 0.45, body: [452, 360, 885, 843] },
+  ],
+} satisfies {
+  upper: SectionId;
+  lower: SectionId;
+  upperBackground: BackgroundName;
+  lowerBackground: BackgroundName;
+  halo: ElementName | null;
+  scroll: { start: number; end: number; smoothing: number };
+  lanterns: {
+    name: ElementName;
+    x: number;
+    y: number;
+    w: number;
+    travel: number;
+    dx: number;
+    amp: number;
+    period: number;
+    phase: number;
+    blur: number;
+    body: [number, number, number, number];
+  }[];
 };
 
 /**
@@ -397,6 +485,9 @@ export const gallery = {
 
 export const weddingInfo = {
   title: "Ngày Trọng Đại",
+  /** Đi sau giờ trên thiệp: "17:00 · Đón khách" */
+  timeCaption: "Đón khách",
+  venueLabel: "Địa điểm",
   calendarLabel: "Thêm vào lịch",
   /** Hiện khối bố mẹ hai bên (`families`). Bộ thiết kế hiện tại không có khối này. */
   showFamilies: false,
@@ -421,14 +512,16 @@ export const dresscode = {
   title: "Trang Phục",
   subtitle: "thanh lịch & dịu nhẹ",
   note: "Chúng mình rất vui được gặp quý khách trong những gam màu dịu, ấm và thanh lịch.",
-  /** Để mảng rỗng thì phần bảng màu tự ẩn. Tên dùng cho trình đọc màn hình. */
+  /** Hình làm dáng cho từng ô màu (ảnh PNG nền trong, tô lại theo `hex`). */
+  swatchShape: "/dresscode-swatch.png",
+  /** Để mảng rỗng thì phần bảng màu tự ẩn. Tên hiện dưới từng ô màu. */
   swatches: [
-    { name: "Nâu sữa", hex: "#a5825f" },
-    { name: "Vàng nghệ", hex: "#b57b34" },
-    { name: "Xanh lam khói", hex: "#7b86bd" },
-    { name: "Bạc", hex: "#c8c8cc" },
-    { name: "Hồng đất", hex: "#8d5468" },
-    { name: "Vàng rêu", hex: "#8f7b55" },
+    { name: "Nâu sữa", hex: "#705e4f" },
+    { name: "Vàng nghệ", hex: "#6b523b" },
+    { name: "Xanh lam khói", hex: "#5b5d76" },
+    { name: "Bạc", hex: "#747277" },
+    { name: "Hồng đất", hex: "#614851" },
+    { name: "Vàng rêu", hex: "#60544b" },
   ],
 };
 
@@ -491,7 +584,7 @@ export const thankYou = {
     "Cảm ơn quý khách đã cùng chúng mình lưu giữ khoảnh khắc đặc biệt này.",
     "Sự hiện diện của quý khách là món quà ý nghĩa hơn mọi lời nói.",
   ],
-  signature: "Huy & Phương",
+  signature: "Quý Huy & Hà Phương",
 };
 
 /* ------------------------------------------------------------------ NHẠC */
@@ -513,7 +606,7 @@ export const music = {
 export const meta = {
   /** Domain thật của site — dùng để dựng link ảnh OG tuyệt đối. */
   siteUrl: "https://huyphuong.gloweb.site",
-  title: "Huy & Phương — Thiệp cưới",
+  title: "Quý Huy & Hà Phương — Thiệp cưới",
   description:
     "Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi ngày 20.12.2026.",
   /** Ảnh hiện khi dán link lên Zalo / Facebook. */

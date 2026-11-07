@@ -1,0 +1,54 @@
+{
+  "lantern-demo.html": {
+    "bytes": 5132113,
+    "sha256": "e1b9b55916d59437de492c1fdd8f0cdf14bff773bac00a3df6a649b9e444d94b"
+  },
+  "START-HERE.md": {
+    "bytes": 1829,
+    "sha256": "9bf3b5f51e925347f14b17e26cd894432ace3774da2e6591fdbec15f0e76ed96"
+  },
+  "PROMPT-FOR-CODING-TOOL.md": {
+    "bytes": 2630,
+    "sha256": "8c66aa5b51a3ff7f59608e7db45fc247debc07c39226638b3c37b2832e772cfb"
+  },
+  "motion-config.json": {
+    "bytes": 1018,
+    "sha256": "ef9cc4634c316cff23fe568358201cec193db7320238269817c94fafe7fae67d"
+  },
+  "VALIDATION.md": {
+    "bytes": 948,
+    "sha256": "aee503f5cadd5162f9d619bb57a6e18e4230baad8f27000195b525b50de83214"
+  },
+  "ANIMATION-GUIDE.md": {
+    "bytes": 9272,
+    "sha256": "d63159b9c9367c622f9bb344e4f0932b6d95ea72569dace7bbf75333da487b32"
+  },
+  "source/animation.js": {
+    "bytes": 4304,
+    "sha256": "b131a88b9af108a2e09f3aacbc3a9fb92a635c674225ea3bc4936dca1b030fb4"
+  },
+  "source/index.html": {
+    "bytes": 1250,
+    "sha256": "bdbe5e1c84872e418830fc550c10c74bd5f6e9f3ff02d5a5c4407091e1db1192"
+  },
+  "source/styles.css": {
+    "bytes": 2100,
+    "sha256": "c6c041823ecbf7e7caf4a2c10f201c040f8e7838ffed4e60575c03b55590d078"
+  },
+  "assets/background-clean.png": {
+    "bytes": 1556685,
+    "sha256": "86d50c50c9f2da9e6c4306c4355409dbd0b0a5f200719bba54fc4dda882667de"
+  },
+  "assets/lantern-glow.svg": {
+    "bytes": 445,
+    "sha256": "48812f3670518f66a3f38d91326de4a07fd1b267848c5dd9334d7c778b44a519"
+  },
+  "assets/lantern-complete.png": {
+    "bytes": 2286257,
+    "sha256": "375b091535f6234d48d8d84a13df3d555a9592411a472afeff55a75357faa938"
+  },
+  "assets/reference-final.png": {
+    "bytes": 2448727,
+    "sha256": "88a7ac25dcf18813a213cda592da7443e06a0b2cdd5ed440779944fe94beb183"
+  }
+}

@@ -1,3 +1,6 @@
+import { LanternFlight } from "@/components/experience/LanternFlight";
+import { ButtonLink } from "@/components/ui/Button";
+import { Divider } from "@/components/ui/Divider";
 import { Caption, Eyebrow, Heading, Subtitle } from "@/components/ui/Heading";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
@@ -5,11 +8,20 @@ import { ceremony, families, venue, weddingInfo } from "@/content/client";
 import { googleCalendarUrl } from "@/lib/calendar";
 
 /**
- * "The Wedding Day": ngày, giờ, địa điểm.
+ * "Ngày Trọng Đại": thời gian và địa điểm, xếp theo thứ bậc của một tấm thiệp:
  *
- * Khối chữ nằm ở nửa dưới màn hình để chiếc đèn lớn của tranh nền chiếm nửa
- * trên — giống một tấm thiệp in. Khối bố mẹ hai bên chỉ hiện khi
- * `weddingInfo.showFamilies` bật.
+ *   tiêu đề section
+ *   ── KHI NÀO ──  thứ (nhãn) → NGÀY (số lớn nhất trang) → giờ → ngày âm (ghi chú)
+ *   ◆
+ *   ── Ở ĐÂU ──    nhãn → tên nơi tổ chức → loại tiệc (nghiêng) → địa chỉ → nút
+ *
+ * Mỗi khối có đúng một điểm nhìn: ngày cưới ở khối trên, tên nhà hàng ở khối
+ * dưới; mọi thứ còn lại lùi một bậc về cỡ hoặc màu.
+ *
+ * Mở section: chiếc đèn lớn (LanternFlight) đứng giữa màn rồi trôi lên góc
+ * trên bên trái, chữ hiện so le khi đèn đã nhường chỗ. Vì vậy `delay` của các
+ * <Reveal> ở đây tính từ lúc đèn bắt đầu bay (xem `lanternFlight`), và khối chữ
+ * đứng ở nửa dưới màn hình để đèn chiếm nửa trên.
  */
 export function WeddingInfo() {
   return (
@@ -19,33 +31,62 @@ export function WeddingInfo() {
       labelledBy="wedding-info-title"
       className="flex min-h-[100svh] flex-col justify-end"
     >
+      <LanternFlight />
+
       <div className="flex flex-col items-center gap-block text-center">
-        <Reveal className="flex flex-col items-center gap-stack">
+        <Reveal delay={3000}>
           <Heading level="h2" id="wedding-info-title">
             {weddingInfo.title}
           </Heading>
-          <p className="type-numeral text-h1">{ceremony.dateShort}</p>
-          <p className="type-numeral text-h2">
-            {ceremony.weekday} <span aria-hidden>|</span> {ceremony.timeLabel}
-          </p>
         </Reveal>
 
-        <Reveal delay={120} className="flex flex-col items-center gap-tight">
-          <Subtitle>{venue.name}</Subtitle>
-          <Subtitle>{venue.address}</Subtitle>
+        {/* Khi nào */}
+        <Reveal delay={3350} className="flex flex-col items-center gap-tight">
+          <Eyebrow>{ceremony.weekday}</Eyebrow>
+          <p className="type-numeral text-h1">{ceremony.dateShort}</p>
+          <p className="type-numeral text-tone-fg">
+            {ceremony.timeLabel}
+            <span className="type-lead text-tone-muted"> · {weddingInfo.timeCaption}</span>
+          </p>
+          <Caption className="italic">{ceremony.lunar}</Caption>
+        </Reveal>
+
+        <Reveal delay={3700}>
+          <Divider diamond />
+        </Reveal>
+
+        {/* Ở đâu */}
+        <Reveal delay={4000} className="flex flex-col items-center gap-tight">
+          <Eyebrow>{weddingInfo.venueLabel}</Eyebrow>
+          <Heading level="h3" className="type-vi">
+            {venue.name}
+          </Heading>
           <Subtitle>{venue.hall}</Subtitle>
-          <div className="mt-stack flex flex-wrap items-center justify-center gap-stack text-h4">
-            <a href={venue.mapUrl} target="_blank" rel="noreferrer noopener" className="link-quiet">
+          <Caption>{venue.address}</Caption>
+          <div className="mt-stack flex flex-wrap justify-center gap-tight">
+            <ButtonLink
+              href={venue.mapUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              variant="primary"
+              className="min-w-0! px-tight!"
+            >
               {venue.mapLabel}
-            </a>
-            <a href={googleCalendarUrl()} target="_blank" rel="noreferrer noopener" className="link-quiet">
+            </ButtonLink>
+            <ButtonLink
+              href={googleCalendarUrl()}
+              target="_blank"
+              rel="noreferrer noopener"
+              variant="primary"
+              className="min-w-0! px-tight!"
+            >
               {weddingInfo.calendarLabel}
-            </a>
+            </ButtonLink>
           </div>
         </Reveal>
 
         {weddingInfo.showFamilies ? (
-          <Reveal className="flex flex-col items-center gap-block sm:flex-row sm:items-start sm:justify-center">
+          <Reveal delay={4300} className="flex flex-col items-center gap-block sm:flex-row sm:items-start sm:justify-center">
             {families.map((family) => (
               <div key={family.side} className="flex flex-col items-center gap-tight">
                 <Eyebrow>{family.side}</Eyebrow>

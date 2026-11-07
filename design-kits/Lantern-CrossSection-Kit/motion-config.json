@@ -1,0 +1,108 @@
+{
+  "coordinateSystem": "W = shared wrapper width; H1 = actual first section height; H2 = actual second section height; x/y anchor = center of normalized visible painted body",
+  "blendHalfWidth": "clamp(88px, W * 0.32, 160px)",
+  "scrollRange": {
+    "startSeamViewportY": 0.88,
+    "endSeamViewportY": 0.2
+  },
+  "scrollSmoothingMs": 140,
+  "sprites": [
+    {
+      "id": "near",
+      "file": "lantern-near.png",
+      "x": 0.73,
+      "y": 0.25,
+      "w": 0.24,
+      "travel": 0.4,
+      "dx": 0.14,
+      "amp": 5,
+      "period": 7.2,
+      "phase": 0.0,
+      "opacity": 0.94,
+      "blur": 0.25,
+      "canvas": [
+        1295,
+        1215
+      ],
+      "bodyBounds": [
+        216,
+        124,
+        1068,
+        1112
+      ]
+    },
+    {
+      "id": "mid",
+      "file": "lantern-mid.png",
+      "x": 0.36,
+      "y": 0.335,
+      "w": 0.12,
+      "travel": 0.44,
+      "dx": -0.13,
+      "amp": 4,
+      "period": 9.6,
+      "phase": 1.7,
+      "opacity": 0.8,
+      "blur": 0.35,
+      "canvas": [
+        1312,
+        1199
+      ],
+      "bodyBounds": [
+        449,
+        374,
+        862,
+        836
+      ]
+    },
+    {
+      "id": "far-a",
+      "file": "lantern-far-a.png",
+      "x": 0.55,
+      "y": 0.44,
+      "w": 0.06,
+      "travel": 0.22,
+      "dx": 0.035,
+      "amp": 2,
+      "period": 12.0,
+      "phase": 3.6,
+      "opacity": 0.58,
+      "blur": 0.55,
+      "canvas": [
+        1312,
+        1199
+      ],
+      "bodyBounds": [
+        394,
+        331,
+        901,
+        873
+      ]
+    },
+    {
+      "id": "far-b",
+      "file": "lantern-far-b.png",
+      "x": 0.75,
+      "y": 0.52,
+      "w": 0.08,
+      "travel": 0.29,
+      "dx": 0.06,
+      "amp": 3,
+      "period": 10.8,
+      "phase": 2.8,
+      "opacity": 0.65,
+      "blur": 0.45,
+      "canvas": [
+        1312,
+        1199
+      ],
+      "bodyBounds": [
+        452,
+        360,
+        885,
+        843
+      ]
+    }
+  ],
+  "note": "Four lanterns are reillustrated cutouts based on reference, not pixel-identical extractions. PNG transparency margins remain intact; source markup normalizes their painted bounds."
+}

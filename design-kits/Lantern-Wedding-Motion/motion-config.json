@@ -1,0 +1,48 @@
+{
+  "referenceCanvas": {
+    "width": 941,
+    "height": 1672
+  },
+  "lanternAsset": {
+    "width": 1086,
+    "height": 1448,
+    "alpha": true,
+    "sectionWidthRatio": 0.88
+  },
+  "anchor": "center of the whole lantern image canvas, not mouth center",
+  "start": {
+    "x": 0.5,
+    "y": 0.45
+  },
+  "end": {
+    "x": -0.14,
+    "y": 0.12
+  },
+  "bezierControl": {
+    "x": 0.18,
+    "y": 0.24
+  },
+  "flightMs": 2800,
+  "easing": "cubic-bezier(0.37, 0, 0.22, 1)",
+  "textDelaysMs": [
+    1600,
+    1750,
+    1875,
+    2000,
+    2125
+  ],
+  "textMs": 800,
+  "idle": {
+    "durationMs": 7200,
+    "amplitudePx": 5,
+    "rotationDeg": 0.45
+  },
+  "content": {
+    "centerX": 0.55,
+    "centerY": 0.54,
+    "widthRatio": 0.78
+  },
+  "trigger": "IntersectionObserver threshold .4, once, no scroll lock",
+  "reducedMotion": "immediate final state, no idle",
+  "note": "Whole-asset center anchor replaces the earlier mouth-center draft. Final composition is approximate because cropped lantern areas were reconstructed."
+}

@@ -1,0 +1,86 @@
+{
+  "START-HERE.md": {
+    "bytes": 2676,
+    "sha256": "3cbeac1f1aa380d02e24825e12939fedcbe489d5d353f20f192f738a4116dc77"
+  },
+  "PROMPT-FOR-CODING-TOOL.md": {
+    "bytes": 3474,
+    "sha256": "c73bc4b7b97042bce959339aab13d7f8f63d0b7780aea1bd704dffd76b7d0759"
+  },
+  "motion-config.json": {
+    "bytes": 2132,
+    "sha256": "8f3c9ed5e547f46fbb3774842e1ac622c5cc35552efbc9f35740b06b07876f9d"
+  },
+  "VALIDATION.md": {
+    "bytes": 988,
+    "sha256": "dfd8651375baf7afd3051641205124a3b71917b9a1eecae83ada5dd4f61eb71d"
+  },
+  "ANIMATION-GUIDE.md": {
+    "bytes": 12996,
+    "sha256": "f58b553964473f452d079593eed100f029f7bcdbc1dd01c951dc1c916107adc4"
+  },
+  "cross-section-demo.html": {
+    "bytes": 10262052,
+    "sha256": "c3404cd6df7887b84d17f713caa18754dd79d2dcf5d22a7d2f2bb9b27e7317c9"
+  },
+  "source/motion.js": {
+    "bytes": 5509,
+    "sha256": "4e1d5aa4444b6496b37808a1f7f96ed34b3ec557d2ed48d29705de786792cbc4"
+  },
+  "source/markup.html": {
+    "bytes": 3152,
+    "sha256": "9b3c915b4f5a2596cfb796fcf7dd57f5fcb19b44c20c536ab985be64210c88f0"
+  },
+  "source/index.html": {
+    "bytes": 3425,
+    "sha256": "cc55afd82c146eacf67ab62ce5f3c6dc967949fdb03e520346703ba0fd52c157"
+  },
+  "source/styles.css": {
+    "bytes": 4003,
+    "sha256": "e42b1e203162e35d9efbc15837018a04625175b3d4de6054f4f89bfe40fb3627"
+  },
+  "assets/reference-wishes.png": {
+    "bytes": 2231827,
+    "sha256": "f252cc405fce5cf18b65919d7e19d507fa0bc8513d0728caedd9a9935cfa218a"
+  },
+  "assets/lantern-near.png": {
+    "bytes": 1107526,
+    "sha256": "e4a7087dc84b374139461d3d54a008a4352652e1d8a126c98fd6607bd1541754"
+  },
+  "assets/sky-wishes-clean.png": {
+    "bytes": 1637880,
+    "sha256": "ee512ec4192513e34f72b1ae40c612568dcc015389d47d9cdcefb1f7cd299753"
+  },
+  "assets/lantern-far-b.png": {
+    "bytes": 339418,
+    "sha256": "216ff732ff2dcd3d77563fa900dd8919a44684319a386bc1ee0beffab8d245f6"
+  },
+  "assets/lantern-far-a.png": {
+    "bytes": 445757,
+    "sha256": "7bd7cfa3b1c9ea2b382850d1ce5075ba4d06a26837addafdfb5b4e0491ae1dc6"
+  },
+  "assets/reference-seam.png": {
+    "bytes": 169945,
+    "sha256": "fb0486b0ec048bcd89278e52c13f7a1e23d965db9944a50c4d4a940004ef4af9"
+  },
+  "assets/lantern-time-venue.png": {
+    "bytes": 2286257,
+    "sha256": "375b091535f6234d48d8d84a13df3d555a9592411a472afeff55a75357faa938"
+  },
+  "assets/lantern-mid.png": {
+    "bytes": 311561,
+    "sha256": "7c50ea70605a10e95d6046d5ca959338d1f9f978872576806a41caefe8af2852"
+  },
+  "assets/glow.svg": {
+    "bytes": 445,
+    "sha256": "48812f3670518f66a3f38d91326de4a07fd1b267848c5dd9334d7c778b44a519"
+  },
+  "assets/seam-alpha-mask.svg": {
+    "bytes": 500,
+    "sha256": "3cbbc1adefc5e5774ef10873b35625d72fc84fb46e86d524e7a2167e8a7fcbcd"
+  },
+  "assets/sky-time-venue-clean.png": {
+    "bytes": 1556685,
+    "sha256": "86d50c50c9f2da9e6c4306c4355409dbd0b0a5f200719bba54fc4dda882667de"
+  }
+}

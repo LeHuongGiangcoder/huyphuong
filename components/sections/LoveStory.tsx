@@ -36,12 +36,13 @@ function ChapterHead({ chapter, align = "left" }: { chapter: Chapter; align?: "l
 }
 
 /**
- * Chuyện tình — dòng thời gian so le dưới chùm đèn của tranh nền.
+ * Chuyện tình — dòng thời gian so le dưới chùm đèn.
  *
- * Tranh nền (`backgroundFit: "top"` trong design) trôi cùng chữ, nên chỗ
- * trống của tranh luôn nằm đúng chỗ: tiêu đề ở khoảng trời trên cùng, chùm đèn
- * ở giữa không có chữ nào đè lên, dòng thời gian bắt đầu ngay dưới chiếc đèn
- * lớn. Khoảng chừa cho chùm đèn tính theo bề ngang vì ảnh co theo bề ngang.
+ * Nền và bốn chiếc đèn do SkyBridge vẽ (`skyBridge` trong client.ts), chung
+ * một bầu trời với section ngày trọng đại phía trên: tiêu đề ở khoảng trời
+ * trên cùng, chùm đèn trôi lên qua đường nối, dòng thời gian bắt đầu ngay dưới
+ * chùm đèn. Khoảng chừa cho chùm đèn tính theo bề ngang vì khung đèn co theo
+ * bề ngang.
  *
  * Mốc lẻ: chữ trái, hình vẽ sát bên phải. Mốc chẵn: hình vẽ trái, chữ phải.
  * Mốc cuối ("Hôm nay — Lễ cưới") chia hai cột: tiêu đề và nhẫn bên trái,
@@ -54,7 +55,7 @@ export function LoveStory() {
   return (
     <SectionWrapper section="loveStory" width="prose" labelledBy="love-story-title">
       <Reveal className="text-center">
-        <Heading level="h2" id="love-story-title" className="text-h3">
+        <Heading level="h2" id="love-story-title">
           {loveStory.title}
         </Heading>
       </Reveal>
