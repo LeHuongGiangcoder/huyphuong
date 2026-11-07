@@ -101,8 +101,9 @@ export type SectionDesign = {
  * Khung nền để trống hết phần nền — site chạy bằng màu phẳng của theme.
  */
 export const design: Record<SectionId, SectionDesign> = {
-  intro: { anchor: "intro", tone: "dark", background: "/images/intro.jpg", overlay: 0.55 },
-  hero: { anchor: "hero", tone: "light", background: "/images/hero.jpg", overlay: 0.7 },
+  /* Intro + hero là một cảnh đèn trời liên tục — nền do LanternSky vẽ, xem `lanternScene` */
+  intro: { anchor: "intro", tone: "night", background: null },
+  hero: { anchor: "hero", tone: "night", background: null },
   loveStory: { anchor: "love-story", tone: "paper" },
   gallery: { anchor: "gallery", tone: "light" },
   weddingInfo: { anchor: "wedding-info", tone: "dark" },
@@ -171,10 +172,103 @@ export const venue = {
 /* ------------------------------------------------------------------ INTRO */
 
 export const intro = {
-  eyebrow: "Save the Date",
+  eyebrow: "Một đốm sáng, một khởi đầu",
   /** Nút mở thiệp. Chính cú chạm này bật nhạc — xem ExperienceProvider. */
-  cta: "Mở thiệp",
-  note: "Trân trọng kính mời",
+  cta: "Thắp sáng bầu trời",
+  /** Nút bỏ qua video chen giữa */
+  skipVideo: "Bỏ qua",
+  /** Hiện trên nút khi ảnh đèn còn đang tải */
+  loading: "Đang chuẩn bị…",
+  note: "Chạm để thắp sáng bầu trời",
+};
+
+export type VideoInterlude = {
+  src: string;
+  /** Bản 320px, làm nền nhoè quanh video khi điện thoại cầm dọc */
+  ambient: string;
+  poster: string;
+  /** Mốc (ms) video hiện lên — 7800 là lúc đèn lớn vừa bay khỏi màn hình */
+  at: number;
+  /** Thời gian hiện / tan của video */
+  fade: number;
+};
+
+/**
+ * Video hai bạn thả đèn (public/videos/), chen giữa màn mở thiệp và hero.
+ * Tới mốc `at` video hiện dần lên, timeline đứng yên; phát xong thì video tan
+ * đi và cảnh chạy tiếp tới camera, vòm sáng, tên.
+ *
+ * TẠM CẤT, chưa dùng. Bật lại bằng `interlude: coupleVideoInterlude` trong
+ * `lanternScene` bên dưới.
+ */
+export const coupleVideoInterlude: VideoInterlude = {
+  src: "/videos/couple-lanterns.mp4",
+  ambient: "/videos/couple-lanterns-ambient.mp4",
+  poster: "/videos/couple-lanterns.jpg",
+  at: 7800,
+  fade: 1400,
+};
+
+/**
+ * Cảnh đèn trời Chiang Mai cho intro + hero (gói public/chiangmai-motion).
+ * Thời gian tính bằng ms kể từ cú chạm "Thắp sáng bầu trời".
+ */
+export const lanternScene = {
+  seed: 7611,
+  lanternCount: 200,
+  timeline: {
+    /** Giấy đèn ấm dần, từ tối sang sáng */
+    ignite: 2600,
+    /** Màn đêm tan, chùa và các cụm đèn trời bắt đầu hiện */
+    reveal: 1800,
+    /** Đèn lớn bắt đầu bay lên */
+    release: 2800,
+    flightDuration: 5600,
+    /** Camera tiến lại gần tháp */
+    cameraStart: 6400,
+    cameraDuration: 4600,
+    /** Vòm sáng chạy theo hình bán nguyệt qua đỉnh tháp */
+    arcStart: 9800,
+    arcDuration: 2800,
+    /** Tên cô dâu chú rể hiện trên tháp */
+    hero: 12000,
+    /** Màn mở thiệp gỡ hẳn, trang mở khoá cuộn */
+    complete: 13600,
+  },
+  /**
+   * Video chen giữa màn mở thiệp và hero — xem `coupleVideoInterlude` ngay
+   * dưới. Đang TẮT: null = không có video. Bật lại: `interlude: coupleVideoInterlude`.
+   */
+  interlude: null as VideoInterlude | null,
+  camera: {
+    /** Camera dừng khi đỉnh tháp nằm ở độ cao này (% màn hình từ trên xuống) */
+    tipY: 0.62,
+    /** Không zoom ít hơn mức này, kể cả trên desktop */
+    minZoom: 1.15,
+  },
+  /** Đỉnh tháp trong ảnh temple-distant.png, toạ độ 0–1 */
+  templeTip: { x: 0.539, y: 0.03 },
+  arc: {
+    /** Bán kính theo bề rộng / chiều cao màn hình, lấy số nhỏ hơn */
+    radiusW: 0.42,
+    radiusH: 0.32,
+  },
+  /** Tâm và độ toả của các cụm đèn, toạ độ 0–1 */
+  clusters: [
+    { x: 0.13, y: 0.14, sx: 0.17, sy: 0.13 },
+    { x: 0.79, y: 0.21, sx: 0.16, sy: 0.18 },
+    { x: 0.2, y: 0.73, sx: 0.2, sy: 0.14 },
+    { x: 0.83, y: 0.72, sx: 0.16, sy: 0.15 },
+    { x: 0.52, y: 0.87, sx: 0.25, sy: 0.06 },
+  ],
+  assets: {
+    sky: "/chiangmai-motion/assets/sky-watercolor.jpg",
+    temple: "/chiangmai-motion/assets/temple-distant.png",
+    off: "/chiangmai-motion/assets/lantern-off.png",
+    on: "/chiangmai-motion/assets/lantern-on.png",
+    left: "/chiangmai-motion/assets/lantern-lean-left.png",
+    right: "/chiangmai-motion/assets/lantern-lean-right.png",
+  },
 };
 
 /* ------------------------------------------------------------------- HERO */
@@ -367,7 +461,7 @@ export const thankYou = {
 export const music = {
   src: "/audio/music.mp3",
   enabled: true,
-  title: "Tên bài hát — Nghệ sĩ",
+  title: "I See the Light — Mandy Moore & Zachary Levi",
   volume: 0.55,
 };
 

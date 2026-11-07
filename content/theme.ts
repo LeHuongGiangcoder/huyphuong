@@ -35,6 +35,13 @@ export const palette = {
   /** Nền thẻ, khung ảnh */
   surface: "#ffffff",
   line: "#d9cfbd",
+  /** Chiang Mai: trời đêm aubergine, chữ ivory, ánh đèn amber */
+  night: "#130f1e",
+  nightVeil: "#0d0a16",
+  ivory: "#f7ead2",
+  amber: "#f7bb69",
+  ember: "#e89455",
+  mauve: "#c9b8bd",
 } as const;
 
 /**
@@ -67,6 +74,15 @@ export const tones = {
     line: "rgba(251, 247, 240, 0.28)",
     contrast: palette.cream,
   },
+  /** Trời đêm lễ hội đèn — màn mở thiệp và hero */
+  night: {
+    bg: palette.night,
+    fg: palette.ivory,
+    muted: palette.mauve,
+    accent: palette.amber,
+    line: "rgba(247, 234, 210, 0.42)",
+    contrast: palette.ivory,
+  },
 } as const;
 
 export type Tone = keyof typeof tones;
@@ -85,6 +101,8 @@ export const fonts = {
   display: 'var(--ff-display), Georgia, "Times New Roman", serif',
   body: "var(--ff-body), ui-sans-serif, system-ui, sans-serif",
   script: 'var(--ff-script), "Apple Chancery", cursive',
+  /** Tên cô dâu chú rể: serif tương phản cao, kiểu "Serif Aesthetic" */
+  names: 'var(--ff-names), "Didot", "Bodoni 72", Georgia, serif',
 } as const;
 
 /** Thang chữ. Không được dùng size nào ngoài danh sách này. */
@@ -177,6 +195,7 @@ export function themeCssVars(): string {
   push("font-display", fonts.display);
   push("font-body", fonts.body);
   push("font-script", fonts.script);
+  push("font-names", fonts.names);
 
   for (const [key, step] of Object.entries(typeScale)) {
     push(`text-${kebab(key)}`, step.size);

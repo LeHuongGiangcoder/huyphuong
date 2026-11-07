@@ -1,0 +1,57 @@
+{
+  "design": {
+    "width": 1080,
+    "height": 1920
+  },
+  "assets": [
+    {
+      "file": "assets/lantern-lean-left.png",
+      "width": 600,
+      "height": 800,
+      "alpha": true,
+      "bytes": 157296
+    },
+    {
+      "file": "assets/lantern-lean-right.png",
+      "width": 600,
+      "height": 800,
+      "alpha": true,
+      "bytes": 170231
+    },
+    {
+      "file": "assets/lantern-off.png",
+      "width": 600,
+      "height": 800,
+      "alpha": true,
+      "bytes": 536778
+    },
+    {
+      "file": "assets/lantern-on.png",
+      "width": 600,
+      "height": 800,
+      "alpha": true,
+      "bytes": 542529
+    },
+    {
+      "file": "assets/lantern-source-sheet.png",
+      "width": 1263,
+      "height": 1246,
+      "alpha": true,
+      "bytes": 1181425
+    },
+    {
+      "file": "assets/sky-watercolor.jpg",
+      "width": 1080,
+      "height": 1920,
+      "alpha": false,
+      "bytes": 376902
+    },
+    {
+      "file": "assets/temple-distant.png",
+      "width": 2172,
+      "height": 724,
+      "alpha": true,
+      "bytes": 1579700
+    }
+  ]
+}

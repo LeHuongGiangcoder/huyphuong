@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chiang Mai · Lantern reveal</title>
+<link rel="stylesheet" href="motion.css">
+<body>
+<main id="experience" data-state="idle" aria-label="Thiệp cưới, lễ hội đèn trời">
+  <div class="scene" aria-hidden="true">
+    <img class="sky" src="assets/sky-watercolor.jpg" alt="">
+    <div class="horizon-light"></div>
+    <canvas id="lantern-sky"></canvas>
+    <img class="temple" src="assets/temple-distant.png" alt="">
+    <div class="night-veil"></div>
+  </div>
+  <section id="intro" aria-label="Thắp đèn mở thiệp">
+    <p class="intro-caption">MỘT ĐỐM SÁNG, MỘT KHỞI ĐẦU</p>
+    <div class="launch-wrap" aria-hidden="true">
+      <div class="lantern-halo"></div>
+      <div class="launch-sway">
+        <img class="launch-off" src="assets/lantern-off.png" alt="">
+        <img class="launch-on" src="assets/lantern-on.png" alt="">
+      </div>
+    </div>
+    <button id="ignite" disabled>Đang chuẩn bị…</button>
+    <p class="intro-note">Chạm để thắp sáng bầu trời</p>
+  </section>
+  <section id="hero" aria-label="Trang tên cô dâu chú rể" hidden>
+    <!-- Add the couple names here. Intentionally empty. Safe area: x 18–82%, y 35–61%. -->
+    <div id="couple-names"></div>
+  </section>
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+</main>
+<div class="demo-tools"><button id="replay" hidden>Xem lại</button><label><input id="show-safe" type="checkbox"> Vùng đặt tên</label></div>
+<script src="motion-config.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>

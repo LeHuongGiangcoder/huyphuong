@@ -1,49 +1,56 @@
-import { Divider } from "@/components/ui/Divider";
-import { Caption, Eyebrow, Heading, Lead } from "@/components/ui/Heading";
+import { LanternSky } from "@/components/experience/LanternSky";
+import { Caption, Eyebrow } from "@/components/ui/Heading";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { ceremony, couple, hero, venue } from "@/content/client";
 
 /**
- * Trang bìa: tên hai người, ngày giờ, một dòng mời.
+ * Trang bìa trên nền trời đèn Chiang Mai.
  *
- * Các khối gắn `data-hero` nên chúng hiện theo cú chạm mở thiệp chứ không chờ
- * cuộn — hero nằm ngay dưới màn mở thiệp nên sẽ không bao giờ "cuộn tới".
+ * Camera của LanternSky dừng gần tháp, vòm sáng chạy qua đỉnh tháp; tên cô dâu
+ * chú rể nằm giữa khoảng trời phía trên vòm. LanternSky ghi vị trí đỉnh vòm
+ * vào biến `--arc-apex` của section, nên khối chữ không bao giờ chạm vòm.
+ *
+ * Các khối gắn `data-hero` hiện ở mốc `timeline.hero`, khi màn mở thiệp gọi
+ * `reveal()` — không chờ cuộn.
  */
 export function Hero() {
   return (
-    <SectionWrapper section="hero" flush width="bleed" labelledBy="hero-title">
-      <div className="container-site flex min-h-[100svh] flex-col items-center justify-center gap-stack py-section text-center">
+    <SectionWrapper section="hero" flush width="bleed" labelledBy="hero-title" className="min-h-[100svh]">
+      <LanternSky />
+
+      <div className="absolute inset-x-gutter top-[6%] bottom-[calc(100%-var(--arc-apex,62%)+var(--t-space-stack))] flex flex-col items-center justify-center gap-stack text-center short:top-[3%] short:gap-tight">
         <Eyebrow data-reveal data-hero>
           {hero.eyebrow}
         </Eyebrow>
 
-        <Heading
-          level="display"
+        <h1
           id="hero-title"
           data-reveal
           data-hero
-          className="flex flex-col items-center short:text-h1"
+          className="flex flex-col items-center font-names text-h1 short:text-h3"
         >
           <span>{couple.groom}</span>
-          <span className="font-script text-h2 text-tone-accent">&amp;</span>
+          <span className="font-names text-h3 italic text-tone-accent short:text-h4">&amp;</span>
           <span>{couple.bride}</span>
-        </Heading>
+        </h1>
 
         <div data-reveal data-hero className="flex flex-col items-center gap-tight">
-          <Divider diamond />
-          <Lead>{hero.headline}</Lead>
-          <p className="font-display text-h3">
+          <p className="font-names text-h4 italic">
             {ceremony.weekday}, {ceremony.dateShort}
           </p>
-          <Caption>
+          <Caption className="short:hidden">
             {ceremony.timeLabel} · {venue.name}
           </Caption>
         </div>
-
-        <p data-reveal data-hero className="mt-block text-eyebrow uppercase text-tone-muted">
-          {hero.scrollHint} ↓
-        </p>
       </div>
+
+      <p
+        data-reveal
+        data-hero
+        className="absolute inset-x-0 bottom-[calc(var(--t-space-stack)+env(safe-area-inset-bottom))] text-center text-eyebrow uppercase text-ivory short:hidden"
+      >
+        {hero.scrollHint} ↓
+      </p>
     </SectionWrapper>
   );
 }

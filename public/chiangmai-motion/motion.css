@@ -1,0 +1,28 @@
+:root{color-scheme:dark;--cream:#f0e3ca;--gold:#f7bb69;--night:#130f1e}
+*{box-sizing:border-box}body{margin:0;background:#09070e;color:var(--cream);font-family:Georgia,serif;min-height:100svh;display:grid;place-items:center}
+button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:wait;opacity:.45}
+#experience{position:relative;isolation:isolate;overflow:hidden;width:100%;height:100svh;max-width:calc(100svh * 9 / 16);background:var(--night)}
+.scene,.sky,#lantern-sky,.night-veil,#intro,#hero{position:absolute;inset:0;width:100%;height:100%}
+.sky{object-fit:cover}.scene{transform:scale(1.025);transition:transform 2.4s cubic-bezier(.22,.61,.36,1)}
+.horizon-light{position:absolute;inset:52% -20% -20%;background:radial-gradient(ellipse at 50% 90%,#e8945540,transparent 68%);opacity:0;transition:opacity 2.8s ease}
+.temple{position:absolute;left:-5%;bottom:-.7%;width:110%;height:auto;opacity:0;filter:brightness(.72);-webkit-mask-image:linear-gradient(#000 0 72%,transparent 100%);mask-image:linear-gradient(#000 0 72%,transparent 100%);transition:opacity 2.8s ease,filter 2.8s ease}
+.night-veil{background:#0d0a16;opacity:.90;transition:opacity 3s ease;pointer-events:none}
+.intro-caption{position:absolute;top:15%;left:8%;width:84%;text-align:center;font-family:Arial,sans-serif;font-size:9px;letter-spacing:.22em;opacity:.65;transition:opacity .6s}
+.launch-wrap{position:absolute;left:50%;top:25%;width:68%;aspect-ratio:3/4;transform:translateX(-50%);transform-origin:50% 78%;will-change:transform,opacity}
+.launch-sway{position:absolute;inset:0;animation:idle-sway 6.8s ease-in-out infinite;transform-origin:50% 75%}
+.launch-off,.launch-on{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.launch-off{filter:brightness(.48) saturate(.62)}.launch-on{opacity:0}
+.lantern-halo{position:absolute;inset:-20%;border-radius:50%;background:radial-gradient(ellipse,#ffb64c35,transparent 65%);opacity:0;filter:blur(16px)}
+#ignite{position:absolute;left:50%;top:76%;transform:translateX(-50%);white-space:nowrap;padding:13px 29px;border:1px solid #e3c49270;border-radius:999px;background:#1c152480;letter-spacing:.04em;font-size:13px;transition:opacity .5s,background .3s}#ignite:focus-visible{outline:2px solid #ffcf7d;outline-offset:6px}#ignite:hover{background:#4d304470}
+.intro-note{position:absolute;top:83%;width:100%;text-align:center;font-size:10px;letter-spacing:.06em;color:#bbaeaf;transition:opacity .5s}
+#hero{opacity:0;transition:opacity 1.4s ease;pointer-events:none}#hero.is-visible{opacity:1;pointer-events:auto}
+#couple-names{position:absolute;left:18%;top:35%;width:64%;height:26%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#f7ead2;font-size:clamp(28px,7vw,45px);line-height:1.2}
+.show-safe #couple-names{outline:1px dashed #eec48088;background:#170e2433}.show-safe #couple-names:empty::after{content:'Vùng đặt tên cô dâu · chú rể';font:11px Arial,sans-serif;letter-spacing:.06em;color:#f0dfc0}
+[data-state=\"igniting\"] #ignite,[data-state=\"revealing\"] #ignite,[data-state=\"hero\"] #ignite,[data-state]:not([data-state=\"idle\"]) .intro-caption,[data-state]:not([data-state=\"idle\"]) .intro-note{opacity:0;pointer-events:none}
+[data-state=\"revealing\"] .night-veil,[data-state=\"hero\"] .night-veil{opacity:0}
+[data-state=\"revealing\"] .temple,[data-state=\"hero\"] .temple{opacity:1;filter:brightness(.90)}
+[data-state=\"revealing\"] .horizon-light,[data-state=\"hero\"] .horizon-light{opacity:1}
+[data-state=\"hero\"] .scene{transform:scale(1)}
+.demo-tools{position:fixed;bottom:8px;right:10px;display:flex;gap:12px;align-items:center;font:10px Arial,sans-serif;opacity:.7;z-index:50}.demo-tools button{font:inherit;border:1px solid #ffffff40;background:#19131f;padding:7px 10px;border-radius:5px}.demo-tools label{display:flex;align-items:center;gap:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@keyframes idle-sway{0%,100%{transform:rotate(-1.1deg) translateY(0)}50%{transform:rotate(1.2deg) translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.2s!important}}

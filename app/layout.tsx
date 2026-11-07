@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Be_Vietnam_Pro, Cormorant_Garamond, Pinyon_Script } from "next/font/google";
+import { Be_Vietnam_Pro, Cormorant_Garamond, Pinyon_Script, Playfair_Display } from "next/font/google";
 
 import { meta } from "@/content/client";
 import { palette, themeCssVars } from "@/content/theme";
@@ -34,6 +34,18 @@ const script = Pinyon_Script({
   display: "swap",
 });
 
+/*
+  Font tên cô dâu chú rể: Playfair Display — serif tương phản cao (nét đứng
+  dày, nét ngang mảnh như chỉ), italic có đuôi bay. Gần nhất với nhóm
+  "Serif Aesthetic" mà vẫn có đủ subset vietnamese, nên tên có dấu không vỡ.
+*/
+const names = Playfair_Display({
+  variable: "--ff-names",
+  subsets: ["latin", "vietnamese"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(meta.siteUrl),
   title: meta.title,
@@ -60,7 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang={meta.lang}
-      className={`${display.variable} ${body.variable} ${script.variable}`}
+      className={`${display.variable} ${body.variable} ${script.variable} ${names.variable}`}
     >
       <head>
         {/* Token của content/theme.ts, in ra dưới dạng CSS variable */}

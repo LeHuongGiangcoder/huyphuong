@@ -17,10 +17,24 @@ import { music } from "@/content/client";
 type ExperienceValue = {
   /** Thiệp đã mở chưa — màn Intro ẩn đi và trang mở khoá cuộn khi true. */
   opened: boolean;
+  /**
+   * performance.now() lúc khách chạm mở thiệp — mốc chung để màn mở thiệp và
+   * hero chạy cùng một timeline. null khi trang không có cổng mở thiệp.
+   */
+  openedAt: number | null;
   /** Có file nhạc và phát được không. False thì nút nhạc tự ẩn. */
   hasAudio: boolean;
   musicOn: boolean;
-  open: () => void;
+  /**
+   * Mở thiệp + bật nhạc. `staged: true` dành cho màn mở thiệp có chuyển động
+   * dài: hero chưa hiện và trang chưa mở khoá cuộn cho tới khi màn đó tự gọi
+   * `reveal()` và `settle()`.
+   */
+  open: (options?: { staged?: boolean }) => void;
+  /** Cho các khối [data-hero] hiện ra. */
+  reveal: () => void;
+  /** Chuyển động mở thiệp đã xong — mở khoá cuộn. */
+  settle: () => void;
   toggleMusic: () => void;
 };
 
@@ -50,19 +64,21 @@ export function ExperienceProvider({
   children: ReactNode;
 }) {
   const [opened, setOpened] = useState(!gated);
+  const [openedAt, setOpenedAt] = useState<number | null>(null);
+  const [settled, setSettled] = useState(!gated);
   const [musicOn, setMusicOn] = useState(false);
   const [hasAudio, setHasAudio] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const enabled = music.enabled && music.src !== "";
 
-  // Khoá cuộn khi thiệp chưa mở.
+  // Khoá cuộn khi thiệp chưa mở xong.
   useEffect(() => {
-    document.body.dataset.locked = opened ? "false" : "true";
+    document.body.dataset.locked = settled ? "false" : "true";
     return () => {
       document.body.dataset.locked = "false";
     };
-  }, [opened]);
+  }, [settled]);
 
   // Trang không có cổng mở thiệp: hero vẫn phải hiện, nên bắn sự kiện ngay.
   useEffect(() => {
@@ -90,9 +106,20 @@ export function ExperienceProvider({
     return audioRef.current;
   }, []);
 
-  const open = useCallback(() => {
-    setOpened(true);
+  const reveal = useCallback(() => {
     window.dispatchEvent(new Event(OPEN_EVENT));
+  }, []);
+
+  const settle = useCallback(() => setSettled(true), []);
+
+  const open = useCallback(
+    (options?: { staged?: boolean }) => {
+    setOpened(true);
+    setOpenedAt(performance.now());
+    if (!options?.staged) {
+      reveal();
+      setSettled(true);
+    }
     if (!enabled) return;
     getAudio()
       .play()
@@ -101,7 +128,9 @@ export function ExperienceProvider({
         setMusicOn(true);
       })
       .catch(() => setMusicOn(false));
-  }, [enabled, getAudio]);
+    },
+    [enabled, getAudio, reveal],
+  );
 
   const toggleMusic = useCallback(() => {
     if (!enabled) return;
@@ -123,8 +152,17 @@ export function ExperienceProvider({
   useEffect(() => () => audioRef.current?.pause(), []);
 
   const value = useMemo(
-    () => ({ opened, hasAudio: enabled && hasAudio, musicOn, open, toggleMusic }),
-    [opened, enabled, hasAudio, musicOn, open, toggleMusic],
+    () => ({
+      opened,
+      openedAt,
+      hasAudio: enabled && hasAudio,
+      musicOn,
+      open,
+      reveal,
+      settle,
+      toggleMusic,
+    }),
+    [opened, openedAt, enabled, hasAudio, musicOn, open, reveal, settle, toggleMusic],
   );
 
   return <ExperienceContext.Provider value={value}>{children}</ExperienceContext.Provider>;

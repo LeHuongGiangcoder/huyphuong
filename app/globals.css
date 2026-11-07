@@ -24,6 +24,12 @@
   --color-gold-soft: var(--t-color-gold-soft);
   --color-surface: var(--t-color-surface);
   --color-line: var(--t-color-line);
+  --color-night: var(--t-color-night);
+  --color-night-veil: var(--t-color-night-veil);
+  --color-ivory: var(--t-color-ivory);
+  --color-amber: var(--t-color-amber);
+  --color-ember: var(--t-color-ember);
+  --color-mauve: var(--t-color-mauve);
 
   /* Màu theo tông của section — SectionWrapper đặt data-tone, con tự đổi màu */
   --color-tone-bg: var(--t-section-bg);
@@ -37,6 +43,7 @@
   --font-display: var(--t-font-display);
   --font-body: var(--t-font-body);
   --font-script: var(--t-font-script);
+  --font-names: var(--t-font-names);
 
   --text-display: var(--t-text-display);
   --text-display--line-height: var(--t-leading-display);
@@ -136,13 +143,16 @@ body[data-locked="true"] {
   overscroll-behavior: none;
 }
 
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--t-font-display);
-  font-weight: var(--t-weight-display);
-  text-wrap: balance;
+/* Trong @layer base để utility `font-*` trên thẻ tiêu đề vẫn thắng được nó */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--t-font-display);
+    font-weight: var(--t-weight-display);
+    text-wrap: balance;
+  }
 }
 
 ::selection {
@@ -254,5 +264,60 @@ h4 {
     min-height: 7rem;
     line-height: var(--t-leading-body);
     resize: vertical;
+  }
+
+  /* ------------------------------------------------------------
+     Cảnh trời đêm thả đèn (components/experience/LanternSky).
+     Tên chung chung để khách sau dùng lại cho cảnh đêm khác.
+     ------------------------------------------------------------ */
+
+  /* Ánh ấm ở chân trời, sau chùa */
+  .night-horizon {
+    background: radial-gradient(
+      ellipse at 50% 90%,
+      color-mix(in srgb, var(--t-color-ember) 25%, transparent),
+      transparent 68%
+    );
+  }
+
+  /* Quầng sáng quanh đèn lớn khi được thắp */
+  .lantern-halo {
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse,
+      color-mix(in srgb, var(--t-color-amber) 22%, transparent),
+      transparent 65%
+    );
+    filter: blur(16px);
+  }
+
+  /* Mép dưới ảnh hoà vào nền thay vì cắt cứng */
+  .fade-bottom {
+    -webkit-mask-image: linear-gradient(#000 0 72%, transparent 100%);
+    mask-image: linear-gradient(#000 0 72%, transparent 100%);
+  }
+
+  /* Video ngang đặt trong khung dọc: mép trên dưới tan vào nền.
+     Chỉ khi máy cầm dọc — nằm ngang thì video phủ kín, không cần tan mép. */
+  @media (orientation: portrait) {
+    .fade-y-portrait {
+      -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+      mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+    }
+  }
+
+  .animate-lantern-sway {
+    animation: lantern-sway 6.8s ease-in-out infinite;
+    transform-origin: 50% 75%;
+  }
+
+  @keyframes lantern-sway {
+    0%,
+    100% {
+      transform: rotate(-1.1deg) translateY(0);
+    }
+    50% {
+      transform: rotate(1.2deg) translateY(-5px);
+    }
   }
 }
