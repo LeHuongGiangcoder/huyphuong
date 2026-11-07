@@ -26,7 +26,7 @@ type SectionWrapperProps = {
  * content/client.ts. Nhờ vậy đổi một section từ nền kem sang nền xanh có vân
  * giấy và hai nhành hoa ở góc là sửa nội dung, không phải sửa code.
  *
- * Thứ tự xếp lớp, từ dưới lên: ảnh nền → lớp phủ → vân giấy → hoạ tiết →
+ * Thứ tự xếp lớp, từ dưới lên: wash → ảnh nền → lớp phủ → vân giấy → hoạ tiết →
  * nội dung. Dải ngăn nằm trên cùng vì nó cưỡi lên đường nối hai section.
  */
 export function SectionWrapper({
@@ -58,11 +58,34 @@ export function SectionWrapper({
         .filter(Boolean)
         .join(" ")}
     >
+      {spec.wash ? (
+        <div aria-hidden className={`absolute inset-0 -z-30 wash-${spec.wash}`} />
+      ) : null}
+
       {background ? (
-        <div aria-hidden className="absolute inset-0 -z-20">
-          <Image src={background.src} alt="" fill sizes="100vw" className="object-cover" />
-          {/* Lớp phủ bằng chính màu nền của tông, để chữ đọc được dù ảnh sáng hay tối */}
-          <div className="absolute inset-0 bg-tone-bg" style={{ opacity: spec.overlay ?? 0.7 }} />
+        /*
+          `immersive`: lớp ảnh dính vào khung nhìn (sticky, cao đúng một màn
+          hình) trong suốt chiều dài section, nên chữ cuộn qua một bức tranh
+          đứng yên; mép trên dưới tan vào màu nền để nối liền section kề bên.
+          Vỏ ngoài dùng overflow-clip chứ không phải hidden — hidden biến nó
+          thành khung cuộn và sticky sẽ không dính nữa.
+        */
+        <div aria-hidden className={`absolute inset-0 -z-20 ${spec.immersive ? "overflow-clip" : ""}`}>
+          <div className={spec.immersive ? "fade-edges-y sticky top-0 h-[100lvh]" : "absolute inset-0"}>
+            {/* Nền đứng yên tải sẵn — lazy thì cuộn nhanh sẽ thấy một khoảng trời trống */}
+            <Image
+              src={background.src}
+              alt=""
+              fill
+              sizes="100vw"
+              loading={spec.immersive ? "eager" : "lazy"}
+              className="object-cover"
+            />
+            {/* Lớp phủ bằng chính màu nền của tông, để chữ đọc được dù ảnh sáng hay tối */}
+            {(spec.overlay ?? 0.7) > 0 ? (
+              <div className="absolute inset-0 bg-tone-bg" style={{ opacity: spec.overlay ?? 0.7 }} />
+            ) : null}
+          </div>
         </div>
       ) : null}
 

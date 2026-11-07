@@ -35,11 +35,16 @@ export const palette = {
   /** Nền thẻ, khung ảnh */
   surface: "#ffffff",
   line: "#d9cfbd",
-  /** Chiang Mai: trời đêm aubergine, chữ ivory, ánh đèn amber */
-  night: "#130f1e",
+  /** Chiang Mai: trời đêm chàm tím, chữ ivory, ánh đèn amber */
+  night: "#1c1727",
   nightVeil: "#0d0a16",
-  ivory: "#f7ead2",
+  /** Đáy trời tím ấm — nơi các section có `wash` chuyển màu về */
+  plum: "#3b2b45",
+  ivory: "#f2e6d2",
+  /** Ánh lửa của đèn — dùng cho quầng sáng, vòm sáng */
   amber: "#f7bb69",
+  /** Vàng mật ong của tiêu đề trong bộ thiết kế */
+  honey: "#dd9a3e",
   ember: "#e89455",
   mauve: "#c9b8bd",
 } as const;
@@ -79,13 +84,20 @@ export const tones = {
     bg: palette.night,
     fg: palette.ivory,
     muted: palette.mauve,
-    accent: palette.amber,
-    line: "rgba(247, 234, 210, 0.42)",
+    accent: palette.honey,
+    line: "rgba(242, 230, 210, 0.32)",
     contrast: palette.ivory,
   },
 } as const;
 
 export type Tone = keyof typeof tones;
+
+/**
+ * Tông của chính trang — màu nền html/body, màu thanh trình duyệt, và màu lộ
+ * ra khi khách kéo quá mép trang. Site tối thì đặt tông tối, kẻo cuộn quá đầu
+ * trang lại loé một dải kem.
+ */
+export const pageTone: Tone = "night";
 
 /* ------------------------------------------------------------- TYPOGRAPHY */
 
@@ -98,8 +110,10 @@ export type Tone = keyof typeof tones;
  * làm font mặc định cho chữ có dấu.
  */
 export const fonts = {
-  display: 'var(--ff-display), Georgia, "Times New Roman", serif',
-  body: "var(--ff-body), ui-sans-serif, system-ui, sans-serif",
+  /** Tiêu đề chữ Latin — Bentham. Không có dấu tiếng Việt. */
+  display: 'var(--ff-display), var(--ff-body), Georgia, "Times New Roman", serif',
+  /** Thân bài, tiêu đề có dấu, form — Old Standard TT, có italic thật. */
+  body: 'var(--ff-body), Georgia, "Times New Roman", serif',
   script: 'var(--ff-script), "Apple Chancery", cursive',
   /** Tên cô dâu chú rể: serif tương phản cao, kiểu "Serif Aesthetic" */
   names: 'var(--ff-names), "Didot", "Bodoni 72", Georgia, serif',
@@ -108,21 +122,25 @@ export const fonts = {
 /** Thang chữ. Không được dùng size nào ngoài danh sách này. */
 export const typeScale = {
   display: { size: "clamp(3rem, 12vw, 7rem)", line: "0.92", tracking: "-0.015em" },
-  h1: { size: "clamp(2.5rem, 8vw, 4.75rem)", line: "0.98", tracking: "-0.01em" },
-  h2: { size: "clamp(1.875rem, 5.2vw, 3rem)", line: "1.08", tracking: "-0.005em" },
+  h1: { size: "clamp(2.75rem, 12vw, 4.75rem)", line: "1", tracking: "-0.01em" },
+  /** Tiêu đề section — Bentham in hoa nhỏ, cần to hơn serif thường mới đủ dáng */
+  h2: { size: "clamp(2.125rem, 9vw, 3.25rem)", line: "1.08", tracking: "0.01em" },
   h3: { size: "clamp(1.375rem, 3.2vw, 2rem)", line: "1.18", tracking: "0em" },
   h4: { size: "clamp(1.125rem, 2.2vw, 1.375rem)", line: "1.3", tracking: "0em" },
-  lead: { size: "clamp(1.0625rem, 1.5vw, 1.1875rem)", line: "1.65", tracking: "0em" },
-  body: { size: "1rem", line: "1.7", tracking: "0em" },
-  small: { size: "0.875rem", line: "1.6", tracking: "0em" },
+  /* Old Standard có x-height thấp — các bậc thân bài nhích lên một chút so
+     với sans để đọc trên điện thoại vẫn thoải mái. */
+  lead: { size: "clamp(1.125rem, 1.6vw, 1.25rem)", line: "1.6", tracking: "0.005em" },
+  body: { size: "1.0625rem", line: "1.65", tracking: "0em" },
+  small: { size: "0.9375rem", line: "1.55", tracking: "0em" },
   /** Dòng chữ nhỏ in hoa trên tiêu đề section */
-  eyebrow: { size: "0.75rem", line: "1.2", tracking: "0.26em" },
+  eyebrow: { size: "0.8125rem", line: "1.25", tracking: "0.18em" },
 } as const;
 
 export const weights = {
   body: "400",
-  bodyMedium: "500",
-  bodyBold: "600",
+  /* Old Standard chỉ có một độ đậm — khai 400 để trình duyệt không tự bôi đậm giả */
+  bodyMedium: "400",
+  bodyBold: "400",
   display: "400",
 } as const;
 
@@ -164,6 +182,16 @@ export const radius = {
 export const shadow = {
   paper: "0 10px 28px -14px rgb(51 48 42 / 0.3)",
   lift: "0 22px 50px -22px rgb(51 48 42 / 0.45)",
+  /**
+   * Kính mờ: một vệt sáng mảnh ở mép trên (ánh đèn hắt lên mặt kính) và bóng
+   * toả rộng bên dưới — cùng công thức mềm: blur lớn, spread âm, alpha thấp.
+   */
+  glass: "inset 0 1px 0 0 rgb(255 255 255 / 0.16), 0 14px 32px -16px rgb(0 0 0 / 0.45)",
+} as const;
+
+/** Độ nhoè của nền phía sau lớp kính. */
+export const glass = {
+  blur: "14px",
 } as const;
 
 /* ----------------------------------------------------------------- MOTION */
@@ -223,19 +251,23 @@ export function themeCssVars(): string {
     push(`shadow-${kebab(key)}`, value);
   }
 
+  push("glass-blur", glass.blur);
+
   push("ease", motion.ease);
   push("duration-fast", motion.durationFast);
   push("duration-base", motion.durationBase);
   push("duration-slow", motion.durationSlow);
 
   /* Tông mặc định của trang, trước khi section nào đặt tông của nó. */
-  const base = tones.light;
+  const base = tones[pageTone];
   push("section-bg", base.bg);
   push("section-fg", base.fg);
   push("section-muted", base.muted);
   push("section-accent", base.accent);
   push("section-line", base.line);
   push("section-contrast", base.contrast);
+  push("page-bg", tones[pageTone].bg);
+  push("page-fg", tones[pageTone].fg);
 
   const toneBlocks = Object.entries(tones)
     .map(([name, tone]) =>

@@ -36,13 +36,13 @@ export type SectionId =
 export const sections: SectionId[] = [
   "intro",
   "hero",
-  "loveStory",
-  "gallery",
   "weddingInfo",
+  "loveStory",
   "agenda",
   "dresscode",
   "rsvp",
   "thankYou",
+  /* "gallery" — tạm ẩn: chưa có ảnh thật của cặp đôi */
 ];
 
 /* ----------------------------------------------------------- MẶT NHÌN */
@@ -68,6 +68,11 @@ export type DecorPlacement = {
   /** Trôi chậm hơn trang bao nhiêu % khi cuộn. */
   parallax?: number;
   hideOnMobile?: boolean;
+  /**
+   * Bề rộng hiển thị cho next/image chọn cỡ ảnh. Mặc định hợp với hoạ tiết
+   * nhỏ; hoạ tiết trải ngang cả section (hàng chùa) thì đặt "100vw" kẻo mờ.
+   */
+  sizes?: string;
 };
 
 export type SectionDesign = {
@@ -82,8 +87,16 @@ export type SectionDesign = {
    * null = chỉ dùng màu nền của tông.
    */
   background?: BackgroundName | `/${string}` | null;
-  /** Độ mờ của lớp phủ trên ảnh nền, 0–1. Cao hơn = chữ dễ đọc hơn. */
+  /** Độ mờ của lớp phủ trên ảnh nền, 0–1. Cao hơn = chữ dễ đọc hơn. 0 = không phủ. */
   overlay?: number;
+  /**
+   * Ảnh nền đứng yên theo màn hình trong lúc chữ của section cuộn qua, mép
+   * trên dưới tan vào màu nền tông — section này nối sang section kế tiếp
+   * qua một dải đêm thay vì một đường cắt.
+   */
+  immersive?: boolean;
+  /** Không có ảnh nền: trời chuyển dần từ màu tông xuống tím ấm ("down") hoặc ngược lại ("up"). */
+  wash?: "down" | "up";
   /** Vân giấy lặp kín nền. */
   texture?: TextureName | null;
   /** Dải ngăn cưỡi lên đường nối với section phía trên. */
@@ -104,25 +117,68 @@ export const design: Record<SectionId, SectionDesign> = {
   /* Intro + hero là một cảnh đèn trời liên tục — nền do LanternSky vẽ, xem `lanternScene` */
   intro: { anchor: "intro", tone: "night", background: null },
   hero: { anchor: "hero", tone: "night", background: null },
-  loveStory: { anchor: "love-story", tone: "paper" },
-  gallery: { anchor: "gallery", tone: "light" },
-  weddingInfo: { anchor: "wedding-info", tone: "dark" },
-  agenda: { anchor: "agenda", tone: "light" },
-  dresscode: { anchor: "dresscode", tone: "paper" },
-  rsvp: { anchor: "rsvp", tone: "light" },
-  thankYou: { anchor: "thank-you", tone: "dark" },
+  /*
+    Từ đây trở xuống là một bầu trời đêm liền mạch: mỗi section có tranh nền
+    riêng, đứng yên khi chữ cuộn qua, rồi tan qua dải đêm sang tranh kế tiếp.
+    Đèn lớn → chuyện tình dưới trời đèn → trời mây → tím dần → bình minh tím ấm.
+  */
+  weddingInfo: {
+    anchor: "wedding-info",
+    tone: "night",
+    background: "lantern-closeup",
+    overlay: 0,
+    immersive: true,
+  },
+  loveStory: {
+    anchor: "love-story",
+    tone: "night",
+    background: "sky-lanterns-violet",
+    overlay: 0.2,
+    immersive: true,
+  },
+  agenda: {
+    anchor: "agenda",
+    tone: "night",
+    background: "sky-night-clouds",
+    overlay: 0,
+    immersive: true,
+    decor: [{ name: "temple-line", at: "bottom-0 inset-x-0 w-full", sizes: "100vw" }],
+  },
+  dresscode: {
+    anchor: "dresscode",
+    tone: "night",
+    wash: "down",
+    decor: [
+      { name: "lantern-glow", at: "top-[10%] right-[6%] w-[22%] max-w-[9rem]", sway: true, parallax: 30 },
+    ],
+  },
+  rsvp: {
+    anchor: "rsvp",
+    tone: "night",
+    wash: "up",
+    decor: [{ name: "temple-line", at: "bottom-0 inset-x-0 w-full", sizes: "100vw" }],
+  },
+  thankYou: {
+    anchor: "thank-you",
+    tone: "night",
+    background: "sky-lanterns-dusk",
+    overlay: 0,
+    immersive: true,
+  },
+  gallery: { anchor: "gallery", tone: "night" },
 };
 
 /* ------------------------------------------------------------------ COUPLE */
 
 export const couple = {
   /** Tên hiển thị lớn ở hero và màn mở thiệp */
-  groom: "Tên Chú Rể",
-  bride: "Tên Cô Dâu",
+  groom: "Huy",
+  bride: "Phương",
   /** Tên đầy đủ, dùng trong phần thông tin lễ cưới */
   groomFull: "Họ Tên Đầy Đủ Chú Rể",
   brideFull: "Họ Tên Đầy Đủ Cô Dâu",
-  hashtag: "#TenChuReCuoiTenCoDau",
+  /** Để "" thì không hiện */
+  hashtag: "",
 };
 
 /** Bố mẹ hai bên — hiện ở section Thông tin lễ cưới */
@@ -149,20 +205,21 @@ export const families = [
 
 export const ceremony = {
   /** Giờ khai tiệc. Lịch, đồng hồ đếm ngược và link Google Calendar đều tính từ đây. */
-  startISO: "2026-12-20T17:30:00+07:00",
+  startISO: "2026-12-20T17:00:00+07:00",
   /** Giờ tan tiệc — chỉ dùng cho link thêm vào lịch. */
   endISO: "2026-12-20T21:30:00+07:00",
   weekday: "Chủ Nhật",
-  dateShort: "20 . 12 . 2026",
-  timeLabel: "17:30",
+  dateShort: "20.12.2026",
+  timeLabel: "17:00",
   /** Ngày âm — gia đình tự đọc, không tính tự động. */
   lunar: "Tức ngày 02 tháng 11 năm Bính Ngọ",
 };
 
 export const venue = {
-  name: "Tên Nhà Hàng / Trung Tâm Tiệc Cưới",
-  hall: "Tên sảnh — Tầng X",
-  address: "Số nhà, đường, phường, quận, thành phố",
+  name: "Nhà hàng tiệc cưới The Garden",
+  /** Dòng nhỏ dưới tên địa điểm */
+  hall: "Lễ thành hôn & Tiệc cưới",
+  address: "123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh",
   /** Link Maps của khách. Nên dùng link chia sẻ ghim sẵn, đừng để ?query= tự tìm. */
   mapUrl: "https://www.google.com/maps",
   mapLabel: "Xem bản đồ",
@@ -282,46 +339,31 @@ export const hero = {
 /* -------------------------------------------------------------- LOVE STORY */
 
 export const loveStory = {
-  eyebrow: "Chuyện của chúng mình",
-  title: "Love Story",
-  intro: "Vuốt sang để xem những khoảnh khắc chúng mình giữ lại.",
-  /** Mỗi chương là một thẻ trong băng ảnh kéo ngang. */
+  title: "Mọi thứ bắt đầu từ một điều ước",
+  /**
+   * Mỗi chương là một mốc trên dòng thời gian, xếp so le trái phải.
+   * `icon` là tên hình vẽ nét trong brand/elements.
+   */
   chapters: [
     {
-      year: "2020",
-      title: "Lần đầu gặp nhau",
-      body: "Một dòng kể ngắn về lần đầu hai người gặp nhau.",
-      photo: "/images/couple-01.jpg",
-      alt: "Cô dâu và chú rể trong lần đầu gặp nhau",
+      date: "19.10.2025",
+      title: "Lời ngỏ",
+      body: "Huy ngỏ lời yêu Phương – cô gái luôn mong một lần tận mắt thấy bầu trời Chiang Mai rực sáng trong đêm hội đèn trời.",
+      icon: "bouquet-line",
     },
     {
-      year: "2022",
-      title: "Chính thức yêu",
-      body: "Một dòng kể ngắn về lúc hai người thành một đôi.",
-      photo: "/images/couple-02.jpg",
-      alt: "Cô dâu và chú rể khi mới yêu",
+      date: "05.11.2025",
+      title: "Đêm đèn trời Chiang Mai",
+      body: "Đúng sinh nhật Phương, giữa hàng nghìn chiếc đèn trời, hai người cùng viết điều ước: yêu nhau thật lâu, cùng đi qua thật nhiều năm tháng.",
+      icon: "lanterns-line",
     },
     {
-      year: "2024",
-      title: "Cùng nhau đi khắp nơi",
-      body: "Một dòng kể ngắn về những chuyến đi của hai người.",
-      photo: "/images/couple-03.jpg",
-      alt: "Cô dâu và chú rể trong một chuyến đi",
+      date: "Hôm nay",
+      title: "Lễ cưới",
+      body: "Không gian tái hiện bầu trời năm ấy. Chiếc đèn trời đặc biệt trở lại, mang theo nhẫn cưới – điều ước đã có câu trả lời.",
+      icon: "rings-line",
     },
-    {
-      year: "2026",
-      title: "Lời cầu hôn",
-      body: "Một dòng kể ngắn về lời cầu hôn.",
-      photo: "/images/couple-04.jpg",
-      alt: "Cô dâu và chú rể trong ngày cầu hôn",
-    },
-  ],
-  /** Nhịp kết, đứng riêng dưới băng ảnh. Để null thì không hiện. */
-  finale: {
-    year: "Tháng 12 . 2026",
-    title: "Và chúng mình cưới",
-    body: "Hẹn gặp quý khách trong ngày trọng đại.",
-  },
+  ] satisfies { date: string; title: string; body: string; icon: ElementName }[],
 };
 
 /* ---------------------------------------------------------------- GALLERY */
@@ -345,45 +387,40 @@ export const gallery = {
 /* ------------------------------------------------------------ WEDDING INFO */
 
 export const weddingInfo = {
-  eyebrow: "Thông tin lễ cưới",
-  title: "Ngày chúng mình về chung một nhà",
-  intro: "Kính mời quý khách tới dự tiệc mừng lễ thành hôn.",
-  saveTheDateLabel: "Save the date",
-  venueLabel: "Địa điểm",
+  title: "Ngày Trọng Đại",
   calendarLabel: "Thêm vào lịch",
-  photo: "/images/couple-05.jpg",
-  photoAlt: "Cô dâu và chú rể",
+  /** Hiện khối bố mẹ hai bên (`families`). Bộ thiết kế hiện tại không có khối này. */
+  showFamilies: false,
 };
 
 /* ----------------------------------------------------------------- AGENDA */
 
 export const agenda = {
-  eyebrow: "Chương trình",
-  title: "Trình tự buổi lễ",
-  intro: "Giờ dự kiến của buổi tiệc.",
+  title: "Chương Trình Tiệc Cưới",
+  subtitle: "một ngày để nhớ mãi",
   items: [
-    { time: "17:30", title: "Đón khách", note: "Quý khách nhận chỗ và chụp hình lưu niệm" },
-    { time: "18:00", title: "Làm lễ", note: "Nghi thức thành hôn" },
-    { time: "18:30", title: "Khai tiệc", note: "Mở tiệc cùng gia đình hai bên" },
-    { time: "19:30", title: "Tiệc sau lễ", note: "Âm nhạc và chúc phúc" },
+    { time: "17:00", title: "Đón khách", note: "Cùng gặp gỡ, chào hỏi và lưu lại vài khoảnh khắc." },
+    { time: "17:30", title: "Lễ thành hôn", note: "Khoảnh khắc chúng mình chờ đợi bấy lâu." },
+    { time: "18:00", title: "Khai tiệc", note: "Cùng dùng bữa và chung vui với chúng mình." },
+    { time: "19:30", title: "Tiệc mừng", note: "Âm nhạc, tiếng cười và một chút khiêu vũ." },
   ],
 };
 
 /* -------------------------------------------------------------- DRESSCODE */
 
 export const dresscode = {
-  eyebrow: "Trang phục",
-  title: "Dress Code",
-  headline: "Thanh lịch & trang trọng",
-  note: "Để khung hình ngày cưới thật hoà hợp, kính mời quý khách chọn trang phục theo bảng màu dưới đây.",
-  /** Để mảng rỗng thì phần bảng màu tự ẩn. */
+  title: "Trang Phục",
+  subtitle: "thanh lịch & dịu nhẹ",
+  note: "Chúng mình rất vui được gặp quý khách trong những gam màu dịu, ấm và thanh lịch.",
+  /** Để mảng rỗng thì phần bảng màu tự ẩn. Tên dùng cho trình đọc màn hình. */
   swatches: [
-    { name: "Xanh rêu", hex: "#1d3a2b" },
-    { name: "Kem", hex: "#f1e7d6" },
-    { name: "Vàng đồng", hex: "#b99a5b" },
-    { name: "Trắng", hex: "#ffffff" },
+    { name: "Nâu sữa", hex: "#a5825f" },
+    { name: "Vàng nghệ", hex: "#b57b34" },
+    { name: "Xanh lam khói", hex: "#7b86bd" },
+    { name: "Bạc", hex: "#c8c8cc" },
+    { name: "Hồng đất", hex: "#8d5468" },
+    { name: "Vàng rêu", hex: "#8f7b55" },
   ],
-  avoid: "Xin hạn chế trang phục màu trắng tinh của cô dâu.",
 };
 
 /* ------------------------------------------------------------------- RSVP */
@@ -401,29 +438,29 @@ export const dresscode = {
 export const rsvp = {
   mode: "general" as "general" | "personalized",
   /** URL của Glow RSVP Hub — skill glow-rsvp điền vào. */
-  endpoint: "",
-  /** Slug của khách, trùng subdomain: ten-khach.gloweb.site → "ten-khach" */
-  client: "",
+  endpoint: "https://script.google.com/macros/s/AKfycbxB9Oc65toi-UmEfTB_J6d3l8LQoNQvhpyY1IaIIKR2h8I59K1NxvCGTZckTqLaT5y_/exec",
+  /** Slug của khách, trùng subdomain: huyphuong.gloweb.site → "huyphuong" */
+  client: "huyphuong",
 
-  eyebrow: "R.S.V.P",
   title: "Quý khách sẽ đến chứ?",
   note: "Nhắn giúp chúng mình một tiếng để gia đình chuẩn bị chỗ ngồi chu đáo.",
   deadline: "Vui lòng phản hồi trước ngày 10 . 12 . 2026",
 
+  /**
+   * Bốn field, theo đúng thứ tự cột trong Sheet: name · attending · guests · message.
+   * Đổi field thì chạy lại `glow-rsvp.sh fields` để Sheet có cột tương ứng.
+   */
   fields: {
-    name: { label: "Họ và tên", placeholder: "Nguyễn Văn A" },
+    name: { label: "Họ và tên khách", placeholder: "Nguyễn Văn A" },
     attending: {
-      label: "Quý khách có tham dự?",
+      label: "Xác nhận tham gia",
       yes: "Có, tôi sẽ đến",
       no: "Rất tiếc, tôi xin vắng",
     },
-    guests: { label: "Số người đi cùng", none: "Tôi đi một mình", max: 4 },
-    side: {
-      label: "Khách nhà",
-      options: ["Nhà trai", "Nhà gái"],
-    },
+    /** Tổng số người đến, tính cả khách — chỉ hỏi khi khách xác nhận đến. */
+    guests: { label: "Số lượng tham dự", max: 5 },
     message: {
-      label: "Lời chúc gửi cô dâu chú rể",
+      label: "Lời nhắn cặp đôi",
       placeholder: "Chúc hai bạn trăm năm hạnh phúc…",
     },
   },
@@ -440,15 +477,12 @@ export const rsvp = {
 /* --------------------------------------------------------------- THANK YOU */
 
 export const thankYou = {
-  eyebrow: "Thank you",
-  title: "Cảm ơn quý khách",
+  title: "Cảm Ơn Quý Khách",
   lines: [
-    "Cảm ơn quý khách đã dành thời gian",
-    "đồng hành cùng chúng mình trong ngày trọng đại.",
+    "Cảm ơn quý khách đã cùng chúng mình lưu giữ khoảnh khắc đặc biệt này.",
+    "Sự hiện diện của quý khách là món quà ý nghĩa hơn mọi lời nói.",
   ],
-  signature: "Tên Chú Rể & Tên Cô Dâu",
-  image: "/images/couple-06.jpg",
-  imageAlt: "Cô dâu và chú rể",
+  signature: "Huy & Phương",
 };
 
 /* ------------------------------------------------------------------ NHẠC */
@@ -469,8 +503,8 @@ export const music = {
 
 export const meta = {
   /** Domain thật của site — dùng để dựng link ảnh OG tuyệt đối. */
-  siteUrl: "https://ten-khach.gloweb.site",
-  title: "Tên Chú Rể & Tên Cô Dâu — Thiệp cưới",
+  siteUrl: "https://huyphuong.gloweb.site",
+  title: "Huy & Phương — Thiệp cưới",
   description:
     "Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi ngày 20.12.2026.",
   /** Ảnh hiện khi dán link lên Zalo / Facebook. */

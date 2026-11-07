@@ -10,7 +10,7 @@ export function FieldLabel({
   as?: "label" | "legend";
   children: ReactNode;
 }) {
-  const className = "font-body text-eyebrow font-medium uppercase text-tone-muted";
+  const className = "type-kicker text-tone-muted";
   return Tag === "legend" ? (
     <legend className={className}>{children}</legend>
   ) : (
@@ -53,7 +53,7 @@ export function Choice({
   children: ReactNode;
 }) {
   return (
-    <label className="flex min-h-tap cursor-pointer items-center gap-stack text-small">
+    <label className="flex min-h-tap cursor-pointer items-center gap-stack type-lead">
       <input
         type="radio"
         name={name}

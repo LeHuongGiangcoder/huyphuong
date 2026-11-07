@@ -1,46 +1,48 @@
-import { Caption, Heading, SectionHead } from "@/components/ui/Heading";
+import type { CSSProperties } from "react";
+
+import { Lead, SectionHead } from "@/components/ui/Heading";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { dresscode } from "@/content/client";
 
 /**
- * Trang phục: một câu dẫn và bảng màu.
+ * "Dress to Celebrate": bảng màu dạng chấm màu nước và một lời nhắn.
  *
- * Ô màu đọc hex thẳng từ client.ts — đây là chỗ duy nhất trong site được phép
- * nhận mã màu từ nội dung, vì bảng màu là nội dung của khách chứ không phải
- * theme của site.
+ * Màu chấm đọc hex thẳng từ client.ts — đây là chỗ duy nhất trong site được
+ * phép nhận mã màu từ nội dung, vì bảng màu là nội dung của khách chứ không
+ * phải theme của site. Mã màu đi qua biến `--swatch`, phần dáng màu nước nằm
+ * ở `.swatch-watercolor` trong globals.css.
  */
 export function Dresscode() {
   return (
-    <SectionWrapper section="dresscode" width="prose" labelledBy="dresscode-title">
-      <SectionHead
-        eyebrow={dresscode.eyebrow}
-        title={dresscode.title}
-        titleId="dresscode-title"
-      />
-
-      <Reveal className="flex flex-col items-center gap-stack text-center">
-        <Heading level="h3">{dresscode.headline}</Heading>
-        <Caption className="max-w-prose">{dresscode.note}</Caption>
-      </Reveal>
+    <SectionWrapper
+      section="dresscode"
+      width="prose"
+      labelledBy="dresscode-title"
+      className="flex min-h-[100svh] flex-col justify-center"
+    >
+      <SectionHead title={dresscode.title} titleId="dresscode-title" subtitle={dresscode.subtitle} />
 
       {dresscode.swatches.length > 0 ? (
-        <Reveal delay={90} className="mt-block flex flex-col items-center gap-stack">
-          <ul className="grid w-full max-w-[18rem] grid-cols-4 gap-stack">
+        <Reveal delay={90}>
+          <ul className="mx-auto flex max-w-[20rem] flex-wrap justify-center gap-stack">
             {dresscode.swatches.map((swatch) => (
-              <li key={swatch.hex} className="flex flex-col items-center gap-tight">
+              <li key={swatch.hex} className="w-[calc(25%-var(--t-space-stack))]">
                 <span
-                  aria-hidden
-                  className="aspect-[3/4] w-full rounded-paper border border-tone-line"
-                  style={{ backgroundColor: swatch.hex }}
+                  role="img"
+                  aria-label={swatch.name}
+                  className="swatch-watercolor block aspect-square w-full"
+                  style={{ "--swatch": swatch.hex } as CSSProperties}
                 />
-                <span className="text-small text-tone-muted">{swatch.name}</span>
               </li>
             ))}
           </ul>
-          {dresscode.avoid ? <Caption className="text-center">{dresscode.avoid}</Caption> : null}
         </Reveal>
       ) : null}
+
+      <Reveal delay={160} className="mt-block text-center">
+        <Lead className="mx-auto max-w-[22rem]">{dresscode.note}</Lead>
+      </Reveal>
     </SectionWrapper>
   );
 }

@@ -26,6 +26,8 @@
   --color-line: var(--t-color-line);
   --color-night: var(--t-color-night);
   --color-night-veil: var(--t-color-night-veil);
+  --color-plum: var(--t-color-plum);
+  --color-honey: var(--t-color-honey);
   --color-ivory: var(--t-color-ivory);
   --color-amber: var(--t-color-amber);
   --color-ember: var(--t-color-ember);
@@ -85,6 +87,7 @@
   --radius-btn: var(--t-radius-btn);
   --shadow-paper: var(--t-shadow-paper);
   --shadow-lift: var(--t-shadow-lift);
+  --shadow-glass: var(--t-shadow-glass);
   --ease-glow: var(--t-ease);
 
   --animate-sway: glow-sway 7s ease-in-out infinite;
@@ -114,7 +117,8 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--t-color-cream);
+  /* Tông của trang (pageTone trong theme.ts) — kéo quá mép trang cũng không loé màu khác */
+  background-color: var(--t-page-bg);
   /* iOS: không phóng chữ khi quay ngang, không nảy quá mép trang */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -122,8 +126,8 @@ html {
 }
 
 body {
-  background-color: var(--t-color-cream);
-  color: var(--t-color-ink);
+  background-color: var(--t-page-bg);
+  color: var(--t-page-fg);
   font-family: var(--t-font-body);
   font-size: var(--t-text-body);
   line-height: var(--t-leading-body);
@@ -235,29 +239,33 @@ body[data-locked="true"] {
 
   /* Ô nhập của form RSVP. Giữ font-size >= 16px, nếu nhỏ hơn iOS Safari
      sẽ tự phóng cả trang khi người dùng chạm vào ô. */
+  /*
+    Ô nhập của form RSVP: khối tối đặc trên nền trời, chữ nghiêng, placeholder
+    màu nhấn. Giữ font-size >= 16px, nếu nhỏ hơn iOS Safari sẽ tự phóng cả
+    trang khi người dùng chạm vào ô.
+  */
   .field-input {
     width: 100%;
-    min-height: var(--t-size-tap);
-    padding: 0.65rem 0.25rem;
-    background-color: transparent;
-    border: 0;
-    border-bottom: 1px solid var(--t-section-line);
-    border-radius: 0;
+    min-height: calc(var(--t-size-tap) + var(--t-space-tight));
+    padding: var(--t-space-tight) var(--t-space-stack);
+    background-color: color-mix(in srgb, var(--t-color-night-veil) 72%, transparent);
+    border: 1px solid transparent;
+    border-radius: var(--t-radius-paper);
     appearance: none;
     color: inherit;
     font-family: var(--t-font-body);
     font-size: var(--t-text-body);
+    font-style: italic;
     transition: border-color var(--t-duration-fast) var(--t-ease);
   }
 
   .field-input::placeholder {
-    color: currentColor;
-    opacity: 0.4;
+    color: var(--t-section-accent);
   }
 
   .field-input:focus {
     outline: none;
-    border-bottom-color: var(--t-section-accent);
+    border-color: var(--t-section-accent);
   }
 
   textarea.field-input {
@@ -318,6 +326,210 @@ body[data-locked="true"] {
     }
     50% {
       transform: rotate(1.2deg) translateY(-5px);
+    }
+  }
+
+  /* ============================================================
+     HỆ CHỮ — mọi chữ trên trang đi qua các class dưới đây.
+     ------------------------------------------------------------
+     Font và cỡ lấy từ content/theme.ts; ở đây chỉ ghép chúng thành vai trò.
+     Component trong components/ui/Heading.tsx dùng đúng các class này, nên
+     section chỉ cần chọn vai trò (tiêu đề, giờ, câu dẫn…), không chọn font.
+
+       type-title     tiêu đề section          "The Wedding Day"
+       type-subtitle  dòng phụ dưới tiêu đề    "a day to remember"
+       type-kicker    nhãn nhỏ in hoa          "Trân trọng kính mời"
+       type-numeral   số: ngày, giờ            "05:00 PM"
+       type-heading   tiêu đề một mục          "Lời ngỏ"
+       type-lead      câu nghiêng dẫn chuyện   "Huy ngỏ lời yêu Phương…"
+       type-note      ghi chú nhỏ, mờ hơn
+       type-script    chữ viết tay
+       type-names     tên cô dâu chú rể
+
+     `type-vi` đổi họ chữ sang Old Standard cho chữ có dấu: Bentham không
+     có ơ ư ạ…ỹ, để nó tự rơi về font khác là một chữ hai kiểu nét.
+     Heading tự gắn class này (lib/typography.ts) — không cần nhớ.
+     ============================================================ */
+
+  .type-title {
+    font-family: var(--t-font-display);
+    font-size: var(--t-text-h2);
+    line-height: var(--t-leading-h2);
+    letter-spacing: var(--t-tracking-h2);
+    font-variant-caps: small-caps;
+    font-weight: var(--t-weight-display);
+    color: var(--t-section-accent);
+    text-wrap: balance;
+  }
+
+  .type-subtitle {
+    font-family: var(--t-font-display);
+    font-size: var(--t-text-h4);
+    line-height: var(--t-leading-h4);
+    letter-spacing: 0.04em;
+    font-variant-caps: small-caps;
+    color: var(--t-section-accent);
+  }
+
+  .type-kicker {
+    font-family: var(--t-font-body);
+    font-size: var(--t-text-eyebrow);
+    line-height: var(--t-leading-eyebrow);
+    letter-spacing: var(--t-tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--t-section-accent);
+  }
+
+  /* Số dùng Old Standard: chữ số của Bentham là kiểu cổ (lên xuống so le),
+     còn ngày giờ trong bộ thiết kế là chữ số đứng thẳng hàng */
+  .type-numeral {
+    font-family: var(--t-font-body);
+    font-size: var(--t-text-h3);
+    line-height: var(--t-leading-h3);
+    font-variant-caps: small-caps;
+    font-variant-numeric: lining-nums;
+    color: var(--t-section-accent);
+  }
+
+  .type-heading {
+    font-family: var(--t-font-display);
+    font-size: var(--t-text-h3);
+    line-height: var(--t-leading-h3);
+    color: var(--t-section-fg);
+  }
+
+  .type-lead {
+    font-family: var(--t-font-body);
+    font-size: var(--t-text-lead);
+    line-height: var(--t-leading-lead);
+    letter-spacing: var(--t-tracking-lead);
+    font-style: italic;
+    color: var(--t-section-fg);
+    text-wrap: pretty;
+  }
+
+  .type-note {
+    font-family: var(--t-font-body);
+    font-size: var(--t-text-small);
+    line-height: var(--t-leading-small);
+    color: var(--t-section-muted);
+  }
+
+  .type-script {
+    font-family: var(--t-font-script);
+    font-size: var(--t-text-h3);
+    line-height: var(--t-leading-h3);
+    color: var(--t-section-accent);
+  }
+
+  .type-names {
+    font-family: var(--t-font-names);
+    font-size: var(--t-text-h1);
+    line-height: var(--t-leading-h1);
+    color: var(--t-section-fg);
+  }
+
+  /* Tiêu đề nghiêng như lời mời viết tay — "Will You Join Us?" */
+  .type-italic {
+    font-family: var(--t-font-body);
+    font-style: italic;
+    font-variant-caps: normal;
+    letter-spacing: 0;
+  }
+
+  /* Đứng cuối để thắng các vai trò ở trên khi cùng gắn lên một phần tử */
+  .type-vi {
+    font-family: var(--t-font-body);
+  }
+
+  /* Link chữ in hoa nhỏ — "View location", "Thêm vào lịch" */
+  .link-quiet {
+    font-family: var(--t-font-display);
+    font-variant-caps: small-caps;
+    letter-spacing: 0.06em;
+    color: var(--t-section-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: var(--t-section-line);
+    transition: text-decoration-color var(--t-duration-fast) var(--t-ease);
+  }
+
+  .link-quiet:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* ------------------------------------------------------------
+     Nền liền mạch giữa các section (SectionWrapper, `immersive`).
+     ------------------------------------------------------------ */
+
+  /* Mép trên dưới của ảnh nền tan vào màu nền tông — hai section kề nhau
+     nối qua một dải đêm thay vì một đường cắt */
+  .fade-edges-y {
+    -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+  }
+
+  /* Trời chuyển dần từ đêm xuống tím ấm (`wash: "down"`) hoặc ngược lại */
+  .wash-down {
+    background-image: linear-gradient(var(--t-section-bg) 10%, var(--t-color-plum));
+  }
+
+  .wash-up {
+    background-image: linear-gradient(var(--t-color-plum), var(--t-section-bg) 90%);
+  }
+
+  /* Chấm màu như nét màu nước — bảng màu trang phục */
+  .swatch-watercolor {
+    border-radius: 47% 53% 51% 49% / 52% 46% 54% 48%;
+    /* Phẳng ở giữa, đậm dần ra mép như vệt màu nước khô — không bóng sáng */
+    background: radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--swatch) 92%, white) 0%,
+      var(--swatch) 62%,
+      color-mix(in srgb, var(--swatch) 82%, black) 100%
+    );
+    filter: blur(0.8px);
+  }
+
+  /* ------------------------------------------------------------
+     KÍNH MỜ — hệ nút và mọi bề mặt nổi (nút nhạc, chip chọn số).
+     ------------------------------------------------------------
+     Nền là màu chữ của tông pha loãng, nên đặt trên trời đêm nó thành kính
+     sáng nhạt, đặt trên nền kem nó thành kính tối nhạt — không cần biến thể
+     theo tông. Nền phía sau bị nhoè qua backdrop-filter; trình duyệt không
+     hỗ trợ thì vẫn còn lớp màu pha loãng, chữ vẫn đọc được.
+  */
+  .glass {
+    color: var(--t-section-fg);
+    background-color: color-mix(in srgb, var(--t-section-fg) 9%, transparent);
+    border: 1px solid color-mix(in srgb, var(--t-section-fg) 22%, transparent);
+    box-shadow: var(--t-shadow-glass);
+    -webkit-backdrop-filter: blur(var(--t-glass-blur)) saturate(140%);
+    backdrop-filter: blur(var(--t-glass-blur)) saturate(140%);
+    transition:
+      background-color var(--t-duration-fast) var(--t-ease),
+      border-color var(--t-duration-fast) var(--t-ease),
+      transform var(--t-duration-fast) var(--t-ease);
+  }
+
+  @media (hover: hover) {
+    .glass:hover {
+      background-color: color-mix(in srgb, var(--t-section-fg) 15%, transparent);
+      border-color: color-mix(in srgb, var(--t-section-fg) 34%, transparent);
+    }
+  }
+
+  /* Kính nhuốm màu nhấn — hành động chính của một màn (gửi RSVP) */
+  .glass-accent {
+    background-color: color-mix(in srgb, var(--t-section-accent) 26%, transparent);
+    border-color: color-mix(in srgb, var(--t-section-accent) 60%, transparent);
+  }
+
+  @media (hover: hover) {
+    .glass-accent:hover {
+      background-color: color-mix(in srgb, var(--t-section-accent) 36%, transparent);
+      border-color: var(--t-section-accent);
     }
   }
 }

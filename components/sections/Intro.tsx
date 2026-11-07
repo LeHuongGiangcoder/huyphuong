@@ -202,10 +202,9 @@ export function Intro() {
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <Button
-          variant="outline"
+          variant="primary"
           onClick={() => open({ staged: true })}
           disabled={!ready || started}
-          className="bg-night/50 backdrop-blur-sm"
         >
           {ready ? intro.cta : intro.loading}
         </Button>
@@ -246,7 +245,7 @@ export function Intro() {
           <Button
             variant="outline"
             onClick={leaveVideo}
-            className="absolute bottom-[calc(var(--t-space-block)+env(safe-area-inset-bottom))] left-1/2 min-w-0! w-auto! -translate-x-1/2 bg-night/40 backdrop-blur-sm"
+            className="absolute bottom-[calc(var(--t-space-block)+env(safe-area-inset-bottom))] left-1/2 min-w-0! w-auto! -translate-x-1/2"
           >
             {intro.skipVideo}
           </Button>

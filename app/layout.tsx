@@ -1,35 +1,41 @@
 import type { Metadata, Viewport } from "next";
-import { Be_Vietnam_Pro, Cormorant_Garamond, Pinyon_Script, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
+import { Playfair_Display } from "next/font/google";
 
 import { meta } from "@/content/client";
-import { palette, themeCssVars } from "@/content/theme";
+import { pageTone, themeCssVars, tones } from "@/content/theme";
 import "./globals.css";
 
 /*
-  Cả ba font đều phải có subset "vietnamese", nếu không dấu tiếng Việt sẽ rơi
-  về font hệ thống và chữ bị lệch nét giữa các từ.
+  Bộ font của khách, nằm ở public/font. Vai trò từng font ở content/theme.ts
+  (`fonts`), và cách chúng ghép thành tiêu đề ở "Hệ chữ" trong globals.css.
 
-  Cormorant khai báo cả italic thật: italic giả do trình duyệt kéo nghiêng làm
+  Bentham KHÔNG có dấu tiếng Việt (thiếu ơ ư và cả dải ạ…ỹ), nên nó chỉ dùng
+  cho tiêu đề chữ Latin. Tiêu đề có dấu tự chuyển sang Old Standard TT — xem
+  `typeFor()` trong lib/typography.ts. Old Standard và Pinyon Script đủ dấu.
+
+  Old Standard khai cả italic thật: italic giả do trình duyệt kéo nghiêng làm
   méo dấu (dấu huyền trong "và" biến thành dấu móc).
 */
-const display = Cormorant_Garamond({
+const display = localFont({
   variable: "--ff-display",
-  subsets: ["latin", "vietnamese"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
+  src: "../public/font/Bentham-Regular.ttf",
+  weight: "400",
   display: "swap",
 });
 
-const body = Be_Vietnam_Pro({
+const body = localFont({
   variable: "--ff-body",
-  subsets: ["latin", "vietnamese"],
-  weight: ["300", "400", "500", "600"],
+  src: [
+    { path: "../public/font/OldStandardTT-Regular.ttf", weight: "400", style: "normal" },
+    { path: "../public/font/OldStandardTT-Italic.ttf", weight: "400", style: "italic" },
+  ],
   display: "swap",
 });
 
-const script = Pinyon_Script({
+const script = localFont({
   variable: "--ff-script",
-  subsets: ["latin", "vietnamese"],
+  src: "../public/font/PinyonScript-Regular.ttf",
   weight: "400",
   display: "swap",
 });
@@ -65,7 +71,7 @@ export const viewport: Viewport = {
   /* Cho layout chạm tới sát tai thỏ — đó là điều làm env(safe-area-inset-*)
      trong globals.css có tác dụng. */
   viewportFit: "cover",
-  themeColor: palette.cream,
+  themeColor: tones[pageTone].bg,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

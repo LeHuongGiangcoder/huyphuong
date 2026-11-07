@@ -33,7 +33,7 @@ export function Rsvp() {
   const { guest } = useGuest();
   const [status, setStatus] = useState<Status>("idle");
   const [attending, setAttending] = useState<"yes" | "no">("yes");
-  const [guests, setGuests] = useState(0);
+  const [guests, setGuests] = useState(1);
 
   const personalized = rsvp.mode === "personalized";
   const fields = rsvp.fields;
@@ -48,7 +48,6 @@ export function Rsvp() {
       name: guest?.name ?? String(data.get("name") ?? "").trim(),
       attending,
       guests: going ? guests : 0,
-      side: String(data.get("side") ?? ""),
       message: String(data.get("message") ?? "").trim(),
     };
 
@@ -83,14 +82,18 @@ export function Rsvp() {
   }
 
   return (
-    <SectionWrapper section="rsvp" width="prose" labelledBy="rsvp-title">
+    <SectionWrapper
+      section="rsvp"
+      width="prose"
+      labelledBy="rsvp-title"
+      /* Chừa chỗ cho hàng chùa vẽ nét ở đáy (ảnh cao ~42% bề ngang) */
+      className="pb-[min(46vw,20rem)]"
+    >
+      {/* Tiêu đề RSVP nghiêng như lời mời viết tay — `type-italic` */}
       <SectionHead
-        eyebrow={rsvp.eyebrow}
-        title={
-          personalized && guest ? `${rsvp.greeting} ${guest.name}` : rsvp.title
-        }
+        title={personalized && guest ? `${rsvp.greeting} ${guest.name}` : rsvp.title}
         titleId="rsvp-title"
-        intro={rsvp.note}
+        titleClassName="type-italic"
       />
 
       <Reveal>
@@ -142,38 +145,27 @@ export function Rsvp() {
             {attending === "yes" ? (
               <fieldset className="flex flex-col gap-tight">
                 <FieldLabel as="legend">{fields.guests.label}</FieldLabel>
-                <Choice
-                  name="guests"
-                  value="0"
-                  checked={guests === 0}
-                  onChange={() => setGuests(0)}
-                >
-                  {fields.guests.none}
-                </Choice>
-                {Array.from({ length: fields.guests.max }, (_, i) => i + 1).map((n) => (
-                  <Choice
-                    key={n}
-                    name="guests"
-                    value={String(n)}
-                    checked={guests === n}
-                    onChange={() => setGuests(n)}
-                  >
-                    {n} người
-                  </Choice>
-                ))}
+                {/* Một hàng chip số thay cho năm dòng radio — gọn trên điện thoại */}
+                <div className="flex flex-wrap gap-tight">
+                  {Array.from({ length: fields.guests.max }, (_, i) => i + 1).map((n) => (
+                    <label key={n} className="cursor-pointer">
+                      <input
+                        type="radio"
+                        name="guests"
+                        value={String(n)}
+                        checked={guests === n}
+                        onChange={() => setGuests(n)}
+                        aria-label={`${n} người`}
+                        className="peer sr-only"
+                      />
+                      <span className="glass flex size-tap items-center justify-center rounded-btn type-numeral text-h4 transition-colors duration-200 peer-checked:border-tone-accent peer-checked:bg-tone-accent/25 peer-focus-visible:outline-2 peer-focus-visible:outline-tone-accent">
+                        {n}
+                      </span>
+                    </label>
+                  ))}
+                </div>
               </fieldset>
             ) : null}
-
-            <Field label={fields.side.label} htmlFor="rsvp-side">
-              <select id="rsvp-side" name="side" defaultValue="" className="field-input">
-                <option value="">—</option>
-                {fields.side.options.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </Field>
 
             <Field label={fields.message.label} htmlFor="rsvp-message">
               <textarea
@@ -186,7 +178,7 @@ export function Rsvp() {
             </Field>
 
             <div className="flex flex-col items-center gap-stack">
-              <Button type="submit" disabled={status === "sending"}>
+              <Button type="submit" variant="accent" disabled={status === "sending"}>
                 {status === "sending" ? rsvp.sending : rsvp.submit}
               </Button>
               <Caption>{rsvp.deadline}</Caption>

@@ -1,91 +1,67 @@
-import { ButtonLink } from "@/components/ui/Button";
-import { Divider } from "@/components/ui/Divider";
-import { Caption, Eyebrow, Heading, Script, SectionHead } from "@/components/ui/Heading";
-import { ImageFrame } from "@/components/ui/ImageFrame";
+import { Caption, Eyebrow, Heading, Subtitle } from "@/components/ui/Heading";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { ceremony, families, venue, weddingInfo } from "@/content/client";
 import { googleCalendarUrl } from "@/lib/calendar";
 
 /**
- * Thiệp mời chính: gia đình hai bên, ngày giờ, địa điểm.
+ * "The Wedding Day": ngày, giờ, địa điểm.
  *
- * Trên điện thoại ba khối xếp dọc; từ md trở lên ảnh nằm cạnh khối chữ. Mọi
- * khoảng cách đi qua gap-block / gap-stack nên nhịp giống hệt các section khác.
+ * Khối chữ nằm ở nửa dưới màn hình để chiếc đèn lớn của tranh nền chiếm nửa
+ * trên — giống một tấm thiệp in. Khối bố mẹ hai bên chỉ hiện khi
+ * `weddingInfo.showFamilies` bật.
  */
 export function WeddingInfo() {
   return (
-    <SectionWrapper section="weddingInfo" labelledBy="wedding-info-title">
-      <SectionHead
-        eyebrow={weddingInfo.eyebrow}
-        title={weddingInfo.title}
-        titleId="wedding-info-title"
-        intro={weddingInfo.intro}
-      />
-
-      {/* --- Gia đình hai bên ------------------------------------- */}
-      <Reveal className="flex flex-col items-center gap-block md:flex-row md:items-start md:justify-center">
-        {families.map((family) => (
-          <div key={family.side} className="flex flex-col items-center gap-tight text-center">
-            <Eyebrow>{family.side}</Eyebrow>
-            <ul className="flex flex-col gap-tight">
-              {family.people.map((person) => (
-                <li key={person.name} className="font-display text-h4">
-                  <span className="text-tone-muted">{person.role} </span>
-                  {person.name}
-                </li>
-              ))}
-            </ul>
-            <Caption>{family.home}</Caption>
-          </div>
-        ))}
-      </Reveal>
-
-      <Reveal className="mt-block flex justify-center">
-        <Divider diamond />
-      </Reveal>
-
-      {/* --- Ngày giờ + địa điểm + ảnh ---------------------------- */}
-      <div className="mt-block flex flex-col items-center gap-block md:flex-row md:items-center md:justify-center">
-        <Reveal className="w-full max-w-[20rem]">
-          <ImageFrame
-            src={weddingInfo.photo}
-            alt={weddingInfo.photoAlt}
-            ratio="4 / 5"
-            sizes="(max-width: 48rem) 80vw, 20rem"
-          />
+    <SectionWrapper
+      section="weddingInfo"
+      width="prose"
+      labelledBy="wedding-info-title"
+      className="flex min-h-[100svh] flex-col justify-end"
+    >
+      <div className="flex flex-col items-center gap-block text-center">
+        <Reveal className="flex flex-col items-center gap-stack">
+          <Heading level="h2" id="wedding-info-title">
+            {weddingInfo.title}
+          </Heading>
+          <p className="type-numeral text-h1">{ceremony.dateShort}</p>
+          <p className="type-numeral text-h2">
+            {ceremony.weekday} <span aria-hidden>|</span> {ceremony.timeLabel}
+          </p>
         </Reveal>
 
-        <Reveal delay={90} className="flex flex-col items-center gap-stack text-center">
-          <div className="flex flex-col items-center gap-tight">
-            <Eyebrow>{weddingInfo.saveTheDateLabel}</Eyebrow>
-            <Heading level="h2">{ceremony.dateShort}</Heading>
-            <Caption>
-              {ceremony.weekday} · {ceremony.timeLabel}
-            </Caption>
-            <Caption>{ceremony.lunar}</Caption>
-          </div>
-
-          <Divider />
-
-          <div className="flex flex-col items-center gap-tight">
-            <Eyebrow>{weddingInfo.venueLabel}</Eyebrow>
-            <Heading level="h3">{venue.name}</Heading>
-            <p className="font-display text-h4">{venue.hall}</p>
-            <Caption>{venue.address}</Caption>
-          </div>
-
-          <Script>{venue.note}</Script>
-
-          <div className="flex w-full flex-col items-center gap-stack sm:flex-row sm:justify-center">
-            <ButtonLink href={venue.mapUrl} target="_blank" rel="noreferrer noopener">
+        <Reveal delay={120} className="flex flex-col items-center gap-tight">
+          <Subtitle>{venue.name}</Subtitle>
+          <Subtitle>{venue.address}</Subtitle>
+          <Subtitle>{venue.hall}</Subtitle>
+          <div className="mt-stack flex flex-wrap items-center justify-center gap-stack text-h4">
+            <a href={venue.mapUrl} target="_blank" rel="noreferrer noopener" className="link-quiet">
               {venue.mapLabel}
-            </ButtonLink>
-            <ButtonLink href={googleCalendarUrl()} target="_blank" rel="noreferrer noopener">
+            </a>
+            <a href={googleCalendarUrl()} target="_blank" rel="noreferrer noopener" className="link-quiet">
               {weddingInfo.calendarLabel}
-            </ButtonLink>
+            </a>
           </div>
         </Reveal>
+
+        {weddingInfo.showFamilies ? (
+          <Reveal className="flex flex-col items-center gap-block sm:flex-row sm:items-start sm:justify-center">
+            {families.map((family) => (
+              <div key={family.side} className="flex flex-col items-center gap-tight">
+                <Eyebrow>{family.side}</Eyebrow>
+                <ul className="flex flex-col gap-tight">
+                  {family.people.map((person) => (
+                    <li key={person.name} className="type-lead not-italic">
+                      <span className="text-tone-muted">{person.role} </span>
+                      {person.name}
+                    </li>
+                  ))}
+                </ul>
+                <Caption>{family.home}</Caption>
+              </div>
+            ))}
+          </Reveal>
+        ) : null}
       </div>
     </SectionWrapper>
   );
