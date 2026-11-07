@@ -38,7 +38,10 @@ export function RomanticSky() {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const find = (id: string) => {
       const el = stage.querySelector<HTMLElement>(`[data-id="${id}"]`);
-      return { el, float: el?.querySelector<HTMLElement>("[data-float]") ?? null };
+      return {
+        el,
+        float: el?.querySelector<HTMLElement>("[data-float]") ?? null,
+      };
     };
     const lanterns = R.lanterns.map((s) => ({ s, ...find(s.id) }));
     const clouds = R.clouds.map((s) => ({ s, ...find(s.id) }));
@@ -53,7 +56,13 @@ export function RomanticSky() {
     let ready = false;
     let destroyed = false;
 
-    const place = (el: HTMLElement | null, float: HTMLElement | null, x: number, y: number, deg: number) => {
+    const place = (
+      el: HTMLElement | null,
+      float: HTMLElement | null,
+      x: number,
+      y: number,
+      deg: number,
+    ) => {
       if (!el) return;
       el.style.left = "0px";
       el.style.top = "0px";
@@ -135,11 +144,13 @@ export function RomanticSky() {
     media.addEventListener("change", onMotion);
 
     draw();
-    Promise.all([...stage.querySelectorAll("img")].map((img) => img.decode().catch(() => {}))).then(() => {
-      if (destroyed) return;
-      ready = true;
-      measure();
-    });
+    Promise.all([...stage.querySelectorAll("img")].map((img) => img.decode().catch(() => {}))).then(
+      () => {
+        if (destroyed) return;
+        ready = true;
+        measure();
+      },
+    );
 
     return () => {
       destroyed = true;
@@ -152,7 +163,15 @@ export function RomanticSky() {
   }, []);
 
   const sprite = (
-    s: { id: string; name: string; x: number; y: number; w: number; opacity: number; blur: number },
+    s: {
+      id: string;
+      name: string;
+      x: number;
+      y: number;
+      w: number;
+      opacity: number;
+      blur: number;
+    },
     glow: boolean,
   ) => {
     const art = element(s.name);
@@ -213,7 +232,9 @@ export function RomanticSky() {
         <div
           ref={stageRef}
           className="absolute top-0 left-1/2 h-full -translate-x-1/2"
-          style={{ aspectRatio: sky?.width && sky.height ? `${sky.width} / ${sky.height}` : "941 / 1672" }}
+          style={{
+            aspectRatio: sky?.width && sky.height ? `${sky.width} / ${sky.height}` : "941 / 1672",
+          }}
         >
           <div className="absolute inset-0">{R.clouds.map((c) => sprite(c, false))}</div>
           <div className="absolute inset-0">{R.lanterns.map((l) => sprite(l, true))}</div>
