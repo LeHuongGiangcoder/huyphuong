@@ -517,7 +517,7 @@ export const hero = {
 /* -------------------------------------------------------------- LOVE STORY */
 
 export const loveStory = {
-  title: "Mọi thứ bắt đầu từ một điều ước",
+  title: "Từ một lời ước hẹn được gửi lên bầu trời đến lời hứa gắn bó trọn đời",
   /**
    * Mỗi chương là một mốc trên dòng thời gian, xếp so le trái phải.
    * `icon` là tên hình vẽ nét trong brand/elements.
