@@ -62,7 +62,19 @@ export function SectionWrapper({
         <div aria-hidden className={`absolute inset-0 -z-30 wash-${spec.wash}`} />
       ) : null}
 
-      {background ? (
+      {background && spec.backgroundFit === "top" && background.width && background.height ? (
+        /* Ảnh rộng bằng màn hình, đúng tỉ lệ, neo đầu section, trôi cùng chữ */
+        <div aria-hidden className="absolute inset-0 -z-20 overflow-clip">
+          <Image
+            src={background.src}
+            alt=""
+            width={background.width}
+            height={background.height}
+            sizes="100vw"
+            className="fade-bottom h-auto w-full"
+          />
+        </div>
+      ) : background ? (
         /*
           `immersive`: lớp ảnh dính vào khung nhìn (sticky, cao đúng một màn
           hình) trong suốt chiều dài section, nên chữ cuộn qua một bức tranh
@@ -72,19 +84,22 @@ export function SectionWrapper({
         */
         <div aria-hidden className={`absolute inset-0 -z-20 ${spec.immersive ? "overflow-clip" : ""}`}>
           <div className={spec.immersive ? "fade-edges-y sticky top-0 h-[100lvh]" : "absolute inset-0"}>
-            {/* Nền đứng yên tải sẵn — lazy thì cuộn nhanh sẽ thấy một khoảng trời trống */}
-            <Image
-              src={background.src}
-              alt=""
-              fill
-              sizes="100vw"
-              loading={spec.immersive ? "eager" : "lazy"}
-              className="object-cover"
-            />
-            {/* Lớp phủ bằng chính màu nền của tông, để chữ đọc được dù ảnh sáng hay tối */}
-            {(spec.overlay ?? 0.7) > 0 ? (
-              <div className="absolute inset-0 bg-tone-bg" style={{ opacity: spec.overlay ?? 0.7 }} />
-            ) : null}
+            {/* next/image `fill` cần cha relative/absolute — sticky không tính */}
+            <div className="relative size-full">
+              {/* Nền đứng yên tải sẵn — lazy thì cuộn nhanh sẽ thấy một khoảng trời trống */}
+              <Image
+                src={background.src}
+                alt=""
+                fill
+                sizes="100vw"
+                loading={spec.immersive ? "eager" : "lazy"}
+                className="object-cover"
+              />
+              {/* Lớp phủ bằng chính màu nền của tông, để chữ đọc được dù ảnh sáng hay tối */}
+              {(spec.overlay ?? 0.7) > 0 ? (
+                <div className="absolute inset-0 bg-tone-bg" style={{ opacity: spec.overlay ?? 0.7 }} />
+              ) : null}
+            </div>
           </div>
         </div>
       ) : null}

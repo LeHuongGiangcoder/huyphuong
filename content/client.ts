@@ -95,6 +95,13 @@ export type SectionDesign = {
    * qua một dải đêm thay vì một đường cắt.
    */
   immersive?: boolean;
+  /**
+   * Cách trải ảnh nền. "cover" (mặc định) phủ kín section. "top": ảnh giữ
+   * đúng tỉ lệ, rộng bằng màn hình, neo ở đầu section và trôi cùng nội dung,
+   * đáy ảnh tan vào màu nền — dùng cho section dài mà bố cục cần chữ nằm
+   * đúng chỗ trống của tranh (vd. dòng thời gian dưới chùm đèn).
+   */
+  backgroundFit?: "cover" | "top";
   /** Không có ảnh nền: trời chuyển dần từ màu tông xuống tím ấm ("down") hoặc ngược lại ("up"). */
   wash?: "down" | "up";
   /** Vân giấy lặp kín nền. */
@@ -129,12 +136,14 @@ export const design: Record<SectionId, SectionDesign> = {
     overlay: 0,
     immersive: true,
   },
+  /* Section dài hơn một màn hình: tranh trôi cùng chữ thay vì đứng yên, để
+     dòng thời gian luôn nằm dưới chùm đèn chứ không trôi đè lên chúng */
   loveStory: {
     anchor: "love-story",
     tone: "night",
     background: "sky-lanterns-violet",
-    overlay: 0.2,
-    immersive: true,
+    backgroundFit: "top",
+    overlay: 0,
   },
   agenda: {
     anchor: "agenda",

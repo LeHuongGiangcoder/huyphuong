@@ -78,6 +78,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang={meta.lang}
+      /* Extension trình duyệt (Liner, BE…) hay tự chèn attribute vào <html>/<body>
+         trước khi React nhận trang — không phải lỗi của site, đừng báo đỏ. */
+      suppressHydrationWarning
       className={`${display.variable} ${body.variable} ${script.variable} ${names.variable}`}
     >
       <head>
@@ -88,7 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <style>{`[data-reveal]{opacity:1 !important}`}</style>
         </noscript>
       </head>
-      <body>{children}</body>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
