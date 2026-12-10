@@ -6,13 +6,16 @@ khách mới chỉ cần ghi đè file, không phải sửa code:
 | File | Dùng ở | Tỉ lệ nên dùng |
 |---|---|---|
 | `intro.jpg` | nền màn mở thiệp | dọc, 3:4 |
-| `hero.jpg` | nền trang bìa | dọc, 4:5 — cũng là ảnh OG khi dán link |
+| `hero.jpg` | nền trang bìa | dọc, 4:5 |
+| `og.jpg` | ảnh hiện khi dán link lên Zalo / Facebook | ngang, đúng 1200 × 630 |
 | `couple-01…04.jpg` | bốn chương Love Story | dọc, 3:4 |
 | `couple-05.jpg` | Thông tin lễ cưới | dọc, 4:5 |
 | `couple-06.jpg` | Lời cảm ơn | dọc, 4:5 |
-| `gallery-01…06.jpg` | Album | dọc, 2:3 |
+| `gallery-01…15.jpg` | Album | dọc, 2:3 — cạnh dài 1600px |
 
-Thêm ảnh album thì thêm `gallery-07.jpg`… rồi khai trong `gallery.shots`.
+Thêm ảnh album thì thêm `gallery-16.jpg`… rồi khai trong `gallery.shots`.
+Ảnh ngang mà cắt vào khung dọc sẽ mất người thì khai `shape: "square"`, và
+`focus` để chọn phần giữ lại khi cắt.
 Ảnh nào cũng được `object-cover` nên tỉ lệ lệch một chút không bị méo, chỉ bị
 cắt bớt hai mép.
 

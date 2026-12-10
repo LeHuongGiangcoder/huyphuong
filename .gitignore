@@ -28,3 +28,6 @@ yarn-debug.log*
 yarn-error.log*
 .eslintcache
 *.tsbuildinfo
+
+# skill glow-test: báo cáo + bản gốc asset trước khi tối ưu
+/.glow-test/

@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 
 import { useGuest } from "@/components/experience/GuestProvider";
 import { Button } from "@/components/ui/Button";
-import { Caption, Heading, Script, SectionHead } from "@/components/ui/Heading";
+import { Caption, Heading, Lead, SectionHead } from "@/components/ui/Heading";
 import { Choice, Field, FieldLabel } from "@/components/ui/Field";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
@@ -98,7 +98,7 @@ export function Rsvp() {
         {status === "sent" ? (
           <div role="status" className="flex flex-col items-center gap-stack text-center">
             <Heading level="h3">{rsvp.successTitle}</Heading>
-            <Script>{rsvp.successNote}</Script>
+            <Lead>{rsvp.successNote}</Lead>
             <Button variant="outline" onClick={() => setStatus("idle")}>
               Sửa lại câu trả lời
             </Button>
@@ -150,14 +150,14 @@ export function Rsvp() {
                     onClick={() => setGuests((n) => Math.max(1, n - 1))}
                     disabled={guests <= 1}
                     aria-label="Bớt một người"
-                    className="glass flex size-tap items-center justify-center rounded-btn text-h4 leading-none hover:border-tone-accent focus-visible:outline-2 focus-visible:outline-tone-accent disabled:cursor-not-allowed disabled:text-tone-muted"
+                    className="glass flex size-tap items-center justify-center rounded-btn text-heading leading-none hover:border-tone-accent focus-visible:outline-2 focus-visible:outline-tone-accent disabled:cursor-not-allowed disabled:text-tone-muted"
                   >
                     −
                   </button>
                   <output
                     aria-live="polite"
                     aria-label={`${guests} người`}
-                    className="min-w-[2ch] text-center type-numeral text-h3 text-tone-accent"
+                    className="min-w-[2ch] text-center type-numeral"
                   >
                     {guests}
                   </output>
@@ -166,7 +166,7 @@ export function Rsvp() {
                     onClick={() => setGuests((n) => Math.min(fields.guests.max, n + 1))}
                     disabled={guests >= fields.guests.max}
                     aria-label="Thêm một người"
-                    className="glass flex size-tap items-center justify-center rounded-btn text-h4 leading-none hover:border-tone-accent focus-visible:outline-2 focus-visible:outline-tone-accent disabled:cursor-not-allowed disabled:text-tone-muted"
+                    className="glass flex size-tap items-center justify-center rounded-btn text-heading leading-none hover:border-tone-accent focus-visible:outline-2 focus-visible:outline-tone-accent disabled:cursor-not-allowed disabled:text-tone-muted"
                   >
                     +
                   </button>

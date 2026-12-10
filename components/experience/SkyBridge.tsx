@@ -32,7 +32,7 @@ export function SkyBridge({ children }: { children: ReactNode }) {
 
   return (
     <div
-      className="sky-bridge bg-tone-bg"
+      className="sky-bridge"
       data-tone={design[B.upper].tone}
       data-sky-bridge={JSON.stringify(B.scroll)}
     >

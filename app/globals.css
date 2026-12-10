@@ -42,33 +42,25 @@
   --color-tone-contrast: var(--t-section-contrast);
 
   /* ---- chữ ------------------------------------------------- */
-  --font-display: var(--t-font-display);
   --font-body: var(--t-font-body);
   --font-script: var(--t-font-script);
-  --font-names: var(--t-font-names);
 
-  --text-display: var(--t-text-display);
-  --text-display--line-height: var(--t-leading-display);
-  --text-display--letter-spacing: var(--t-tracking-display);
-  --text-h1: var(--t-text-h1);
-  --text-h1--line-height: var(--t-leading-h1);
-  --text-h1--letter-spacing: var(--t-tracking-h1);
-  --text-h2: var(--t-text-h2);
-  --text-h2--line-height: var(--t-leading-h2);
-  --text-h2--letter-spacing: var(--t-tracking-h2);
-  --text-h3: var(--t-text-h3);
-  --text-h3--line-height: var(--t-leading-h3);
-  --text-h4: var(--t-text-h4);
-  --text-h4--line-height: var(--t-leading-h4);
+  /* Bảy bậc chữ — xem `typeScale` trong content/theme.ts */
+  --text-names: var(--t-text-names);
+  --text-names--line-height: var(--t-leading-names);
+  --text-title: var(--t-text-title);
+  --text-title--line-height: var(--t-leading-title);
+  --text-heading: var(--t-text-heading);
+  --text-heading--line-height: var(--t-leading-heading);
   --text-lead: var(--t-text-lead);
   --text-lead--line-height: var(--t-leading-lead);
   --text-base: var(--t-text-body);
   --text-base--line-height: var(--t-leading-body);
   --text-small: var(--t-text-small);
   --text-small--line-height: var(--t-leading-small);
-  --text-eyebrow: var(--t-text-eyebrow);
-  --text-eyebrow--line-height: var(--t-leading-eyebrow);
-  --text-eyebrow--letter-spacing: var(--t-tracking-eyebrow);
+  --text-label: var(--t-text-label);
+  --text-label--line-height: var(--t-leading-label);
+  --text-label--letter-spacing: var(--t-tracking-label);
 
   /* ---- khoảng cách ---------------------------------------- */
   --spacing-gutter: var(--t-space-gutter);
@@ -77,6 +69,7 @@
   --spacing-stack: var(--t-space-stack);
   --spacing-tight: var(--t-space-tight);
   --spacing-tap: var(--t-size-tap);
+  --spacing-btn: var(--t-size-btn);
 
   --container-site: var(--t-size-container-site);
   --container-prose: var(--t-size-container-prose);
@@ -153,8 +146,8 @@ body[data-locked="true"] {
   h2,
   h3,
   h4 {
-    font-family: var(--t-font-display);
-    font-weight: var(--t-weight-display);
+    font-family: var(--t-font-body);
+    font-weight: var(--t-weight-body);
     text-wrap: balance;
   }
 }
@@ -237,6 +230,73 @@ body[data-locked="true"] {
     flex: none;
   }
 
+  /* ------------------------------------------------------------
+     Màn xem ảnh lớn (components/ui/Lightbox) — <dialog> phủ kín màn hình,
+     nền là màu đêm sâu nhất, ảnh vuốt ngang bằng cuộn gốc có snap.
+     ------------------------------------------------------------ */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    color: var(--t-section-fg);
+    background-color: var(--t-color-night-veil);
+    overscroll-behavior: contain;
+  }
+
+  .lightbox::backdrop {
+    background-color: var(--t-color-night-veil);
+  }
+
+  /* Trang phía sau không cuộn theo khi lightbox mở */
+  html:has(.lightbox[open]) {
+    overflow: hidden;
+  }
+
+  .lightbox-track {
+    display: flex;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .lightbox-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lightbox-track > * {
+    flex: none;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  /* Thanh nút nổi trên ảnh, chừa tai thỏ và vạch home của iPhone */
+  .lightbox-bar {
+    position: absolute;
+    inset-inline: 0;
+    display: flex;
+    align-items: center;
+    padding-top: max(var(--t-space-stack), env(safe-area-inset-top));
+    padding-bottom: max(var(--t-space-stack), env(safe-area-inset-bottom));
+    padding-left: max(var(--t-space-gutter), env(safe-area-inset-left));
+    padding-right: max(var(--t-space-gutter), env(safe-area-inset-right));
+    pointer-events: none;
+  }
+
+  .lightbox-bar > * {
+    pointer-events: auto;
+  }
+
   /* Ô nhập của form RSVP. Giữ font-size >= 16px, nếu nhỏ hơn iOS Safari
      sẽ tự phóng cả trang khi người dùng chạm vào ô. */
   /*
@@ -297,7 +357,7 @@ body[data-locked="true"] {
 
   /* Dải phủ ở đáy một cảnh, tan dần về màu nền tông */
   .dissolve-bottom {
-    background-image: linear-gradient(transparent, var(--t-section-bg) 92%);
+    background-image: linear-gradient(transparent, var(--sky-bottom, var(--t-section-bg)) 92%);
   }
 
   /* Quầng sáng quanh đèn lớn khi được thắp */
@@ -363,42 +423,54 @@ body[data-locked="true"] {
      ------------------------------------------------------------
      Font và cỡ lấy từ content/theme.ts; ở đây chỉ ghép chúng thành vai trò.
      Component trong components/ui/Heading.tsx dùng đúng các class này, nên
-     section chỉ cần chọn vai trò (tiêu đề, giờ, câu dẫn…), không chọn font.
+     section chỉ chọn vai trò, không chọn font hay cỡ.
 
-       type-title     tiêu đề section — một bậc   "NGÀY TRỌNG ĐẠI"
-       type-subtitle  dòng phụ dưới tiêu đề       "một ngày để nhớ mãi"
-       type-kicker    nhãn nhỏ in hoa             "ĐỊA ĐIỂM"
-       type-numeral   số: ngày, giờ               "20.12.2026"
-       type-heading   tiêu đề một mục             "Lời ngỏ"
-       type-lead      câu nghiêng dẫn chuyện      "Huy ngỏ lời yêu Phương…"
-       type-note      ghi chú nhỏ, mờ hơn         địa chỉ, hạn trả lời
-       type-script    chữ viết tay                chữ ký
-       type-names     tên cô dâu chú rể           hero
+       vai trò        họ chữ      bậc       ví dụ
+       type-names     script      names     "Quý Huy & Hà Phương"
+       type-title     script      title     "Ngày Trọng Đại"
+       type-kicker    body ngh.   body      "Trân trọng kính mời", "Album"
+       type-subtitle  body ngh.   body      "một ngày để nhớ mãi"
+       type-numeral   body        heading   "20.12.2026", "17:00"
+       type-heading   body        heading   "Lời ngỏ", tên nhà hàng
+       type-lead      body ngh.   lead      câu dẫn chuyện, câu trích
+       type-body      body        body      tên mục trong danh sách
+       type-note      body        small     địa chỉ, ghi chú, hạn trả lời
+       type-script    script      heading   chữ ký
+       type-label     body HOA    label     nút, nhãn ô nhập
 
-     Không dùng in hoa nhỏ (small-caps) ở bất kỳ đâu: font không có bộ
-     small-caps thật, trình duyệt tự thu nhỏ chữ hoa nên nét mảnh lệch nhau
-     và chữ đầu từ to vống lên.
-
-     `type-vi` đổi họ chữ sang Old Standard cho chữ có dấu: Bentham không
-     có ơ ư ạ…ỹ, để nó tự rơi về font khác là một chữ hai kiểu nét.
-     Heading tự gắn class này (lib/typography.ts) — không cần nhớ.
+     Chỉ `type-label` in hoa, và chỉ dùng cho nhãn giao diện. Lời mời, câu
+     trích, câu nhấn, nhãn trên tiêu đề đều viết thường — in hoa làm câu chữ
+     thành biển báo. Không dùng small-caps: font không có bộ small-caps thật.
+     Không đặt italic lên Pinyon — chữ viết tay vốn đã nghiêng.
      ============================================================ */
 
-  /* Mọi tiêu đề section đều là đúng class này — không biến thể, không ghi đè
-     cỡ. In hoa toàn bộ thay vì in hoa nhỏ: in hoa nhỏ làm chữ đầu mỗi từ to
-     hơn hẳn phần còn lại, nhìn thành "chữ to chữ nhỏ". */
+  .type-names {
+    font-family: var(--t-font-script);
+    font-size: var(--t-text-names);
+    line-height: var(--t-leading-names);
+    color: var(--t-section-fg);
+  }
+
+  /* Mọi tiêu đề section đều là đúng class này — không biến thể, không ghi đè cỡ */
   .type-title {
-    font-family: var(--t-font-body);
+    font-family: var(--t-font-script);
     font-size: var(--t-text-title);
     line-height: var(--t-leading-title);
-    letter-spacing: var(--t-tracking-title);
-    text-transform: uppercase;
-    font-weight: var(--t-weight-display);
     color: var(--t-section-accent);
     text-wrap: balance;
   }
 
-  /* Dòng phụ dưới tiêu đề: nghiêng, nhỏ, nhạt — đứng sau tiêu đề một bậc rõ ràng */
+  /* Nhãn đứng trên tiêu đề / trên một khối: nghiêng, màu nhấn, viết thường */
+  .type-kicker {
+    font-family: var(--t-font-body);
+    font-size: var(--t-text-body);
+    line-height: var(--t-leading-body);
+    letter-spacing: 0.02em;
+    font-style: italic;
+    color: var(--t-section-accent);
+  }
+
+  /* Dòng phụ dưới tiêu đề: nghiêng, nhạt — đứng sau tiêu đề một bậc rõ ràng */
   .type-subtitle {
     font-family: var(--t-font-body);
     font-size: var(--t-text-body);
@@ -407,30 +479,21 @@ body[data-locked="true"] {
     color: var(--t-section-muted);
   }
 
-  .type-kicker {
-    font-family: var(--t-font-body);
-    font-size: var(--t-text-eyebrow);
-    line-height: var(--t-leading-eyebrow);
-    letter-spacing: var(--t-tracking-eyebrow);
-    text-transform: uppercase;
-    color: var(--t-section-accent);
-  }
-
-  /* Số dùng Old Standard: chữ số của Bentham là kiểu cổ (lên xuống so le),
-     còn ngày giờ trong bộ thiết kế là chữ số đứng thẳng hàng */
+  /* Chữ số đứng thẳng hàng cho ngày giờ */
   .type-numeral {
     font-family: var(--t-font-body);
-    font-size: var(--t-text-h3);
-    line-height: var(--t-leading-h3);
+    font-size: var(--t-text-heading);
+    line-height: var(--t-leading-heading);
     font-variant-numeric: lining-nums;
     color: var(--t-section-accent);
   }
 
   .type-heading {
-    font-family: var(--t-font-display);
-    font-size: var(--t-text-h3);
-    line-height: var(--t-leading-h3);
+    font-family: var(--t-font-body);
+    font-size: var(--t-text-heading);
+    line-height: var(--t-leading-heading);
     color: var(--t-section-fg);
+    text-wrap: balance;
   }
 
   .type-lead {
@@ -443,6 +506,13 @@ body[data-locked="true"] {
     text-wrap: pretty;
   }
 
+  .type-body {
+    font-family: var(--t-font-body);
+    font-size: var(--t-text-body);
+    line-height: var(--t-leading-body);
+    color: var(--t-section-fg);
+  }
+
   .type-note {
     font-family: var(--t-font-body);
     font-size: var(--t-text-small);
@@ -452,21 +522,18 @@ body[data-locked="true"] {
 
   .type-script {
     font-family: var(--t-font-script);
-    font-size: var(--t-text-h3);
-    line-height: var(--t-leading-h3);
+    font-size: var(--t-text-heading);
+    line-height: var(--t-leading-heading);
     color: var(--t-section-accent);
   }
 
-  .type-names {
-    font-family: var(--t-font-names);
-    font-size: var(--t-text-h1);
-    line-height: var(--t-leading-h1);
-    color: var(--t-section-fg);
-  }
-
-  /* Đứng cuối để thắng các vai trò ở trên khi cùng gắn lên một phần tử */
-  .type-vi {
+  /* Nhãn giao diện — nút, nhãn ô nhập. Màu theo chỗ đặt, không tự đặt màu. */
+  .type-label {
     font-family: var(--t-font-body);
+    font-size: var(--t-text-label);
+    line-height: var(--t-leading-label);
+    letter-spacing: var(--t-tracking-label);
+    text-transform: uppercase;
   }
 
   /* ------------------------------------------------------------
@@ -543,11 +610,16 @@ body[data-locked="true"] {
     -webkit-mask-image: linear-gradient(transparent, #000 12%);
     mask-image: linear-gradient(transparent, #000 12%);
   }
+  /* Đáy tan nằm ở khung (cao đúng hàng của section dưới), không ở ảnh: màn
+     rộng kéo tranh dọc cao hơn section, nếu tan ở đáy ảnh thì đoạn tan bị
+     cắt mất và lộ một đường cứng ở đáy section. */
   .sky-bridge-lower {
     grid-area: 2 / 1;
     z-index: -2;
     margin-top: calc(-1 * var(--sky-blend));
     overflow: clip;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - var(--sky-blend) * 2.5), transparent);
+    mask-image: linear-gradient(#000 calc(100% - var(--sky-blend) * 2.5), transparent);
   }
   .sky-bridge-lower > img {
     --sky-fade: linear-gradient(
@@ -565,6 +637,26 @@ body[data-locked="true"] {
   .sky-bridge-sky {
     grid-area: 2 / 1;
     z-index: -1;
+  }
+
+  /*
+    Một lát của dải trời chung (page.tsx). --sky-top là màu mép trên của
+    section, --sky-bottom là màu mép trên của section kế tiếp — hai lát kề
+    nhau luôn trùng màu ở đường nối.
+  */
+  /* Chuyển màu theo smoothstep chứ không thẳng: độ dốc về 0 ở hai mép lát,
+     nên chỗ dải trời đổi chiều (sáng dần → tối dần) không gấp thành một nếp
+     mà mắt đọc ra là đường cắt. Các mốc là smoothstep tại 1/6, 2/6…5/6. */
+  .sky-slice {
+    background-image: linear-gradient(
+      var(--sky-top),
+      color-mix(in oklab, var(--sky-bottom) 7.4%, var(--sky-top)) 16.67%,
+      color-mix(in oklab, var(--sky-bottom) 25.9%, var(--sky-top)) 33.33%,
+      color-mix(in oklab, var(--sky-bottom) 50%, var(--sky-top)) 50%,
+      color-mix(in oklab, var(--sky-bottom) 74.1%, var(--sky-top)) 66.67%,
+      color-mix(in oklab, var(--sky-bottom) 92.6%, var(--sky-top)) 83.33%,
+      var(--sky-bottom)
+    );
   }
 
   /* Trời chuyển dần từ đêm xuống tím ấm (`wash: "down"`) hoặc ngược lại */
@@ -623,6 +715,129 @@ body[data-locked="true"] {
     .glass:hover {
       background-color: color-mix(in srgb, var(--t-section-fg) 15%, transparent);
       border-color: color-mix(in srgb, var(--t-section-fg) 34%, transparent);
+    }
+  }
+
+  /*
+    Một mốc trên dòng thời gian (chương trình, câu chuyện…). Chưa tới thì chữ
+    nhạt màu muted và chỉ có một chấm than nguội; Motion thêm `is-lit` khi
+    cuộn tới → đốm lửa bùng lên, chữ sáng về màu thật, dây nối được tô.
+    Nhạt bằng màu, không bằng opacity.
+  */
+  .milestone :is(.type-numeral, .type-lead) {
+    color: var(--t-section-muted);
+    transition: color var(--t-duration-slow) var(--t-ease);
+  }
+  .milestone.is-lit .type-numeral {
+    color: var(--t-section-accent);
+  }
+  .milestone.is-lit .type-lead {
+    color: var(--t-section-fg);
+  }
+
+  .milestone-rail {
+    position: relative;
+    width: 1px;
+    background-color: var(--t-section-line);
+    overflow: hidden;
+  }
+  .milestone-rail::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(var(--t-section-line), var(--t-section-accent));
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform var(--t-duration-slow) var(--t-ease);
+  }
+  .milestone.is-lit .milestone-rail::after {
+    transform: scaleY(1);
+  }
+
+  /* Khung đốm lửa: cỡ theo em để đi cùng cỡ chữ của mốc */
+  .milestone-flame {
+    position: relative;
+    display: block;
+    width: 1.5em;
+    height: 1.9em;
+  }
+  /* Than nguội → ngọn lửa hình giọt nước */
+  .milestone-flame::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0.2em;
+    width: 0.9em;
+    height: 0.9em;
+    margin-left: -0.45em;
+    border-radius: 50% 0 50% 50%;
+    background: radial-gradient(
+      circle at 62% 38%,
+      var(--t-color-ivory) 0 12%,
+      var(--t-color-amber) 30%,
+      var(--t-color-ember) 72%,
+      var(--t-color-honey)
+    );
+    transform: rotate(-45deg) scale(0.42);
+    filter: grayscale(1) brightness(0.55);
+    transition:
+      transform var(--t-duration-slow) var(--t-ease),
+      filter var(--t-duration-slow) var(--t-ease);
+  }
+  /* Quầng sáng toả quanh lửa */
+  .milestone-flame::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -0.6em;
+    width: 3.2em;
+    height: 3.2em;
+    margin-left: -1.6em;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--t-color-amber) 55%, transparent),
+      color-mix(in srgb, var(--t-color-ember) 18%, transparent) 55%,
+      transparent
+    );
+    transform: scale(0);
+    transition: transform var(--t-duration-slow) var(--t-ease);
+  }
+  .milestone.is-lit .milestone-flame::before {
+    transform: rotate(-45deg) scale(1);
+    filter: none;
+    animation: milestone-flicker 2.4s ease-in-out var(--t-duration-slow) infinite;
+  }
+  .milestone.is-lit .milestone-flame::after {
+    transform: scale(1);
+    animation: milestone-glow 2.4s ease-in-out var(--t-duration-slow) infinite;
+  }
+
+  @keyframes milestone-flicker {
+    0%,
+    100% {
+      transform: rotate(-45deg) scale(1);
+    }
+    30% {
+      transform: rotate(-41deg) scale(0.94, 1.06);
+    }
+    55% {
+      transform: rotate(-48deg) scale(1.04, 0.97);
+    }
+    80% {
+      transform: rotate(-44deg) scale(0.97, 1.03);
+    }
+  }
+  @keyframes milestone-glow {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    45% {
+      transform: scale(1.12);
+    }
+    70% {
+      transform: scale(0.94);
     }
   }
 

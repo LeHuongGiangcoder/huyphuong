@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Nhãn của một ô nhập — in hoa, nhỏ, cùng cỡ với eyebrow. */
+/** Nhãn của một ô nhập — nhãn giao diện, in hoa nhỏ (`type-label`). */
 export function FieldLabel({
   htmlFor,
   as: Tag = "label",
@@ -10,7 +10,7 @@ export function FieldLabel({
   as?: "label" | "legend";
   children: ReactNode;
 }) {
-  const className = "type-kicker text-tone-muted";
+  const className = "type-label text-tone-muted";
   return Tag === "legend" ? (
     <legend className={className}>{children}</legend>
   ) : (

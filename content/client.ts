@@ -1,5 +1,5 @@
 import type { BackgroundName, DividerName, ElementName, TextureName } from "@/content/assets";
-import type { Tone } from "@/content/theme";
+import type { PaletteKey, Tone } from "@/content/theme";
 
 /**
  * NỘI DUNG CỦA KHÁCH — làm site mới thì sửa duy nhất file này (và theme.ts,
@@ -38,11 +38,11 @@ export const sections: SectionId[] = [
   "hero",
   "weddingInfo",
   "loveStory",
+  "gallery",
   "agenda",
   "dresscode",
   "rsvp",
   "thankYou",
-  /* "gallery" — tạm ẩn: chưa có ảnh thật của cặp đôi */
 ];
 
 /* ----------------------------------------------------------- MẶT NHÌN */
@@ -102,6 +102,14 @@ export type SectionDesign = {
    * đúng chỗ trống của tranh (vd. dòng thời gian dưới chùm đèn).
    */
   backgroundFit?: "cover" | "top";
+  /**
+   * Màu trời ở MÉP TRÊN section, tên một màu trong `palette` (theme.ts).
+   * Cả trang là một dải trời liền: mỗi section tô gradient từ màu của nó tới
+   * màu của section kế tiếp, nên đường nối nào cũng trùng màu dù section cao
+   * thấp khác nhau trên từng máy. Tranh nền của section tan mép vào dải này.
+   * Bỏ trống = section tự tô màu phẳng của tông (kiểu cũ).
+   */
+  sky?: PaletteKey;
   /** Không có ảnh nền: trời chuyển dần từ màu tông xuống tím ấm ("down") hoặc ngược lại ("up"). */
   wash?: "down" | "up";
   /** Vân giấy lặp kín nền. */
@@ -133,28 +141,39 @@ export type SectionDesign = {
 export const design: Record<SectionId, SectionDesign> = {
   /* Intro + hero là một cảnh đèn trời liên tục — nền do LanternSky vẽ, xem `lanternScene` */
   intro: { anchor: "intro", tone: "night", background: null },
-  hero: { anchor: "hero", tone: "night", background: null },
+  hero: { anchor: "hero", tone: "night", background: null, sky: "dusk" },
   /*
-    Từ đây trở xuống là một bầu trời đêm liền mạch: mỗi section có tranh nền
-    riêng, đứng yên khi chữ cuộn qua, rồi tan qua dải đêm sang tranh kế tiếp.
-    Đèn lớn → chuyện tình dưới trời đèn → trời mây → tím dần → bình minh tím ấm.
+    Cả trang là MỘT dải trời, cắt ra cho từng section theo `sky` (màu ở mép
+    trên): chạng vạng sau hero → đêm chàm → tím ấm ở RSVP → đêm → trời đèn
+    của màn cuối. Tranh nền của từng section tan mép vào dải trời này, nên
+    không còn đường cắt hay dải tối giữa hai section.
   */
   /* Ngày trọng đại + chuyện tình chung một bầu trời: hai tranh nền và bốn
      chiếc đèn bay xuyên đường nối do `skyBridge` vẽ, hai section chỉ còn chữ.
      Chiếc đèn lớn của ngày trọng đại vẫn là lớp riêng, xem `lanternFlight`. */
-  weddingInfo: { anchor: "wedding-info", tone: "night", transparent: true },
-  loveStory: { anchor: "love-story", tone: "night", transparent: true },
+  weddingInfo: { anchor: "wedding-info", tone: "night", transparent: true, sky: "dusk" },
+  loveStory: { anchor: "love-story", tone: "night", transparent: true, sky: "night" },
+  /* Album: trời đèn tím đứng yên sau dải ảnh, phủ nhẹ để ảnh nổi lên trên tranh */
+  gallery: {
+    anchor: "gallery",
+    tone: "night",
+    background: "sky-lanterns-violet",
+    overlay: 0.35,
+    immersive: true,
+    sky: "night",
+  },
   agenda: {
     anchor: "agenda",
     tone: "night",
     background: "sky-night-clouds",
     overlay: 0,
     immersive: true,
+    sky: "night",
   },
   dresscode: {
     anchor: "dresscode",
     tone: "night",
-    wash: "down",
+    sky: "night",
     decor: [
       { name: "lantern-glow", at: "top-[2%] right-[6%] w-[22%] max-w-[9rem]", sway: true, parallax: 30 },
     ],
@@ -162,12 +181,11 @@ export const design: Record<SectionId, SectionDesign> = {
   rsvp: {
     anchor: "rsvp",
     tone: "night",
-    wash: "up",
+    sky: "plum",
     decor: [{ name: "temple-line", at: "bottom-0 inset-x-0 w-full", sizes: "100vw" }],
   },
   /* Màn cuối: trời đèn bay chậm, mây trôi — nền do `romanticSky` vẽ */
-  thankYou: { anchor: "thank-you", tone: "night", scene: "romanticSky" },
-  gallery: { anchor: "gallery", tone: "night" },
+  thankYou: { anchor: "thank-you", tone: "night", scene: "romanticSky", sky: "night" },
 };
 
 /* ------------------------------------------------------------------ COUPLE */
@@ -546,20 +564,44 @@ export const loveStory = {
 
 /* ---------------------------------------------------------------- GALLERY */
 
+export type GalleryShot = {
+  src: string;
+  alt: string;
+  /**
+   * Dáng khung trên dải ảnh. "portrait" (mặc định) là khung 2:3. Ảnh ngang
+   * mà cắt vào khung dọc sẽ mất người thì đặt "square" — khung vuông cao bằng
+   * khung dọc, nên dải ảnh vẫn thẳng hàng. Bấm vào ảnh luôn xem được bản đủ.
+   */
+  shape?: "portrait" | "square";
+  /** Điểm giữ lại khi cắt ảnh vào khung (CSS object-position), vd "62% 50%". */
+  focus?: string;
+};
+
 export const gallery = {
   eyebrow: "Album",
   title: "Khoảnh khắc của chúng mình",
   note: "Những tấm hình chúng mình thương nhất.",
-  /** Chữ gợi ý cho người xem biết dải ảnh kéo ngang được. */
-  hint: "Vuốt sang để xem tiếp",
+  /** Chữ gợi ý cho người xem biết dải ảnh kéo ngang được và bấm vào để xem lớn. */
+  hint: "Vuốt để xem tiếp · chạm để xem lớn",
+  /** Nhãn của màn xem ảnh lớn — đọc cho trình đọc màn hình. */
+  viewer: { label: "Xem ảnh", close: "Đóng", prev: "Ảnh trước", next: "Ảnh sau" },
   shots: [
-    { src: "/images/gallery-01.jpg", alt: "Ảnh cưới số 1" },
-    { src: "/images/gallery-02.jpg", alt: "Ảnh cưới số 2" },
-    { src: "/images/gallery-03.jpg", alt: "Ảnh cưới số 3" },
-    { src: "/images/gallery-04.jpg", alt: "Ảnh cưới số 4" },
-    { src: "/images/gallery-05.jpg", alt: "Ảnh cưới số 5" },
-    { src: "/images/gallery-06.jpg", alt: "Ảnh cưới số 6" },
-  ],
+    { src: "/images/gallery-01.jpg", alt: "Nụ hôn bên bó lan hồng trong ngày cưới" },
+    { src: "/images/gallery-02.jpg", alt: "Hai bạn nắm tay bên bức tường trắng, Bangkok" },
+    { src: "/images/gallery-03.jpg", alt: "Trước tháp Eiffel, Paris" },
+    { src: "/images/gallery-04.jpg", alt: "Nụ hôn bên bức tường xanh" },
+    { src: "/images/gallery-05.jpg", alt: "Cô dâu chú rể trong hành lang ánh đèn" },
+    { src: "/images/gallery-06.jpg", alt: "Bờ biển Amalfi, Ý" },
+    { src: "/images/gallery-07.jpg", alt: "Dạo phố người Hoa, Bangkok" },
+    { src: "/images/gallery-08.jpg", alt: "Mặc hanbok trước cung điện, Seoul", shape: "square", focus: "48% 50%" },
+    { src: "/images/gallery-09.jpg", alt: "Cô dâu chú rể trước cửa thang máy" },
+    { src: "/images/gallery-10.jpg", alt: "Nụ hôn trong con hẻm nhỏ" },
+    { src: "/images/gallery-11.jpg", alt: "Giấy đăng ký kết hôn dưới pháo hoa" },
+    { src: "/images/gallery-12.jpg", alt: "Cô dâu chỉnh cà vạt cho chú rể", focus: "64% 50%" },
+    { src: "/images/gallery-13.jpg", alt: "Trên sân thượng giữa lòng thành phố" },
+    { src: "/images/gallery-14.jpg", alt: "Nâng ly bên chiếc hộp nhẫn" },
+    { src: "/images/gallery-15.jpg", alt: "Nụ hôn ngày tốt nghiệp", shape: "square", focus: "52% 30%" },
+  ] satisfies GalleryShot[],
 };
 
 /* ------------------------------------------------------------ WEDDING INFO */
@@ -690,8 +732,9 @@ export const meta = {
   title: "Quý Huy & Hà Phương — Thiệp cưới",
   description:
     "Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi ngày 20.12.2026.",
-  /** Ảnh hiện khi dán link lên Zalo / Facebook. */
-  ogImage: "/images/hero.jpg",
+  /** Ảnh hiện khi dán link lên Zalo / Facebook — ngang 1200 × 630. */
+  ogImage: "/images/og.jpg?v=2",
+  ogImageAlt: "Quý Huy & Hà Phương",
   locale: "vi_VN",
   lang: "vi",
 };

@@ -11,6 +11,7 @@ export function ImageFrame({
   alt,
   ratio = "3 / 4",
   tilt = 0,
+  focus,
   priority = false,
   sizes = "(max-width: 48rem) 80vw, 24rem",
   className = "",
@@ -19,6 +20,8 @@ export function ImageFrame({
   alt: string;
   ratio?: string;
   tilt?: number;
+  /** Điểm giữ lại khi ảnh bị cắt vào khung (CSS object-position), vd "62% 50%". */
+  focus?: string;
   priority?: boolean;
   sizes?: string;
   className?: string;
@@ -36,6 +39,7 @@ export function ImageFrame({
           sizes={sizes}
           priority={priority}
           className="object-cover"
+          style={focus ? { objectPosition: focus } : undefined}
           draggable={false}
         />
       </div>

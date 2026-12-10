@@ -40,6 +40,8 @@ export const palette = {
   nightVeil: "#0d0a16",
   /** Đáy trời tím ấm — nơi các section có `wash` chuyển màu về */
   plum: "#3b2b45",
+  /** Trời chạng vạng mận chín — đường nối giữa trời tím ấm của hero và đêm chàm */
+  dusk: "#3b2231",
   ivory: "#f2e6d2",
   /** Ánh lửa của đèn — dùng cho quầng sáng, vòm sáng */
   amber: "#f7bb69",
@@ -48,6 +50,8 @@ export const palette = {
   ember: "#e89455",
   mauve: "#c9b8bd",
 } as const;
+
+export type PaletteKey = keyof typeof palette;
 
 /**
  * Bảng màu theo "tông" của section. SectionWrapper nhận `tone` và đặt
@@ -102,52 +106,49 @@ export const pageTone: Tone = "night";
 /* ------------------------------------------------------------- TYPOGRAPHY */
 
 /**
- * Ba họ chữ. Giá trị là CSS variable do next/font sinh ra trong layout.tsx
- * (--ff-display / --ff-body / --ff-script) — đổi font thì sửa cả hai nơi.
+ * Hai họ chữ, mỗi họ một việc. Giá trị là CSS variable do next/font sinh ra
+ * trong layout.tsx (--ff-body / --ff-script) — đổi font thì sửa cả hai nơi.
  *
- * Lưu ý tiếng Việt: chỉ chọn font có subset "vietnamese" trên Google Fonts.
- * Font script mua ngoài thường thiếu dấu (ơ, ư, đ, dấu chồng) nên không dùng
- * làm font mặc định cho chữ có dấu.
+ *   script  Pinyon Script — tên cô dâu chú rể, tiêu đề section, chữ ký
+ *   body    Old Standard TT — mọi chữ còn lại: thân bài, câu dẫn, số, form
+ *
+ * Cả hai đều đủ dấu tiếng Việt (đã kiểm từng ký tự ơ ư đ ạ…ỹ). Font script
+ * mua ngoài thường thiếu dấu — đổi font thì kiểm lại trước, đừng đoán.
  */
 export const fonts = {
-  /** Tiêu đề chữ Latin — Bentham. Không có dấu tiếng Việt. */
-  display: 'var(--ff-display), var(--ff-body), Georgia, "Times New Roman", serif',
-  /** Thân bài, tiêu đề có dấu, form — Old Standard TT, có italic thật. */
   body: 'var(--ff-body), Georgia, "Times New Roman", serif',
   script: 'var(--ff-script), "Apple Chancery", cursive',
-  /** Tên cô dâu chú rể: serif tương phản cao, kiểu "Serif Aesthetic" */
-  names: 'var(--ff-names), "Didot", "Bodoni 72", Georgia, serif',
 } as const;
 
-/** Thang chữ. Không được dùng size nào ngoài danh sách này. */
+/**
+ * Thang chữ — BẢY bậc, không dùng cỡ nào ngoài danh sách này. Mỗi bậc gắn
+ * với đúng một vai trò trong "Hệ chữ" ở globals.css:
+ *
+ *   names    tên cô dâu chú rể ở hero                    script
+ *   title    tiêu đề section; ngày cưới lớn              script / số
+ *   heading  tiêu đề một mục, tên địa điểm, giờ, số      body
+ *   lead     câu dẫn nghiêng, câu trích, câu nhấn        body nghiêng
+ *   body     thân bài, tên mục trong danh sách           body
+ *   small    ghi chú, địa chỉ, hạn trả lời               body
+ *   label    nhãn giao diện in hoa: nút, nhãn ô nhập     body in hoa
+ *
+ * Pinyon có thân chữ thấp, nên hai bậc script to hơn hẳn bậc serif cùng tầng.
+ * Chỉ `label` in hoa — câu trích, lời mời, câu nhấn KHÔNG in hoa.
+ */
 export const typeScale = {
-  display: { size: "clamp(3rem, 12vw, 7rem)", line: "0.92", tracking: "-0.015em" },
-  h1: { size: "clamp(2.75rem, 12vw, 4.75rem)", line: "1", tracking: "-0.01em" },
-  /** Tiêu đề section — Bentham in hoa nhỏ, cần to hơn serif thường mới đủ dáng */
-  h2: { size: "clamp(2.125rem, 9vw, 3.25rem)", line: "1.08", tracking: "0.01em" },
-  /**
-   * Tiêu đề section — MỘT bậc duy nhất cho mọi section. In hoa toàn bộ, giãn
-   * chữ, nên chữ nào cũng cao bằng nhau; cỡ vừa đủ để tiêu đề dài nhất
-   * ("Chương trình tiệc cưới") gọn trong hai dòng trên điện thoại.
-   */
-  title: { size: "clamp(1.5rem, 6.4vw, 2.25rem)", line: "1.3", tracking: "0.1em" },
-  h3: { size: "clamp(1.375rem, 3.2vw, 2rem)", line: "1.18", tracking: "0em" },
-  h4: { size: "clamp(1.125rem, 2.2vw, 1.375rem)", line: "1.3", tracking: "0em" },
-  /* Old Standard có x-height thấp — các bậc thân bài nhích lên một chút so
-     với sans để đọc trên điện thoại vẫn thoải mái. */
+  names: { size: "clamp(3.25rem, 15vw, 6rem)", line: "1.05", tracking: "0em" },
+  title: { size: "clamp(2.5rem, 10.5vw, 3.75rem)", line: "1.15", tracking: "0em" },
+  heading: { size: "clamp(1.375rem, 3.2vw, 1.75rem)", line: "1.25", tracking: "0em" },
   lead: { size: "clamp(1.125rem, 1.6vw, 1.25rem)", line: "1.6", tracking: "0.005em" },
   body: { size: "1.0625rem", line: "1.65", tracking: "0em" },
   small: { size: "0.9375rem", line: "1.55", tracking: "0em" },
-  /** Dòng chữ nhỏ in hoa trên tiêu đề section */
-  eyebrow: { size: "0.8125rem", line: "1.25", tracking: "0.18em" },
+  label: { size: "0.8125rem", line: "1.25", tracking: "0.16em" },
 } as const;
 
+/* Old Standard và Pinyon chỉ có một độ đậm — khai 400 để trình duyệt không
+   tự bôi đậm giả. */
 export const weights = {
   body: "400",
-  /* Old Standard chỉ có một độ đậm — khai 400 để trình duyệt không tự bôi đậm giả */
-  bodyMedium: "400",
-  bodyBold: "400",
-  display: "400",
 } as const;
 
 /* ---------------------------------------------------------------- SPACING */
@@ -226,10 +227,8 @@ export function themeCssVars(): string {
     push(`color-${kebab(key)}`, value);
   }
 
-  push("font-display", fonts.display);
   push("font-body", fonts.body);
   push("font-script", fonts.script);
-  push("font-names", fonts.names);
 
   for (const [key, step] of Object.entries(typeScale)) {
     push(`text-${kebab(key)}`, step.size);

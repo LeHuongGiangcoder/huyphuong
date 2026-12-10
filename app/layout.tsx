@@ -1,29 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Playfair_Display } from "next/font/google";
 
 import { meta } from "@/content/client";
 import { pageTone, themeCssVars, tones } from "@/content/theme";
 import "./globals.css";
 
 /*
-  Bộ font của khách, nằm ở public/font. Vai trò từng font ở content/theme.ts
-  (`fonts`), và cách chúng ghép thành tiêu đề ở "Hệ chữ" trong globals.css.
-
-  Bentham KHÔNG có dấu tiếng Việt (thiếu ơ ư và cả dải ạ…ỹ), nên nó chỉ dùng
-  cho tiêu đề chữ Latin. Tiêu đề có dấu tự chuyển sang Old Standard TT — xem
-  `typeFor()` trong lib/typography.ts. Old Standard và Pinyon Script đủ dấu.
+  Hai họ chữ của khách, nằm ở public/font. Vai trò từng họ ở content/theme.ts
+  (`fonts`, `typeScale`), cách chúng ghép thành vai trò ở "Hệ chữ" trong
+  globals.css.
 
   Old Standard khai cả italic thật: italic giả do trình duyệt kéo nghiêng làm
-  méo dấu (dấu huyền trong "và" biến thành dấu móc).
+  méo dấu (dấu huyền trong "và" biến thành dấu móc). Pinyon là chữ viết tay,
+  vốn đã nghiêng — không bao giờ đặt italic lên nó.
 */
-const display = localFont({
-  variable: "--ff-display",
-  src: "../public/font/Bentham-Regular.ttf",
-  weight: "400",
-  display: "swap",
-});
-
 const body = localFont({
   variable: "--ff-body",
   src: [
@@ -40,18 +30,6 @@ const script = localFont({
   display: "swap",
 });
 
-/*
-  Font tên cô dâu chú rể: Playfair Display — serif tương phản cao (nét đứng
-  dày, nét ngang mảnh như chỉ), italic có đuôi bay. Gần nhất với nhóm
-  "Serif Aesthetic" mà vẫn có đủ subset vietnamese, nên tên có dấu không vỡ.
-*/
-const names = Playfair_Display({
-  variable: "--ff-names",
-  subsets: ["latin", "vietnamese"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(meta.siteUrl),
   title: meta.title,
@@ -60,7 +38,7 @@ export const metadata: Metadata = {
     title: meta.title,
     description: meta.description,
     locale: meta.locale,
-    images: [{ url: meta.ogImage }],
+    images: [{ url: meta.ogImage, width: 1200, height: 630, alt: meta.ogImageAlt }],
   },
   twitter: { card: "summary_large_image", images: [meta.ogImage] },
 };
@@ -81,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       /* Extension trình duyệt (Liner, BE…) hay tự chèn attribute vào <html>/<body>
          trước khi React nhận trang — không phải lỗi của site, đừng báo đỏ. */
       suppressHydrationWarning
-      className={`${display.variable} ${body.variable} ${script.variable} ${names.variable}`}
+      className={`${body.variable} ${script.variable}`}
     >
       <head>
         {/* Token của content/theme.ts, in ra dưới dạng CSS variable */}

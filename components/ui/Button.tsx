@@ -15,10 +15,15 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "reac
 type Variant = "primary" | "outline" | "accent" | "icon";
 
 const BASE =
-  "glass inline-flex items-center justify-center gap-tight rounded-btn font-body text-eyebrow uppercase tracking-[var(--t-tracking-eyebrow)] disabled:opacity-55 disabled:pointer-events-none hover:[@media(hover:hover)]:-translate-y-px";
+  "glass type-label inline-flex items-center justify-center gap-tight rounded-btn disabled:opacity-55 disabled:pointer-events-none hover:[@media(hover:hover)]:-translate-y-px";
 
-/* Vùng chạm luôn >= 2.75rem (min-h-tap) để ngón tay bấm không trượt. */
-const WIDE = "min-h-tap min-w-full sm:min-w-[14rem] sm:w-auto px-block py-stack";
+/*
+  Vùng chạm luôn >= 2.75rem (min-h-tap) để ngón tay bấm không trượt.
+  Bề rộng tối thiểu là token `sizes.btn` ở mọi màn — nút không kéo kín bề
+  ngang điện thoại, và các nút đứng cạnh nhau vẫn bằng nhau. `max-w-full`
+  giữ nút gọn trong khung trên máy hẹp nhất.
+*/
+const WIDE = "min-h-tap min-w-btn max-w-full px-block py-stack";
 
 const VARIANT: Record<Variant, string> = {
   primary: WIDE,

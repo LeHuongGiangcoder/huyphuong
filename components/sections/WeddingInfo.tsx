@@ -43,7 +43,7 @@ export function WeddingInfo() {
         {/* Khi nào */}
         <Reveal delay={3350} className="flex flex-col items-center gap-tight">
           <Eyebrow>{ceremony.weekday}</Eyebrow>
-          <p className="type-numeral text-h1">{ceremony.dateShort}</p>
+          <p className="type-numeral text-title">{ceremony.dateShort}</p>
           <p className="type-numeral text-tone-fg">
             {ceremony.timeLabel}
             <span className="type-lead text-tone-muted"> · {weddingInfo.timeCaption}</span>
@@ -58,7 +58,7 @@ export function WeddingInfo() {
         {/* Ở đâu */}
         <Reveal delay={4000} className="flex flex-col items-center gap-tight">
           <Eyebrow>{weddingInfo.venueLabel}</Eyebrow>
-          <Heading level="h3" className="type-vi">
+          <Heading level="h3">
             {venue.name}
           </Heading>
           <Subtitle>{venue.hall}</Subtitle>
@@ -92,7 +92,7 @@ export function WeddingInfo() {
                 <Eyebrow>{family.side}</Eyebrow>
                 <ul className="flex flex-col gap-tight">
                   {family.people.map((person) => (
-                    <li key={person.name} className="type-lead not-italic">
+                    <li key={person.name} className="type-body">
                       <span className="text-tone-muted">{person.role} </span>
                       {person.name}
                     </li>

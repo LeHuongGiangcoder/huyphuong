@@ -21,6 +21,8 @@ export const OPEN_EVENT = "glow:open";
  *   [data-flight]        vật bay theo đường cong khi section vào khung nhìn
  *                        (LanternFlight); [data-reveal] trong section đó hiện
  *                        theo nhịp bay chứ không theo batch chung
+ *   [data-milestone]     mốc thời gian: cuộn tới thì `.milestone` cha nhận
+ *                        `is-lit` — đốm lửa bùng lên, mốc sáng (globals.css)
  *   [data-sky-bridge]    đèn trôi xuyên đường nối hai section theo cuộn,
  *                        lơ lửng khi dừng tay (SkyBridge)
  *
@@ -34,6 +36,9 @@ export function Motion() {
     // Ai tắt hiệu ứng thì hiện hết ngay, không dựng trigger nào.
     if (reduce) {
       gsap.set("[data-reveal]", { opacity: 1 });
+      for (const node of document.querySelectorAll("[data-milestone]")) {
+        node.closest(".milestone")?.classList.add("is-lit");
+      }
       return;
     }
 
@@ -67,6 +72,19 @@ export function Motion() {
           }
         },
       });
+
+      // Mốc thời gian: đốm lửa của mốc chạm 60% khung nhìn thì thắp mốc đó;
+      // cuộn ngược lên quá mốc thì tắt lại.
+      for (const node of gsap.utils.toArray<HTMLElement>("[data-milestone]")) {
+        const item = node.closest(".milestone");
+        if (!item) continue;
+        ScrollTrigger.create({
+          trigger: node,
+          start: "bottom 60%",
+          onEnter: () => item.classList.add("is-lit"),
+          onLeaveBack: () => item.classList.remove("is-lit"),
+        });
+      }
 
       for (const node of flights) cleanups.push(flight(node));
 

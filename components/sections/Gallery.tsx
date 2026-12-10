@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { Caption, SectionHead } from "@/components/ui/Heading";
 import { ImageFrame } from "@/components/ui/ImageFrame";
+import { Lightbox } from "@/components/ui/Lightbox";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { gallery } from "@/content/client";
@@ -13,16 +14,27 @@ const SEEN = 24;
 /** Cú đẩy mồi: nhích dải ảnh một nhịp rồi trả về chỗ cũ. */
 const NUDGE = 56;
 
+/*
+  Bề rộng từng dáng khung. Khung vuông rộng gấp 1.5 khung dọc 2:3 nên hai dáng
+  cao bằng nhau — dải ảnh thẳng hàng dù xen ảnh ngang.
+*/
+const SHAPE = {
+  portrait: { ratio: "2 / 3", width: "w-[62%] sm:w-[18rem]", sizes: "(max-width: 40rem) 62vw, 18rem" },
+  square: { ratio: "1 / 1", width: "w-[93%] sm:w-[27rem]", sizes: "(max-width: 40rem) 93vw, 27rem" },
+} as const;
+
 /**
- * Album ảnh, xếp thành một dải kéo ngang.
+ * Album ảnh, xếp thành một dải kéo ngang trên trời đèn tím.
  *
  * Lần đầu dải ảnh lọt vào khung nhìn, nó tự nhích một nhịp rồi trả về — nói
  * "kéo ngang được" bằng chuyển động nhanh hơn mọi dòng chữ. Ai tắt hiệu ứng
- * thì bỏ qua cú đẩy này, chỉ còn dòng gợi ý.
+ * thì bỏ qua cú đẩy này, chỉ còn dòng gợi ý. Chạm một ảnh để mở bản đủ khung
+ * (Lightbox), vuốt tiếp trong đó để xem cả album.
  */
 export function Gallery() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [moved, setMoved] = useState(false);
+  const [viewing, setViewing] = useState<number | null>(null);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -46,7 +58,7 @@ export function Gallery() {
 
   return (
     <SectionWrapper section="gallery" width="bleed" labelledBy="gallery-title">
-      <div className="container-site py-section pb-0">
+      <div className="container-site">
         <SectionHead
           eyebrow={gallery.eyebrow}
           title={gallery.title}
@@ -58,27 +70,38 @@ export function Gallery() {
       <Reveal>
         <div
           ref={trackRef}
-          className="reel px-gutter"
+          className="reel mx-0 items-center px-gutter py-stack"
           tabIndex={0}
           role="group"
           aria-label={gallery.title}
           onScroll={(event) => setMoved(event.currentTarget.scrollLeft > SEEN)}
         >
-          {gallery.shots.map((shot, i) => (
-            <ImageFrame
-              key={shot.src}
-              src={shot.src}
-              alt={shot.alt}
-              ratio="2 / 3"
-              tilt={i % 2 === 0 ? -1.5 : 1.5}
-              sizes="(max-width: 48rem) 62vw, 18rem"
-              className="w-[62%] sm:w-[18rem]"
-            />
-          ))}
+          {gallery.shots.map((shot, i) => {
+            const shape = SHAPE[shot.shape ?? "portrait"];
+            return (
+              <button
+                key={shot.src}
+                type="button"
+                onClick={() => setViewing(i)}
+                aria-label={`${gallery.viewer.label}: ${shot.alt}`}
+                aria-haspopup="dialog"
+                className={`block cursor-zoom-in ${shape.width}`}
+              >
+                <ImageFrame
+                  src={shot.src}
+                  alt={shot.alt}
+                  ratio={shape.ratio}
+                  focus={shot.focus}
+                  tilt={i % 2 === 0 ? -1.5 : 1.5}
+                  sizes={shape.sizes}
+                />
+              </button>
+            );
+          })}
         </div>
       </Reveal>
 
-      <div className="container-site pb-section pt-stack text-center">
+      <div className="container-site pt-stack text-center">
         <Caption
           className="flex items-center justify-center gap-tight transition-opacity duration-500"
           style={{ opacity: moved ? 0 : 1 }}
@@ -89,6 +112,13 @@ export function Gallery() {
           </span>
         </Caption>
       </div>
+
+      <Lightbox
+        shots={gallery.shots}
+        index={viewing}
+        labels={gallery.viewer}
+        onClose={() => setViewing(null)}
+      />
     </SectionWrapper>
   );
 }

@@ -5,7 +5,6 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { loveStory } from "@/content/client";
 import { element } from "@/lib/assets";
-import { viClass } from "@/lib/typography";
 
 type Chapter = (typeof loveStory.chapters)[number];
 
@@ -29,8 +28,8 @@ function Sketch({ icon, className = "w-[22%] max-w-24" }: { icon: Chapter["icon"
 function ChapterHead({ chapter, align = "left" }: { chapter: Chapter; align?: "left" | "right" }) {
   return (
     <div className={`flex flex-col gap-tight ${align === "right" ? "text-right" : ""}`}>
-      <p className={`type-numeral text-h4 text-tone-fg ${viClass(chapter.date)}`}>{chapter.date}</p>
-      <h3 className={`type-heading ${viClass(chapter.title)}`}>{chapter.title}</h3>
+      <p className="type-numeral text-lead">{chapter.date}</p>
+      <h3 className="type-heading">{chapter.title}</h3>
     </div>
   );
 }

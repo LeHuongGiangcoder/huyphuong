@@ -52,8 +52,9 @@ export function SectionWrapper({
       data-tone={spec.tone}
       aria-labelledby={labelledBy}
       className={[
-        /* `transparent`: nền do wrapper chung bên ngoài vẽ (SkyBridge) */
-        `relative isolate overflow-x-clip text-tone-fg ${spec.transparent ? "" : "bg-tone-bg"}`,
+        /* `sky`: nền là lát cắt của dải trời chung (page.tsx) — section không tô màu.
+           `transparent`: nền do wrapper chung bên ngoài vẽ (SkyBridge). */
+        `relative isolate overflow-x-clip text-tone-fg ${spec.transparent || spec.sky ? "" : "bg-tone-bg"}`,
         flush ? "" : "py-section",
         className,
       ]
@@ -87,7 +88,15 @@ export function SectionWrapper({
           thành khung cuộn và sticky sẽ không dính nữa.
         */
         <div aria-hidden className={`absolute inset-0 -z-20 ${spec.immersive ? "overflow-clip" : ""}`}>
-          <div className={spec.immersive ? "fade-edges-y sticky top-0 h-[100lvh]" : "absolute inset-0"}>
+          {/* min(…, 100%): section thấp hơn một màn hình thì lớp ảnh co bằng section,
+              kẻo mép dưới đã tan bị cắt mất và lộ một đường ngang */}
+          <div
+            className={
+              spec.immersive
+                ? "fade-edges-y sticky top-0 h-[min(100lvh,100%)]"
+                : `absolute inset-0 ${spec.sky ? "fade-edges-y" : ""}`
+            }
+          >
             {/* next/image `fill` cần cha relative/absolute — sticky không tính */}
             <div className="relative size-full">
               {/* Nền đứng yên tải sẵn — lazy thì cuộn nhanh sẽ thấy một khoảng trời trống */}

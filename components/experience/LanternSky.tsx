@@ -372,8 +372,8 @@ export function LanternSky() {
           className="fade-bottom absolute -bottom-[0.7%] left-[calc(50%-min(55%,55svh))] w-[min(110%,110svh)] opacity-0"
         />
       </div>
-      {/* Đáy cảnh tan vào màu đêm của tông — cuộn xuống không thấy đường cắt
-          giữa trời tím của hero và nền đêm của section sau */}
+      {/* Đáy cảnh tan vào màu dải trời ở đường nối (--sky-bottom) — cuộn xuống
+          không thấy đường cắt giữa trời tím của hero và section sau */}
       <div className="dissolve-bottom absolute inset-x-0 bottom-0 h-[26%]" />
     </div>
   );

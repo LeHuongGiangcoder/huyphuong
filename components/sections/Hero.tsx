@@ -19,7 +19,8 @@ export function Hero() {
       <LanternSky />
 
       <div className="absolute inset-x-gutter top-[6%] bottom-[calc(100%-var(--arc-apex,62%)+var(--t-space-stack))] flex flex-col items-center justify-center gap-stack text-center short:top-[3%] short:gap-tight">
-        <Eyebrow data-reveal data-hero>
+        {/* Máy nằm ngang chỉ còn chỗ cho tên — lời mời nhường chỗ */}
+        <Eyebrow data-reveal data-hero className="short:hidden">
           {hero.eyebrow}
         </Eyebrow>
 
@@ -27,15 +28,16 @@ export function Hero() {
           id="hero-title"
           data-reveal
           data-hero
-          className="flex flex-col items-center font-names text-h1 short:text-h3"
+          className="type-names flex flex-col items-center short:text-title"
         >
           <span>{couple.groom}</span>
-          <span className="font-names text-h3 italic text-tone-accent short:text-h4">&amp;</span>
+          {/* "&" của Pinyon rất bé — dùng "&" nghiêng của Old Standard, màu nhấn */}
+          <span className="type-kicker text-heading">&amp;</span>
           <span>{couple.bride}</span>
         </h1>
 
         <div data-reveal data-hero className="flex flex-col items-center gap-tight">
-          <p className="font-names text-h4 italic">
+          <p className="type-lead">
             {ceremony.weekday}, {ceremony.dateShort}
           </p>
           <Caption className="short:hidden">
@@ -47,7 +49,7 @@ export function Hero() {
       <p
         data-reveal
         data-hero
-        className="absolute inset-x-0 bottom-[calc(var(--t-space-stack)+env(safe-area-inset-bottom))] text-center text-eyebrow uppercase text-ivory short:hidden"
+        className="absolute inset-x-0 bottom-[calc(var(--t-space-stack)+env(safe-area-inset-bottom))] type-label text-center text-ivory short:hidden"
       >
         {hero.scrollHint} ↓
       </p>

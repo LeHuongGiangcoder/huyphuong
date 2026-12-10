@@ -1,7 +1,5 @@
 import type { ElementType, HTMLAttributes, ReactNode } from "react";
 
-import { viClass } from "@/lib/typography";
-
 import { Reveal } from "./Reveal";
 
 /*
@@ -44,10 +42,7 @@ const LEVEL_TAG: Record<Level, ElementType> = {
 
 type TextProps = HTMLAttributes<HTMLElement> & { className?: string; children: ReactNode };
 
-/**
- * Tiêu đề. Chữ có dấu tiếng Việt tự chuyển sang Old Standard (`type-vi`),
- * vì font tiêu đề Bentham không có các chữ đó.
- */
+/** Tiêu đề. Cỡ và font do vai trò quyết định (`variant`, mặc định theo level). */
 export function Heading({
   level = "h2",
   variant,
@@ -58,25 +53,23 @@ export function Heading({
 }: TextProps & { level?: Level; variant?: Variant; as?: ElementType }) {
   const Tag = as ?? LEVEL_TAG[level];
   const role = VARIANT_CLASS[variant ?? DEFAULT_VARIANT[level]];
-  // h4 dùng cùng vai trò với h3 nhưng một bậc chữ nhỏ hơn
-  const size = level === "h4" ? "text-h4" : "";
   return (
-    <Tag className={`${role} ${size} ${viClass(children)} ${className}`} {...rest}>
+    <Tag className={`${role} ${className}`} {...rest}>
       {children}
     </Tag>
   );
 }
 
-/** Dòng phụ in hoa nhỏ, đứng ngay dưới tiêu đề — "a day to remember". */
+/** Dòng phụ nghiêng, đứng ngay dưới tiêu đề — "một ngày để nhớ mãi". */
 export function Subtitle({ className = "", children, ...rest }: TextProps) {
   return (
-    <p className={`type-subtitle ${viClass(children)} ${className}`} {...rest}>
+    <p className={`type-subtitle ${className}`} {...rest}>
       {children}
     </p>
   );
 }
 
-/** Nhãn nhỏ in hoa. */
+/** Nhãn đứng trên tiêu đề hoặc một khối — nghiêng, màu nhấn, KHÔNG in hoa. */
 export function Eyebrow({
   as: Tag = "p",
   className = "",
@@ -137,7 +130,7 @@ export function SectionHead({
   subtitle?: string;
   intro?: string;
   className?: string;
-  /** Thêm class cho riêng tiêu đề — ví dụ `type-italic` cho tiêu đề RSVP. */
+  /** Thêm class layout cho riêng tiêu đề (không dùng để đổi font hay cỡ). */
   titleClassName?: string;
   children?: ReactNode;
 }) {

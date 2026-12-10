@@ -12,7 +12,8 @@ import { ThankYou } from "@/components/sections/ThankYou";
 import { WeddingInfo } from "@/components/sections/WeddingInfo";
 import { Motion } from "@/components/ui/Motion";
 import { MusicToggle } from "@/components/ui/MusicToggle";
-import { sections, skyBridge, type SectionId } from "@/content/client";
+import { design, sections, skyBridge, type SectionId } from "@/content/client";
+import type { PaletteKey } from "@/content/theme";
 
 /**
  * Mỗi section một entry. Thêm section mới thì khai tên trong `SectionId`
@@ -32,6 +33,28 @@ const SECTIONS: Record<SectionId, () => React.ReactNode> = {
 
 /** Màn mở thiệp phủ kín màn hình nên nó đứng ngoài <main>. */
 const OVERLAYS: SectionId[] = ["intro"];
+
+const skyVar = (key: PaletteKey) =>
+  `var(--t-color-${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)})`;
+
+/**
+ * Một lát của dải trời chung: gradient từ màu `sky` của section đầu lát tới
+ * màu `sky` của section đứng ngay sau lát. Section không khai `sky` thì đứng
+ * ngoài dải, tự tô màu phẳng như cũ.
+ */
+function SkySlice({ from, next, children }: { from: SectionId; next?: SectionId; children: React.ReactNode }) {
+  const top = design[from].sky;
+  if (!top) return <>{children}</>;
+  const bottom = (next && design[next].sky) || top;
+  return (
+    <div
+      className="sky-slice"
+      style={{ "--sky-top": skyVar(top), "--sky-bottom": skyVar(bottom) } as React.CSSProperties}
+    >
+      {children}
+    </div>
+  );
+}
 
 export default function Page() {
   const gated = sections.includes("intro");
@@ -57,14 +80,20 @@ export default function Page() {
             if (id === skyBridge.upper && flow[i + 1] === skyBridge.lower) {
               const Lower = SECTIONS[skyBridge.lower];
               return (
-                <SkyBridge key={id}>
-                  <Section />
-                  <Lower />
-                </SkyBridge>
+                <SkySlice key={id} from={id} next={flow[i + 2]}>
+                  <SkyBridge>
+                    <Section />
+                    <Lower />
+                  </SkyBridge>
+                </SkySlice>
               );
             }
             if (id === skyBridge.lower && flow[i - 1] === skyBridge.upper) return null;
-            return <Section key={id} />;
+            return (
+              <SkySlice key={id} from={id} next={flow[i + 1]}>
+                <Section />
+              </SkySlice>
+            );
           })}
         </main>
 

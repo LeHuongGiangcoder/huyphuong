@@ -208,7 +208,7 @@ export function Intro() {
         >
           {ready ? intro.cta : intro.loading}
         </Button>
-        <p className="text-small text-tone-muted short:hidden">{intro.note}</p>
+        <p className="type-note short:hidden">{intro.note}</p>
       </div>
 
       {S.interlude && video !== "gone" ? (
@@ -245,7 +245,7 @@ export function Intro() {
           <Button
             variant="outline"
             onClick={leaveVideo}
-            className="absolute bottom-[calc(var(--t-space-block)+env(safe-area-inset-bottom))] left-1/2 min-w-0! w-auto! -translate-x-1/2"
+            className="absolute bottom-[calc(var(--t-space-block)+env(safe-area-inset-bottom))] left-1/2 min-w-0! -translate-x-1/2"
           >
             {intro.skipVideo}
           </Button>
