@@ -224,8 +224,10 @@ body[data-locked="true"] {
   /* ------------------------------------------------------------
      Thước phim (`[data-film]`, Motion.tsx): tràn hết bề ngang, cao một màn
      hình. Motion cuộn hai biến:
-       --film-in   0 → 1  khi cuộn tới: từ một tấm thẻ thu vào mở ra kín màn
+       --film-in   0 → 1  khi cuộn tới: mép nhoè và đỉnh tan từ section trên
+                          dần nét lại, chạm mép trên màn hình thì nét hẳn
        --film-out  0 → 1  khi cuộn qua: mép nhoè và đáy tan vào section dưới
+     Hai đầu đối xứng nhau — vào thế nào thì ra thế ấy.
      Mặc định (JS tắt, giảm chuyển động) là đã mở kín, chưa nhoè.
      ------------------------------------------------------------ */
   .film {
@@ -243,16 +245,15 @@ body[data-locked="true"] {
     inset: 0;
     overflow: hidden;
     background-color: var(--t-color-night-veil);
-    clip-path: inset(
-      calc(var(--film-shut) * 9%) calc(var(--film-shut) * 7%)
-        round calc(var(--film-shut) * var(--t-radius-card) * 3)
-    );
-    /* Đáy tan dần khi cuộn qua, nối vào nền section phía dưới */
-    -webkit-mask-image: linear-gradient(
+    /* Đỉnh tan khi mới cuộn tới, đáy tan khi cuộn qua — nối liền hai section */
+    --film-fade: linear-gradient(
+      transparent 0%,
+      #000 calc(var(--film-shut) * 45%),
       #000 calc(100% - var(--film-out) * 45%),
       transparent 100%
     );
-    mask-image: linear-gradient(#000 calc(100% - var(--film-out) * 45%), transparent 100%);
+    -webkit-mask-image: var(--film-fade);
+    mask-image: var(--film-fade);
   }
 
   .film.is-ended .film-frame {
@@ -263,8 +264,9 @@ body[data-locked="true"] {
   .film-veil {
     position: absolute;
     inset: 0;
-    -webkit-backdrop-filter: blur(calc(var(--film-out) * 18px));
-    backdrop-filter: blur(calc(var(--film-out) * 18px));
+    --film-blur: calc(max(var(--film-shut), var(--film-out)) * 18px);
+    -webkit-backdrop-filter: blur(var(--film-blur));
+    backdrop-filter: blur(var(--film-blur));
     -webkit-mask-image: radial-gradient(
       ellipse 72% 64% at 50% 42%,
       transparent 40%,
@@ -450,14 +452,20 @@ body[data-locked="true"] {
       color-mix(in srgb, var(--t-color-night) 82%, transparent),
       color-mix(in srgb, var(--t-color-night) 80%, transparent) 50%,
       color-mix(in srgb, var(--t-color-night) 62%, transparent) 70%,
-      color-mix(in srgb, var(--t-color-night) 28%, transparent) 82%,
-      transparent 92%
+      color-mix(in srgb, var(--t-color-night) 42%, transparent) 84%,
+      color-mix(in srgb, var(--t-color-night) 30%, transparent)
     );
   }
 
   /* Dải phủ ở đáy một cảnh, tan dần về màu nền tông */
   .dissolve-bottom {
-    background-image: linear-gradient(transparent, var(--sky-bottom, var(--t-section-bg)) 92%);
+    /* Tan chậm, nhiều nấc — không thấy mép dải phủ */
+    background-image: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--sky-bottom, var(--t-section-bg)) 30%, transparent) 30%,
+      color-mix(in srgb, var(--sky-bottom, var(--t-section-bg)) 70%, transparent) 60%,
+      var(--sky-bottom, var(--t-section-bg)) 92%
+    );
   }
 
   /* Quầng sáng quanh đèn lớn khi được thắp */

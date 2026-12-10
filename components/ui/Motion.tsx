@@ -25,8 +25,8 @@ export const OPEN_EVENT = "glow:open";
  *                        `is-lit` — đốm lửa bùng lên, mốc sáng (globals.css)
  *   [data-sky-bridge]    đèn trôi xuyên đường nối hai section theo cuộn,
  *                        lơ lửng khi dừng tay (SkyBridge)
- *   [data-film]          video mở kín màn hình khi cuộn tới, nhoè mép khi
- *                        cuộn qua; tự phát khi tới, rời khung thì dừng;
+ *   [data-film]          video kín màn hình, mép nhoè dần nét khi cuộn tới
+ *                        và nhoè lại khi cuộn qua; tự phát khi tới, rời khung thì dừng;
  *                        phát xong thì `[data-film]` nhận `is-ended` — dòng
  *                        chữ hiện lên (globals.css). Chạm để xem lại.
  *
@@ -153,7 +153,7 @@ export function Motion() {
 }
 
 /**
- * Thước phim: `autoplay` thì khung mở ra kín màn hình theo cuộn (--film-in),
+ * Thước phim: `autoplay` thì mép nhoè dần nét lại khi cuộn tới (--film-in),
  * nhoè mép khi cuộn qua (--film-out), video phát khi đã chiếm gần hết màn
  * hình và dừng khi cuộn khỏi; không thì hiện nút điều khiển cho khách tự phát. Phát xong
  * thì gắn `is-ended` để lớp phủ và dòng chữ hiện lên; chạm vào khung lúc đó
@@ -190,7 +190,7 @@ function film(root: HTMLElement, autoplay: boolean): () => void {
 
   let trigger: ScrollTrigger | null = null;
   if (autoplay) {
-    // Cuộn tới: tấm thẻ mở ra kín màn hình, chạm mép trên thì vừa mở xong
+    // Cuộn tới: mép nhoè, đỉnh tan dần nét lại; chạm mép trên thì nét hẳn
     gsap.fromTo(
       root,
       { "--film-in": 0 },

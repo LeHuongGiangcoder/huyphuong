@@ -378,7 +378,7 @@ export function LanternSky() {
       </div>
       {/* Đáy cảnh tan vào màu dải trời ở đường nối (--sky-bottom) — cuộn xuống
           không thấy đường cắt giữa trời tím của hero và section sau */}
-      <div className="dissolve-bottom absolute inset-x-0 bottom-0 h-[26%]" />
+      <div className="dissolve-bottom absolute inset-x-0 bottom-0 h-[38%]" />
     </div>
   );
 }

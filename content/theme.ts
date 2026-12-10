@@ -41,7 +41,7 @@ export const palette = {
   /** Đáy trời tím ấm — nơi các section có `wash` chuyển màu về */
   plum: "#3b2b45",
   /** Trời chạng vạng mận chín — đường nối giữa trời tím ấm của hero và đêm chàm */
-  dusk: "#3b2231",
+  dusk: "#2b1f2d",
   ivory: "#f2e6d2",
   /** Ánh lửa của đèn — dùng cho quầng sáng, vòm sáng */
   amber: "#f7bb69",
