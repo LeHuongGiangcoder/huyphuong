@@ -546,29 +546,25 @@ export const loveStory = {
     focus: "50% 70%",
   } as { src: string; alt: string; focus?: string } | undefined,
   /**
-   * Mỗi chương là một mốc trên dòng thời gian, xếp so le trái phải.
-   * `icon` là tên hình vẽ nét trong brand/elements.
+   * Mỗi chương là một mốc trên dòng thời gian: ngày → tên mốc → đoạn kể.
    */
   chapters: [
     {
       date: "19.10.2025",
       title: "Lời ngỏ",
       body: "Huy ngỏ lời yêu Phương – cô gái luôn mong một lần tận mắt thấy bầu trời Chiang Mai rực sáng trong đêm hội đèn trời.",
-      icon: "bouquet-line",
     },
     {
       date: "05.11.2025",
       title: "Đêm đèn trời Chiang Mai",
       body: "Đúng sinh nhật Phương, giữa hàng nghìn chiếc đèn trời, hai người cùng viết điều ước: yêu nhau thật lâu, cùng đi qua thật nhiều năm tháng.",
-      icon: "lanterns-line",
     },
     {
       date: "Hôm nay",
       title: "Lễ cưới",
       body: "Không gian tái hiện bầu trời năm ấy. Chiếc đèn trời đặc biệt trở lại, mang theo nhẫn cưới – điều ước đã có câu trả lời.",
-      icon: "rings-line",
     },
-  ] satisfies { date: string; title: string; body: string; icon: ElementName }[],
+  ] satisfies { date: string; title: string; body: string }[],
   /**
    * Thước phim khép lại dòng thời gian. Cuộn qua mốc cuối thì video mở ra kín
    * màn hình và tự phát (tắt tiếng — nhạc nền vẫn chạy); phát xong chạm vào để
