@@ -537,6 +537,15 @@ export const hero = {
 export const loveStory = {
   title: "Từ một lời ước hẹn được gửi lên bầu trời đến lời hứa gắn bó trọn đời",
   /**
+   * Ảnh nền của tiêu đề: tiêu đề nằm trên phần trời của ảnh. Chọn ảnh có
+   * khoảng trời tối ở phía trên. Bỏ `photo` là tiêu đề đứng một mình như cũ.
+   */
+  photo: {
+    src: "/images/love-story.jpg",
+    alt: "Huy hôn má Phương, Phương cầm giấy chứng nhận kết hôn, sau lưng là pháo hoa trên thành phố",
+    focus: "50% 40%",
+  } as { src: string; alt: string; focus?: string } | undefined,
+  /**
    * Mỗi chương là một mốc trên dòng thời gian, xếp so le trái phải.
    * `icon` là tên hình vẽ nét trong brand/elements.
    */
@@ -562,8 +571,8 @@ export const loveStory = {
   ] satisfies { date: string; title: string; body: string; icon: ElementName }[],
   /**
    * Thước phim khép lại dòng thời gian. Cuộn qua mốc cuối thì video mở ra kín
-   * màn hình và tự phát (tắt tiếng — nhạc nền vẫn chạy); phát xong khung hình
-   * cuối tối xuống và `tagline` hiện lên, chạm vào để xem lại. Cuộn tiếp thì
+   * màn hình và tự phát (tắt tiếng — nhạc nền vẫn chạy); phát xong chạm vào để
+   * xem lại. Có `tagline` thì khung hình cuối tối xuống và dòng đó hiện lên. Cuộn tiếp thì
    * mép video nhoè dần và tan xuống album.
    * Bỏ cả khối `film` là section quay về chỉ có dòng thời gian.
    *
@@ -575,8 +584,7 @@ export const loveStory = {
     src: "/videos/couple-film.mp4",
     poster: "/videos/couple-film.jpg",
     label: "Video Huy và Phương thả đèn trời ở Chiang Mai",
-    tagline: "Từ một lời ước hẹn được gửi lên bầu trời đến lời hứa gắn bó trọn đời",
-  } as { src: string; poster: string; label: string; tagline: string } | undefined,
+  } as { src: string; poster: string; label: string; tagline?: string } | undefined,
 };
 
 /* ---------------------------------------------------------------- GALLERY */

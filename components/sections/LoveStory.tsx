@@ -51,17 +51,44 @@ export function LoveStory() {
   const chapters = loveStory.chapters;
   const last = chapters.length - 1;
   const film = loveStory.film;
+  const photo = loveStory.photo;
 
   return (
     <SectionWrapper section="loveStory" width="prose" labelledBy="love-story-title">
-      <Reveal className="text-center">
-        <Heading level="h2" id="love-story-title">
-          {loveStory.title}
-        </Heading>
-      </Reveal>
+      {photo ? (
+        /*
+          Tiêu đề nằm trên khoảng trời đêm, ảnh tan dần lên từ dưới: tiêu đề
+          dài mấy dòng cũng không đè xuống người hay đèn thành phố trong ảnh.
+        */
+        <Reveal as="figure" className="relative mx-auto w-full max-w-md overflow-hidden rounded-card bg-night shadow-paper">
+          <figcaption className="relative z-10 px-gutter pt-block text-center">
+            <Heading level="h2" id="love-story-title" className="text-balance text-ivory">
+              {loveStory.title}
+            </Heading>
+          </figcaption>
+          <div className="relative -mt-[24%] aspect-[3/4] w-full">
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              fill
+              sizes="(max-width: 48rem) 92vw, 36rem"
+              className="object-cover"
+              style={photo.focus ? { objectPosition: photo.focus } : undefined}
+            />
+            <div aria-hidden className="absolute inset-0 bg-linear-to-b from-night via-night/40 via-25% to-transparent to-45%" />
+          </div>
+        </Reveal>
+      ) : (
+        <Reveal className="text-center">
+          <Heading level="h2" id="love-story-title">
+            {loveStory.title}
+          </Heading>
+        </Reveal>
+      )}
 
-      {/* Chừa khoảng trời cho chùm đèn của tranh — không chữ nào đè lên đèn */}
-      <ol className="mt-[min(46vw,18rem)] flex flex-col gap-block">
+      {/* Chừa khoảng trời cho chùm đèn của tranh — không chữ nào đè lên đèn.
+          Có ảnh tiêu đề thì chùm đèn đã nằm trên ảnh, không cần chừa nữa. */}
+      <ol className={`${photo ? "mt-block" : "mt-[min(46vw,18rem)]"} flex flex-col gap-block`}>
         {chapters.map((chapter, i) => {
           if (i === last && chapters.length > 1) {
             return (
@@ -108,10 +135,14 @@ export function LoveStory() {
               className="absolute inset-0 h-full w-full object-cover"
             />
             <div className="film-veil" aria-hidden />
-            <div className="film-scrim" aria-hidden />
-            <figcaption className="film-caption px-gutter">
-              <p className="type-script text-balance">{film.tagline}</p>
-            </figcaption>
+            {film.tagline ? (
+              <>
+                <div className="film-scrim" aria-hidden />
+                <figcaption className="film-caption px-gutter">
+                  <p className="type-script text-balance">{film.tagline}</p>
+                </figcaption>
+              </>
+            ) : null}
           </div>
         </figure>
       ) : null}

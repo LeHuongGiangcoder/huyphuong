@@ -8,6 +8,7 @@ khách mới chỉ cần ghi đè file, không phải sửa code:
 | `intro.jpg` | nền màn mở thiệp | dọc, 3:4 |
 | `hero.jpg` | nền trang bìa | dọc, 4:5 |
 | `og.jpg` | ảnh hiện khi dán link lên Zalo / Facebook | ngang, đúng 1200 × 630 |
+| `love-story.jpg` | nền tiêu đề Love Story — cần khoảng trời tối phía trên | dọc, 3:4 |
 | `couple-01…04.jpg` | bốn chương Love Story | dọc, 3:4 |
 | `couple-05.jpg` | Thông tin lễ cưới | dọc, 4:5 |
 | `couple-06.jpg` | Lời cảm ơn | dọc, 4:5 |
