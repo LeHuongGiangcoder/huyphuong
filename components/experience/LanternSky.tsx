@@ -359,8 +359,12 @@ export function LanternSky() {
       <div ref={skyRef} className="absolute inset-0 will-change-transform">
         {/* eslint-disable-next-line @next/next/no-img-element -- ảnh nền đã tối ưu sẵn ở 1080×1920 */}
         <img src={S.assets.sky} alt="" className="sky-grade-night absolute inset-0 size-full object-cover" />
-        <div ref={horizonRef} className="night-horizon absolute -inset-x-[20%] top-[52%] -bottom-[20%] opacity-0" />
+        <div ref={horizonRef} className="night-horizon absolute -inset-x-[20%] top-[64%] -bottom-[20%] opacity-0" />
       </div>
+      {/* Màn đêm phủ nửa trên KHUNG NHÌN (không theo tranh: camera phóng vào chùa
+          thì màn hình chỉ còn thấy phần dưới, đúng vùng tranh ngả hồng) — sắc tím
+          hồng chỉ còn ở dải chân trời sau chùa, ở cả lúc đèn bay lẫn lúc hero */}
+      <div className="sky-shade-top absolute inset-0" />
       <canvas ref={canvasRef} className="absolute inset-0 size-full" />
       <div ref={templeLayerRef} className="absolute inset-0 will-change-transform">
         {/* eslint-disable-next-line @next/next/no-img-element */}

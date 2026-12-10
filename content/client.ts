@@ -560,6 +560,23 @@ export const loveStory = {
       icon: "rings-line",
     },
   ] satisfies { date: string; title: string; body: string; icon: ElementName }[],
+  /**
+   * Thước phim khép lại dòng thời gian. Cuộn qua mốc cuối thì video mở ra kín
+   * màn hình và tự phát (tắt tiếng — nhạc nền vẫn chạy); phát xong khung hình
+   * cuối tối xuống và `tagline` hiện lên, chạm vào để xem lại. Cuộn tiếp thì
+   * mép video nhoè dần và tan xuống album.
+   * Bỏ cả khối `film` là section quay về chỉ có dòng thời gian.
+   *
+   * File gốc quay điện thoại rất nặng — xuất lại bằng ffmpeg trước khi đặt vào:
+   *   ffmpeg -i goc.MOV -an -vf scale=720:-2 -c:v libx264 -crf 25 \
+   *     -pix_fmt yuv420p -movflags +faststart public/videos/couple-film.mp4
+   */
+  film: {
+    src: "/videos/couple-film.mp4",
+    poster: "/videos/couple-film.jpg",
+    label: "Video Huy và Phương thả đèn trời ở Chiang Mai",
+    tagline: "Từ một lời ước hẹn được gửi lên bầu trời đến lời hứa gắn bó trọn đời",
+  } as { src: string; poster: string; label: string; tagline: string } | undefined,
 };
 
 /* ---------------------------------------------------------------- GALLERY */

@@ -50,6 +50,7 @@ function ChapterHead({ chapter, align = "left" }: { chapter: Chapter; align?: "l
 export function LoveStory() {
   const chapters = loveStory.chapters;
   const last = chapters.length - 1;
+  const film = loveStory.film;
 
   return (
     <SectionWrapper section="loveStory" width="prose" labelledBy="love-story-title">
@@ -87,6 +88,33 @@ export function LoveStory() {
           );
         })}
       </ol>
+
+      {film ? (
+        /*
+          Thước phim khép lại câu chuyện: tràn hết bề ngang, cao đúng một màn
+          hình, chạm đáy section để nối thẳng xuống album. Mở ra khi cuộn tới,
+          nhoè mép khi cuộn qua, phát/tạm dừng/tagline — tất cả do Motion lo.
+        */
+        <figure data-film className="film mt-block -mb-section">
+          <div className="film-frame">
+            <video
+              data-film-video
+              src={film.src}
+              poster={film.poster}
+              aria-label={film.label}
+              muted
+              playsInline
+              preload="none"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div className="film-veil" aria-hidden />
+            <div className="film-scrim" aria-hidden />
+            <figcaption className="film-caption px-gutter">
+              <p className="type-script text-balance">{film.tagline}</p>
+            </figcaption>
+          </div>
+        </figure>
+      ) : null}
     </SectionWrapper>
   );
 }

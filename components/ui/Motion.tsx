@@ -25,6 +25,10 @@ export const OPEN_EVENT = "glow:open";
  *                        `is-lit` — đốm lửa bùng lên, mốc sáng (globals.css)
  *   [data-sky-bridge]    đèn trôi xuyên đường nối hai section theo cuộn,
  *                        lơ lửng khi dừng tay (SkyBridge)
+ *   [data-film]          video mở kín màn hình khi cuộn tới, nhoè mép khi
+ *                        cuộn qua; tự phát khi tới, rời khung thì dừng;
+ *                        phát xong thì `[data-film]` nhận `is-ended` — dòng
+ *                        chữ hiện lên (globals.css). Chạm để xem lại.
  *
  * Section chỉ cần gắn attribute, không section nào tự gọi GSAP — nhờ vậy
  * chúng vẫn là server component và không có hai hệ animation chạy song song.
@@ -39,7 +43,11 @@ export function Motion() {
       for (const node of document.querySelectorAll("[data-milestone]")) {
         node.closest(".milestone")?.classList.add("is-lit");
       }
-      return;
+      // Không tự phát: khách tự bấm play, xem xong vẫn hiện dòng chữ.
+      const filmCleanups = Array.from(document.querySelectorAll<HTMLElement>("[data-film]"), (node) =>
+        film(node, false),
+      );
+      return () => filmCleanups.forEach((fn) => fn());
     }
 
     const flights = gsap.utils.toArray<HTMLElement>("[data-flight]");
@@ -92,6 +100,10 @@ export function Motion() {
         cleanups.push(skyBridge(node));
       }
 
+      for (const node of gsap.utils.toArray<HTMLElement>("[data-film]")) {
+        cleanups.push(film(node, true));
+      }
+
       for (const node of gsap.utils.toArray<HTMLElement>("[data-parallax]")) {
         gsap.to(node, {
           yPercent: -Number(node.dataset.parallax),
@@ -138,6 +150,94 @@ export function Motion() {
   }, []);
 
   return null;
+}
+
+/**
+ * Thước phim: `autoplay` thì khung mở ra kín màn hình theo cuộn (--film-in),
+ * nhoè mép khi cuộn qua (--film-out), video phát khi đã chiếm gần hết màn
+ * hình và dừng khi cuộn khỏi; không thì hiện nút điều khiển cho khách tự phát. Phát xong
+ * thì gắn `is-ended` để lớp phủ và dòng chữ hiện lên; chạm vào khung lúc đó
+ * thì xem lại. Máy chặn tự phát (iPhone tiết kiệm pin) thì cũng hiện nút.
+ */
+function film(root: HTMLElement, autoplay: boolean): () => void {
+  const video = root.querySelector<HTMLVideoElement>("[data-film-video]");
+  if (!video) return () => {};
+
+  const showControls = () => {
+    video.controls = true;
+    video.preload = "auto";
+  };
+
+  const play = () => {
+    if (root.classList.contains("is-ended")) return;
+    video.play().catch(showControls);
+  };
+
+  const onEnded = () => {
+    video.controls = false;
+    root.classList.add("is-ended");
+  };
+
+  const onReplay = () => {
+    if (!root.classList.contains("is-ended")) return;
+    root.classList.remove("is-ended");
+    video.currentTime = 0;
+    video.play().catch(showControls);
+  };
+
+  video.addEventListener("ended", onEnded);
+  root.addEventListener("click", onReplay);
+
+  let trigger: ScrollTrigger | null = null;
+  if (autoplay) {
+    // Cuộn tới: tấm thẻ mở ra kín màn hình, chạm mép trên thì vừa mở xong
+    gsap.fromTo(
+      root,
+      { "--film-in": 0 },
+      {
+        "--film-in": 1,
+        ease: "none",
+        scrollTrigger: { trigger: root, start: "top bottom", end: "top top", scrub: true },
+      },
+    );
+    // Cuộn qua: mép nhoè dần, đáy tan xuống section dưới
+    gsap.fromTo(
+      root,
+      { "--film-out": 0 },
+      {
+        "--film-out": 1,
+        ease: "none",
+        scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
+      },
+    );
+
+    trigger = ScrollTrigger.create({
+      trigger: root,
+      start: "top 40%",
+      end: "bottom 60%",
+      onEnter: play,
+      onEnterBack: play,
+      onLeave: () => video.pause(),
+      onLeaveBack: () => video.pause(),
+    });
+    // Tải trước khi khách còn cách một màn hình, để lúc tới nơi là phát ngay
+    ScrollTrigger.create({
+      trigger: video,
+      start: "top bottom+=100%",
+      once: true,
+      onEnter: () => {
+        video.preload = "auto";
+      },
+    });
+  } else {
+    showControls();
+  }
+
+  return () => {
+    trigger?.kill();
+    video.removeEventListener("ended", onEnded);
+    root.removeEventListener("click", onReplay);
+  };
 }
 
 type Point = { x: number; y: number };
