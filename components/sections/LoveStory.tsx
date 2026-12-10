@@ -57,27 +57,32 @@ export function LoveStory() {
     <SectionWrapper section="loveStory" width="prose" labelledBy="love-story-title">
       {photo ? (
         /*
-          Tiêu đề nằm trên khoảng trời đêm, ảnh tan dần lên từ dưới: tiêu đề
-          dài mấy dòng cũng không đè xuống người hay đèn thành phố trong ảnh.
+          Ảnh tràn hết màn hình như thước phim cuối section: mép trên/dưới nhoè
+          và tan khi cuộn tới, cuộn qua — chùm đèn bay của nền vẫn lộ ra ở hai
+          đầu. Ảnh cao hơn khung và neo đáy, nên phần trời trống bị cắt bớt;
+          tiêu đề nằm trên phần trời còn lại, có dải phủ tối cho dễ đọc.
         */
-        <Reveal as="figure" className="relative mx-auto w-full max-w-md overflow-hidden rounded-card bg-night shadow-paper">
-          <figcaption className="relative z-10 px-gutter pt-block text-center">
-            <Heading level="h2" id="love-story-title" className="text-balance text-ivory">
-              {loveStory.title}
-            </Heading>
-          </figcaption>
-          <div className="relative -mt-[24%] aspect-[3/4] w-full">
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              sizes="(max-width: 48rem) 92vw, 36rem"
-              className="object-cover"
-              style={photo.focus ? { objectPosition: photo.focus } : undefined}
-            />
-            <div aria-hidden className="absolute inset-0 bg-linear-to-b from-night via-night/40 via-25% to-transparent to-45%" />
+        <figure data-film className="film">
+          <div className="film-frame">
+            <div className="absolute inset-x-0 bottom-0 h-[118%]">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="100vw"
+                className="object-cover"
+                style={photo.focus ? { objectPosition: photo.focus } : undefined}
+              />
+            </div>
+            <div className="film-veil" aria-hidden />
+            <div aria-hidden className="absolute inset-0 bg-linear-to-b from-night/75 via-night/30 via-25% to-transparent to-45%" />
+            <figcaption className="absolute inset-x-0 top-0 px-gutter pt-section text-center">
+              <Heading level="h2" id="love-story-title" className="mx-auto max-w-prose text-balance text-ivory">
+                {loveStory.title}
+              </Heading>
+            </figcaption>
           </div>
-        </Reveal>
+        </figure>
       ) : (
         <Reveal className="text-center">
           <Heading level="h2" id="love-story-title">
@@ -97,7 +102,7 @@ export function LoveStory() {
                   <ChapterHead chapter={chapter} />
                   <Sketch icon={chapter.icon} className="w-[70%] max-w-24" />
                 </div>
-                <Lead className="text-tone-accent">{chapter.body}</Lead>
+                <Lead className="text-tone-fg">{chapter.body}</Lead>
               </Reveal>
             );
           }
@@ -110,7 +115,7 @@ export function LoveStory() {
                 <ChapterHead chapter={chapter} align={flip ? "right" : "left"} />
                 {flip ? null : <Sketch icon={chapter.icon} />}
               </div>
-              <Lead className={`text-tone-accent ${flip ? "pl-[22%]" : "pl-[12%]"}`}>{chapter.body}</Lead>
+              <Lead className={`text-tone-fg ${flip ? "pl-[22%]" : "pl-[12%]"}`}>{chapter.body}</Lead>
             </Reveal>
           );
         })}

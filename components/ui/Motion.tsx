@@ -153,13 +153,37 @@ export function Motion() {
 }
 
 /**
- * Thước phim: `autoplay` thì mép nhoè dần nét lại khi cuộn tới (--film-in),
+ * Thước phim (video hoặc ảnh tĩnh): `autoplay` thì mép nhoè dần nét lại khi cuộn tới (--film-in),
  * nhoè mép khi cuộn qua (--film-out), video phát khi đã chiếm gần hết màn
  * hình và dừng khi cuộn khỏi; không thì hiện nút điều khiển cho khách tự phát. Phát xong
  * thì gắn `is-ended` để lớp phủ và dòng chữ hiện lên; chạm vào khung lúc đó
  * thì xem lại. Máy chặn tự phát (iPhone tiết kiệm pin) thì cũng hiện nút.
  */
 function film(root: HTMLElement, autoplay: boolean): () => void {
+  // Mép nhoè khi cuộn tới/cuộn qua — chạy cả cho khung ảnh tĩnh (không có video)
+  if (autoplay) {
+    // Cuộn tới: mép nhoè, đỉnh tan dần nét lại; chạm mép trên thì nét hẳn
+    gsap.fromTo(
+      root,
+      { "--film-in": 0 },
+      {
+        "--film-in": 1,
+        ease: "none",
+        scrollTrigger: { trigger: root, start: "top bottom", end: "top top", scrub: true },
+      },
+    );
+    // Cuộn qua: mép nhoè dần, đáy tan xuống section dưới
+    gsap.fromTo(
+      root,
+      { "--film-out": 0 },
+      {
+        "--film-out": 1,
+        ease: "none",
+        scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
+      },
+    );
+  }
+
   const video = root.querySelector<HTMLVideoElement>("[data-film-video]");
   if (!video) return () => {};
 
@@ -190,27 +214,6 @@ function film(root: HTMLElement, autoplay: boolean): () => void {
 
   let trigger: ScrollTrigger | null = null;
   if (autoplay) {
-    // Cuộn tới: mép nhoè, đỉnh tan dần nét lại; chạm mép trên thì nét hẳn
-    gsap.fromTo(
-      root,
-      { "--film-in": 0 },
-      {
-        "--film-in": 1,
-        ease: "none",
-        scrollTrigger: { trigger: root, start: "top bottom", end: "top top", scrub: true },
-      },
-    );
-    // Cuộn qua: mép nhoè dần, đáy tan xuống section dưới
-    gsap.fromTo(
-      root,
-      { "--film-out": 0 },
-      {
-        "--film-out": 1,
-        ease: "none",
-        scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
-      },
-    );
-
     trigger = ScrollTrigger.create({
       trigger: root,
       start: "top 40%",

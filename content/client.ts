@@ -537,13 +537,13 @@ export const hero = {
 export const loveStory = {
   title: "Từ một lời ước hẹn được gửi lên bầu trời đến lời hứa gắn bó trọn đời",
   /**
-   * Ảnh nền của tiêu đề: tiêu đề nằm trên phần trời của ảnh. Chọn ảnh có
-   * khoảng trời tối ở phía trên. Bỏ `photo` là tiêu đề đứng một mình như cũ.
+   * Ảnh nền của tiêu đề, tràn hết màn hình như thước phim: tiêu đề nằm trên
+   * phần trời của ảnh. Chọn ảnh có khoảng trời tối ở phía trên. Bỏ `photo` là tiêu đề đứng một mình như cũ.
    */
   photo: {
     src: "/images/love-story.jpg",
     alt: "Huy hôn má Phương, Phương cầm giấy chứng nhận kết hôn, sau lưng là pháo hoa trên thành phố",
-    focus: "50% 40%",
+    focus: "50% 70%",
   } as { src: string; alt: string; focus?: string } | undefined,
   /**
    * Mỗi chương là một mốc trên dòng thời gian, xếp so le trái phải.
