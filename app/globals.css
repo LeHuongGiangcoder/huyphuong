@@ -311,46 +311,55 @@ body[data-locked="true"] {
   }
 
   /* ------------------------------------------------------------
-     Cảnh tan (`[data-dissolve]`, Motion.tsx): một khung kín màn hình được
-     ghim lại trong khi khách cuộn qua chiều cao của `.dissolve`. Motion cuộn
-     một biến duy nhất:
-       --enter     0 → 1  khi khung trượt vào: mép trên ảnh tan vào trời
-       --dissolve  0 → 1  ảnh hiện → ảnh tan → đèn bay lên → dòng chữ hiện
-     Mỗi lớp tự tính pha của mình từ biến đó, nên chữ không bao giờ đè lên
-     ảnh: chữ chỉ bắt đầu hiện khi ảnh đã tan gần hết.
-     JS tắt thì <noscript> đặt --dissolve: 1 — khách thấy ngay cảnh cuối.
+     Cảnh tan (`[data-dissolve]`, Motion.tsx). KHÔNG ghim — cả khối trôi theo
+     cuộn như mọi section (ghim kín màn hình bị giật trên điện thoại).
+
+       0 ─────────── 100svh   ảnh, kín một màn hình
+             70svh ─────────── 170svh   "cảnh cuối": đèn + dòng chữ
+
+     Motion cuộn hai biến theo vị trí khối:
+       --enter     0 → 1  khi khối trượt vào: mép trên ảnh tan vào trời
+       --dissolve  0 → 1  từ lúc ảnh kín màn hình tới lúc "cảnh cuối" kín
+                          màn hình (cuộn thêm 70svh): ảnh tan → đèn bay lên →
+                          dòng chữ hiện. Chữ chỉ hiện khi ảnh đã tan gần hết.
+     Chỉ đổi opacity và translate — không phóng ảnh, không blur — để cuộn
+     trên điện thoại vẫn mượt.
+     JS tắt thì <noscript> hiện cả ảnh lẫn cảnh cuối.
      ------------------------------------------------------------ */
   .dissolve {
     --dissolve: 0;
-    /* 0 → 1 khi khung trượt vào màn: mép trên của ảnh tan vào trời, chạm
-       mép trên màn hình thì nét hẳn. Mặc định đã vào hẳn. */
     --enter: 1;
     position: relative;
-    height: 260svh;
+    height: 170svh;
+    overflow: hidden;
     margin-inline: calc(50% - 50vw);
   }
 
-  .dissolve-stage {
-    position: sticky;
-    top: 0;
+  .dissolve-photo {
+    --gone: clamp(0, calc((var(--dissolve) - 0.1) / 0.45), 1);
+    position: absolute;
+    inset: 0 0 auto;
     height: 100svh;
     overflow: hidden;
-  }
-
-  .dissolve-photo {
-    --gone: clamp(0, calc((var(--dissolve) - 0.15) / 0.32), 1);
-    position: absolute;
-    inset: 0;
     opacity: calc(1 - var(--gone));
-    transform: scale(calc(1 + var(--gone) * 0.06));
-    transform-origin: 50% 70%;
-    will-change: opacity, transform;
-    --edge: linear-gradient(transparent, #000 calc((1 - var(--enter)) * 55%));
+    --edge: linear-gradient(
+      transparent,
+      #000 calc((1 - var(--enter)) * 55%),
+      #000 82%,
+      transparent
+    );
     -webkit-mask-image: var(--edge);
     mask-image: var(--edge);
   }
 
-  /* Đèn: đặt ở điểm xuất phát (dưới mép màn), trôi lên tới `--to` */
+  /* Khung của cảnh cuối: đúng phần khối nằm trên màn hình khi --dissolve = 1 */
+  .dissolve-scene {
+    position: absolute;
+    inset: 70svh 0 auto;
+    height: 100svh;
+  }
+
+  /* Đèn: đặt ở điểm xuất phát (dưới đáy khung), trôi lên tới `--to` */
   .dissolve-lantern {
     --rise: clamp(0, calc((var(--dissolve) - var(--delay)) / 0.5), 1);
     --eased: calc(1 - (1 - var(--rise)) * (1 - var(--rise)));
@@ -359,25 +368,20 @@ body[data-locked="true"] {
     top: calc(var(--from) * 100%);
     width: calc(var(--w) * 100%);
     translate: -50% calc((var(--to) - var(--from)) * var(--eased) * 100svh);
-    will-change: translate;
   }
 
   .dissolve-caption {
-    --show: clamp(0, calc((var(--dissolve) - 0.52) / 0.22), 1);
+    --show: clamp(0, calc((var(--dissolve) - 0.5) / 0.3), 1);
     position: absolute;
     inset: 0;
     display: grid;
     place-items: center;
     text-align: center;
     opacity: var(--show);
-    translate: 0 calc((1 - var(--show)) * var(--t-space-stack));
   }
 
   @media (prefers-reduced-motion: reduce) {
-    /* Không trôi, không phóng: đèn đứng sẵn ở chỗ cuối, chỉ hiện dần */
-    .dissolve-photo {
-      transform: none;
-    }
+    /* Đèn không trôi: đứng sẵn ở chỗ cuối, chỉ hiện dần */
     .dissolve-lantern {
       top: calc(var(--to) * 100%);
       translate: -50% 0;

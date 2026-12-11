@@ -29,7 +29,7 @@ export const OPEN_EVENT = "glow:open";
  *                        và nhoè lại khi cuộn qua; tự phát khi tới, rời khung thì dừng;
  *                        phát xong thì `[data-film]` nhận `is-ended` — dòng
  *                        chữ hiện lên (globals.css). Chạm để xem lại.
- *   [data-dissolve]      cảnh ghim kín màn hình: cuộn --dissolve 0 → 1, CSS
+ *   [data-dissolve]      cảnh trôi theo cuộn (không ghim): --dissolve 0 → 1, CSS
  *                        chia pha ảnh tan → đèn bay → chữ hiện (globals.css)
  *
  * Section chỉ cần gắn attribute, không section nào tự gọi GSAP — nhờ vậy
@@ -162,8 +162,9 @@ export function Motion() {
 }
 
 /**
- * Cảnh tan: lúc trượt vào, --enter làm mép trên ảnh tan vào trời. Suốt quãng khung được ghim (đỉnh `.dissolve` chạm mép trên → đáy
- * chạm mép dưới), --dissolve chạy 0 → 1 theo cuộn. Mọi pha nằm ở CSS.
+ * Cảnh tan (không ghim): lúc trượt vào, --enter làm mép trên ảnh tan vào
+ * trời. Sau đó (đỉnh `.dissolve` chạm mép trên → đáy chạm mép dưới),
+ * --dissolve chạy 0 → 1 theo cuộn. Mọi pha nằm ở CSS.
  */
 function dissolve(root: HTMLElement) {
   // Trượt vào: mép trên ảnh tan dần nét lại cho tới khi khung chạm mép trên
@@ -182,7 +183,9 @@ function dissolve(root: HTMLElement) {
     {
       "--dissolve": 1,
       ease: "none",
-      scrollTrigger: { trigger: root, start: "top top", end: "bottom bottom", scrub: 0.6 },
+      // Từ lúc ảnh kín màn hình tới lúc đáy khối chạm đáy màn — khi đó
+      // "cảnh cuối" (70svh → 170svh của khối) vừa kín màn hình
+      scrollTrigger: { trigger: root, start: "top top", end: "bottom bottom", scrub: true },
     },
   );
   return [enter, scrub];

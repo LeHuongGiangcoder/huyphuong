@@ -29,27 +29,27 @@ export function LoveStory() {
     <SectionWrapper section="loveStory" width="prose" labelledBy="love-story-title">
       {photo ? (
         /*
-          Cảnh mở: khung kín màn hình được ghim trong lúc cuộn qua `.dissolve`.
-          Motion cuộn --dissolve 0 → 1, CSS chia pha: ảnh hiện → ảnh tan → đèn
-          bay lên → tagline hiện đúng chỗ ảnh vừa tan (xem `.dissolve` trong
+          Cảnh mở, trôi theo cuộn (không ghim): ảnh kín một màn hình, cuộn tiếp
+          thì ảnh tan, đèn bay lên và tagline hiện ngay dưới chỗ ảnh vừa tan.
+          Motion cuộn --dissolve 0 → 1, CSS chia pha (`.dissolve` trong
           globals.css). Điện thoại: ảnh cao hơn khung, neo đáy. Màn rộng: ảnh
           dọc ở giữa, hai mép tan vào trời.
         */
         <figure data-dissolve className="dissolve">
-          <div className="dissolve-stage">
-            <div className="dissolve-photo">
-              <div className="absolute bottom-0 left-1/2 h-[110%] w-full -translate-x-1/2 mask-y-from-82% mask-y-to-100% sm:aspect-[3/4] sm:h-full sm:w-auto sm:max-w-full sm:mask-x-from-80% sm:mask-x-to-100%">
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="(max-width: 40rem) 100vw, 75svh"
-                  className="object-cover"
-                  style={photo.focus ? { objectPosition: photo.focus } : undefined}
-                />
-              </div>
+          <div className="dissolve-photo">
+            <div className="absolute bottom-0 left-1/2 h-[110%] w-full -translate-x-1/2 sm:aspect-[3/4] sm:h-full sm:w-auto sm:max-w-full sm:mask-x-from-80% sm:mask-x-to-100%">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(max-width: 40rem) 100vw, 75svh"
+                className="object-cover"
+                style={photo.focus ? { objectPosition: photo.focus } : undefined}
+              />
             </div>
+          </div>
 
+          <div className="dissolve-scene">
             {/* Đèn bay lên: một cột giữa màn, rộng bằng khối chữ */}
             <div aria-hidden className="absolute inset-y-0 left-1/2 w-full max-w-prose -translate-x-1/2">
               {photo.lanterns?.map((l, i) => {
