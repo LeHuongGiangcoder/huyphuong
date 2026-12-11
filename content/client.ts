@@ -475,25 +475,38 @@ export const romanticSky = {
 export const lanternScene = {
   seed: 7611,
   lanternCount: 200,
+  /**
+   * Mốc (ms) tính từ cú chạm mở thiệp — cũng là lúc nhạc bắt đầu. Bài "I See
+   * the Light" vào lời "All those days…" ở giây ~10,5, nên tên cô dâu chú rể
+   * phải hiện đủ trước đó: hero 8400 + 0,15s trễ + 3 × 0,12s so le + 1,2s
+   * hiện = ~10,1s. Đổi bài nhạc thì đo lại mốc vào lời rồi co giãn cả khối.
+   */
   timeline: {
     /** Giấy đèn ấm dần, từ tối sang sáng */
-    ignite: 2600,
+    ignite: 1800,
     /** Màn đêm tan, chùa và các cụm đèn trời bắt đầu hiện */
-    reveal: 1800,
+    reveal: 1300,
     /** Đèn lớn bắt đầu bay lên */
-    release: 2800,
-    flightDuration: 5600,
+    release: 2000,
+    flightDuration: 3900,
     /** Camera tiến lại gần tháp */
-    cameraStart: 6400,
-    cameraDuration: 4600,
+    cameraStart: 4500,
+    cameraDuration: 3200,
     /** Vòm sáng chạy theo hình bán nguyệt qua đỉnh tháp */
-    arcStart: 9800,
-    arcDuration: 2800,
+    arcStart: 6900,
+    arcDuration: 2000,
     /** Tên cô dâu chú rể hiện trên tháp */
-    hero: 12000,
+    hero: 8400,
     /** Màn mở thiệp gỡ hẳn, trang mở khoá cuộn */
-    complete: 13600,
+    complete: 9600,
   },
+  /**
+   * Hiện đủ rồi thì trang tự cuộn xuống một chút — gợi ý cho khách biết bên
+   * dưới còn thiệp. `at` (ms, tính từ cú chạm) trùng lúc vào lời; `distance`
+   * là phần chiều cao màn hình. Khách đã tự cuộn thì không cuộn hộ.
+   * Để `null` thì tắt.
+   */
+  scrollHint: { at: 10500, distance: 0.22 } as { at: number; distance: number } | null,
   /**
    * Video chen giữa màn mở thiệp và hero — xem `coupleVideoInterlude` ngay
    * dưới. Đang TẮT: null = không có video. Bật lại: `interlude: coupleVideoInterlude`.
@@ -576,23 +589,8 @@ export const loveStory = {
   /**
    * Mỗi chương là một mốc trên dòng thời gian: ngày → tên mốc → đoạn kể.
    */
-  chapters: [
-    {
-      date: "19.10.2025",
-      title: "Lời ngỏ",
-      body: "Huy ngỏ lời yêu Phương – cô gái luôn mong một lần tận mắt thấy bầu trời Chiang Mai rực sáng trong đêm hội đèn trời.",
-    },
-    {
-      date: "05.11.2025",
-      title: "Đêm đèn trời Chiang Mai",
-      body: "Đúng sinh nhật Phương, giữa hàng nghìn chiếc đèn trời, hai người cùng viết điều ước: yêu nhau thật lâu, cùng đi qua thật nhiều năm tháng.",
-    },
-    {
-      date: "Hôm nay",
-      title: "Lễ cưới",
-      body: "Không gian tái hiện bầu trời năm ấy. Chiếc đèn trời đặc biệt trở lại, mang theo nhẫn cưới – điều ước đã có câu trả lời.",
-    },
-  ] satisfies { date: string; title: string; body: string }[],
+  /** Để mảng rỗng thì dòng thời gian tự ẩn — section chỉ còn cảnh ảnh và thước phim. */
+  chapters: [] as { date: string; title: string; body: string }[],
   /**
    * Thước phim khép lại dòng thời gian. Cuộn qua mốc cuối thì video mở ra kín
    * màn hình và tự phát (tắt tiếng — nhạc nền vẫn chạy); phát xong chạm vào để
@@ -672,8 +670,8 @@ export const agenda = {
   subtitle: "một ngày để nhớ mãi",
   items: [
     { time: "17:00", title: "Đón khách", note: "Cùng gặp gỡ, chào hỏi và lưu lại vài khoảnh khắc." },
-    { time: "17:30", title: "Lễ thành hôn", note: "Khoảnh khắc chúng mình chờ đợi bấy lâu." },
-    { time: "18:00", title: "Khai tiệc", note: "Cùng dùng bữa và chung vui với chúng mình." },
+    { time: "18:00", title: "Lễ thành hôn", note: "Khoảnh khắc chúng mình chờ đợi bấy lâu." },
+    { time: "18:30", title: "Khai tiệc", note: "Cùng dùng bữa và chung vui với chúng mình." },
     { time: "19:30", title: "Tiệc mừng", note: "Âm nhạc, tiếng cười và một chút khiêu vũ." },
   ],
 };
@@ -694,6 +692,8 @@ export const dresscode = {
     { name: "Bạc", hex: "#b5b3c0" },
     { name: "Hồng đất", hex: "#c4707f" },
     { name: "Vàng rêu", hex: "#a3a04a" },
+    { name: "Trắng", hex: "#f4f1ea" },
+    { name: "Đen", hex: "#1c1a1f" },
   ],
 };
 
@@ -780,7 +780,7 @@ export const meta = {
   siteUrl: "https://huyphuong.gloweb.site",
   title: "Quý Huy & Hà Phương — Thiệp cưới",
   description:
-    "Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi ngày 20.12.2026.",
+    "Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi ngày 24.12.2026.",
   /** Ảnh hiện khi dán link lên Zalo / Facebook — ngang 1200 × 630. */
   ogImage: "/images/og.jpg?v=2",
   ogImageAlt: "Quý Huy & Hà Phương",

@@ -26,9 +26,10 @@ export function Dresscode() {
 
       {dresscode.swatches.length > 0 ? (
         <Reveal delay={90}>
-          <ul className="mx-auto grid max-w-[22rem] grid-cols-3 gap-x-stack gap-y-block">
+          {/* Ba ô một hàng; hàng cuối thiếu ô thì căn giữa thay vì dồn trái */}
+          <ul className="mx-auto flex max-w-[22rem] flex-wrap justify-center gap-y-block">
             {dresscode.swatches.map((swatch) => (
-              <li key={swatch.hex} className="flex flex-col items-center gap-tight text-center">
+              <li key={swatch.hex} className="flex w-1/3 flex-col items-center gap-tight px-tight text-center">
                 <span
                   aria-hidden
                   className="swatch-shape block aspect-[1386/1135] w-full"

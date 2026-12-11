@@ -104,19 +104,22 @@ export function LoveStory() {
       )}
 
       {/* Chừa khoảng trời cho chùm đèn của tranh — không chữ nào đè lên đèn.
-          Có ảnh tiêu đề thì chùm đèn đã nằm trên ảnh, không cần chừa nữa. */}
-      <ol className={`${photo ? "mt-block" : "mt-[min(46vw,18rem)]"} flex flex-col items-center gap-block`}>
-        {chapters.map((chapter, i) => (
-          <Reveal as="li" key={chapter.title} delay={i * 80} className="flex flex-col items-center gap-stack text-center">
-            {i > 0 ? <Divider diamond className="mb-stack" /> : null}
-            <div className="flex flex-col gap-tight">
-              <p className="type-numeral text-lead">{chapter.date}</p>
-              <h3 className="type-heading">{chapter.title}</h3>
-            </div>
-            <Lead className="max-w-prose text-balance text-tone-fg">{chapter.body}</Lead>
-          </Reveal>
-        ))}
-      </ol>
+          Có ảnh tiêu đề thì chùm đèn đã nằm trên ảnh, không cần chừa nữa.
+          Không có mốc nào (`chapters: []`) thì bỏ hẳn dòng thời gian. */}
+      {chapters.length > 0 ? (
+        <ol className={`${photo ? "mt-block" : "mt-[min(46vw,18rem)]"} flex flex-col items-center gap-block`}>
+          {chapters.map((chapter, i) => (
+            <Reveal as="li" key={chapter.title} delay={i * 80} className="flex flex-col items-center gap-stack text-center">
+              {i > 0 ? <Divider diamond className="mb-stack" /> : null}
+              <div className="flex flex-col gap-tight">
+                <p className="type-numeral text-lead">{chapter.date}</p>
+                <h3 className="type-heading">{chapter.title}</h3>
+              </div>
+              <Lead className="max-w-prose text-balance text-tone-fg">{chapter.body}</Lead>
+            </Reveal>
+          ))}
+        </ol>
+      ) : null}
 
       {film ? (
         /*

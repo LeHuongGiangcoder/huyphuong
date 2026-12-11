@@ -58,8 +58,13 @@ export function WeddingInfo() {
         {/* Ở đâu */}
         <Reveal delay={4000} className="flex flex-col items-center gap-tight">
           <Eyebrow>{weddingInfo.venueLabel}</Eyebrow>
+          {/* "Phòng – Toà nhà": mỗi vế một dòng, không vắt chữ giữa chừng */}
           <Heading level="h3">
-            {venue.name}
+            {venue.name.split(" – ").map((part) => (
+              <span key={part} className="block">
+                {part}
+              </span>
+            ))}
           </Heading>
           {venue.hall ? <Subtitle>{venue.hall}</Subtitle> : null}
           <Caption>{venue.address}</Caption>

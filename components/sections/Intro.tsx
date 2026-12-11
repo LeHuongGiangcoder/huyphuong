@@ -133,6 +133,49 @@ export function Intro() {
     return () => cancelAnimationFrame(frame);
   }, [openedAt, reveal, settle, leaveVideo]);
 
+  /*
+    Gợi ý cuộn: thiệp mở xong thì trang tự trôi xuống một chút (`scrollHint`),
+    để khách biết bên dưới còn nội dung. Tính từ lúc `done` (= mốc complete)
+    nên mọi lần timeline đứng chờ đã được trừ sẵn. Khách tự cuộn hoặc chạm
+    màn hình trước thì thôi, không giành tay.
+  */
+  useEffect(() => {
+    const hint = S.scrollHint;
+    if (!done || !hint) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let frame = 0;
+    let cancelled = false;
+    const stop = () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
+    const events = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    for (const name of events) window.addEventListener(name, stop, { passive: true, once: true });
+
+    const timer = window.setTimeout(() => {
+      if (cancelled || window.scrollY > 4) return;
+      const from = window.scrollY;
+      const to = from + window.innerHeight * hint.distance;
+      const start = performance.now();
+      const duration = 1400;
+      const step = (now: number) => {
+        if (cancelled) return;
+        const p = Math.min(1, (now - start) / duration);
+        // "instant": html đặt scroll-behavior: smooth, để mặc định thì mỗi khung lại tự trượt
+        window.scrollTo({ top: from + (to - from) * ease(p), behavior: "instant" });
+        if (p < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    }, Math.max(0, hint.at - S.timeline.complete));
+
+    return () => {
+      window.clearTimeout(timer);
+      stop();
+      for (const name of events) window.removeEventListener(name, stop);
+    };
+  }, [done]);
+
   // Tải video ngay khi khách chạm nút — còn ~8 giây trước khi cần tới nó
   useEffect(() => {
     if (openedAt === null) return;
