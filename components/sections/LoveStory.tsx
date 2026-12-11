@@ -1,10 +1,12 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 
 import { Divider } from "@/components/ui/Divider";
 import { Heading, Lead } from "@/components/ui/Heading";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { loveStory } from "@/content/client";
+import { element } from "@/lib/assets";
 
 /**
  * Chuyện tình — dòng thời gian dưới chùm đèn.
@@ -27,29 +29,67 @@ export function LoveStory() {
     <SectionWrapper section="loveStory" width="prose" labelledBy="love-story-title">
       {photo ? (
         /*
-          Ảnh tràn hết màn hình như thước phim cuối section: mép trên/dưới nhoè
-          và tan khi cuộn tới, cuộn qua — chùm đèn bay của nền vẫn lộ ra ở hai
-          đầu. Điện thoại: ảnh cao hơn khung và neo đáy, phần trời trống bị cắt
-          bớt. Màn rộng: ảnh dọc giữ nguyên tỉ lệ ở giữa, hai mép tan vào nền.
-          Tiêu đề nằm trên phần trời còn lại, có dải phủ tối cho dễ đọc.
+          Cảnh mở: khung kín màn hình được ghim trong lúc cuộn qua `.dissolve`.
+          Motion cuộn --dissolve 0 → 1, CSS chia pha: ảnh hiện → ảnh tan → đèn
+          bay lên → tagline hiện đúng chỗ ảnh vừa tan (xem `.dissolve` trong
+          globals.css). Điện thoại: ảnh cao hơn khung, neo đáy. Màn rộng: ảnh
+          dọc ở giữa, hai mép tan vào trời.
         */
-        <figure data-film className="film">
-          {/* Khung trong suốt: màn rộng chỉ có cột ảnh dọc ở giữa, hai bên lộ trời và đèn */}
-          <div className="film-frame bg-transparent">
-            <div className="absolute bottom-0 left-1/2 h-[110%] w-full -translate-x-1/2 sm:aspect-[3/4] sm:h-full sm:w-auto sm:max-w-full sm:mask-x-from-80% sm:mask-x-to-100%">
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                sizes="(max-width: 40rem) 100vw, 75svh"
-                className="object-cover"
-                style={photo.focus ? { objectPosition: photo.focus } : undefined}
-              />
+        <figure data-dissolve className="dissolve">
+          <div className="dissolve-stage">
+            <div className="dissolve-photo">
+              <div className="absolute bottom-0 left-1/2 h-[110%] w-full -translate-x-1/2 mask-y-from-82% mask-y-to-100% sm:aspect-[3/4] sm:h-full sm:w-auto sm:max-w-full sm:mask-x-from-80% sm:mask-x-to-100%">
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="(max-width: 40rem) 100vw, 75svh"
+                  className="object-cover"
+                  style={photo.focus ? { objectPosition: photo.focus } : undefined}
+                />
+              </div>
             </div>
-            <div className="film-veil" aria-hidden />
-            <div aria-hidden className="absolute inset-0 bg-linear-to-b from-night/85 via-night/45 via-30% to-transparent to-50%" />
-            <figcaption className="absolute inset-x-0 top-0 px-gutter pt-section text-center">
-              <Heading level="h2" id="love-story-title" className="mx-auto max-w-prose text-balance text-ivory">
+
+            {/* Đèn bay lên: một cột giữa màn, rộng bằng khối chữ */}
+            <div aria-hidden className="absolute inset-y-0 left-1/2 w-full max-w-prose -translate-x-1/2">
+              {photo.lanterns?.map((l, i) => {
+                const art = element(l.name);
+                if (!art?.width || !art.height) return null;
+                return (
+                  <div
+                    key={i}
+                    className="dissolve-lantern"
+                    style={
+                      {
+                        "--x": l.x,
+                        "--w": l.w,
+                        "--from": l.from,
+                        "--to": l.to,
+                        "--delay": l.delay,
+                      } as CSSProperties
+                    }
+                  >
+                    <Image
+                      src={art.src}
+                      alt=""
+                      width={art.width}
+                      height={art.height}
+                      sizes="(max-width: 40rem) 30vw, 12rem"
+                      className="animate-lantern-sway h-auto w-full"
+                      style={{ animationDelay: `${-i * 1.7}s` }}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+
+            <figcaption className="dissolve-caption px-gutter">
+              <Heading
+                level="h2"
+                variant="heading"
+                id="love-story-title"
+                className="mx-auto max-w-prose whitespace-pre-line text-balance text-tone-accent"
+              >
                 {loveStory.title}
               </Heading>
             </figcaption>

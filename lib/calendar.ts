@@ -11,7 +11,7 @@ export function googleCalendarUrl(): string {
     action: "TEMPLATE",
     text: `Lễ cưới ${couple.groom} & ${couple.bride}`,
     dates: `${stamp(ceremony.startISO)}/${stamp(ceremony.endISO)}`,
-    details: `${venue.name} — ${venue.hall}`,
+    details: [venue.name, venue.hall].filter(Boolean).join(" — "),
     location: `${venue.name}, ${venue.address}`,
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;

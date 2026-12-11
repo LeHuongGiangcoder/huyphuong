@@ -61,7 +61,7 @@ export function WeddingInfo() {
           <Heading level="h3">
             {venue.name}
           </Heading>
-          <Subtitle>{venue.hall}</Subtitle>
+          {venue.hall ? <Subtitle>{venue.hall}</Subtitle> : null}
           <Caption>{venue.address}</Caption>
           <div className="mt-stack flex flex-wrap justify-center gap-tight">
             <ButtonLink

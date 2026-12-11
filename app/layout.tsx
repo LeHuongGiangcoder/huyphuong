@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <style>{themeCssVars()}</style>
         {/* JS tắt thì không ai làm chúng hiện — trả lại opacity ngay */}
         <noscript>
-          <style>{`[data-reveal]{opacity:1 !important}`}</style>
+          <style>{`[data-reveal]{opacity:1 !important}.dissolve{--dissolve:1}`}</style>
         </noscript>
       </head>
       <body suppressHydrationWarning>{children}</body>

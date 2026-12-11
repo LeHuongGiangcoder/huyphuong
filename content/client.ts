@@ -225,21 +225,21 @@ export const families = [
 
 export const ceremony = {
   /** Giờ khai tiệc. Lịch, đồng hồ đếm ngược và link Google Calendar đều tính từ đây. */
-  startISO: "2026-12-20T17:00:00+07:00",
+  startISO: "2026-12-24T18:00:00+07:00",
   /** Giờ tan tiệc — chỉ dùng cho link thêm vào lịch. */
-  endISO: "2026-12-20T21:30:00+07:00",
-  weekday: "Chủ Nhật",
-  dateShort: "20.12.2026",
-  timeLabel: "17:00",
+  endISO: "2026-12-24T21:30:00+07:00",
+  weekday: "Thứ Năm",
+  dateShort: "24.12.2026",
+  timeLabel: "18:00",
   /** Ngày âm — gia đình tự đọc, không tính tự động. */
-  lunar: "Tức ngày 12 tháng 11 năm Bính Ngọ",
+  lunar: "Tức ngày 16 tháng 11 năm Bính Ngọ",
 };
 
 export const venue = {
-  name: "Nhà hàng tiệc cưới The Garden",
-  /** Dòng nhỏ dưới tên địa điểm */
-  hall: "Lễ thành hôn & Tiệc cưới",
-  address: "123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh",
+  name: "Phòng Khánh Tiết – Trung tâm Hội nghị Quốc gia",
+  /** Dòng nhỏ dưới tên địa điểm. Để "" thì không hiện. */
+  hall: "",
+  address: "Cổng số 1, Đại lộ Thăng Long, Phường Từ Liêm, Thành phố Hà Nội",
   /** Link Maps của khách. Nên dùng link chia sẻ ghim sẵn, đừng để ?query= tự tìm. */
   mapUrl: "https://www.google.com/maps",
   mapLabel: "Xem bản đồ",
@@ -346,6 +346,20 @@ export const lanternFlight = {
  * Mỗi đèn trôi lên `travel` chiều cao tranh và dạt ngang `dx` bề rộng.
  * `amp`/`period`/`phase`: nhịp lơ lửng riêng (px, giây, rad).
  */
+export type SkyBridgeLantern = {
+  name: ElementName;
+  x: number;
+  y: number;
+  w: number;
+  travel: number;
+  dx: number;
+  amp: number;
+  period: number;
+  phase: number;
+  blur: number;
+  body: [number, number, number, number];
+};
+
 export const skyBridge = {
   upper: "weddingInfo",
   lower: "loveStory",
@@ -353,12 +367,16 @@ export const skyBridge = {
   lowerBackground: "sky-wishes-clean",
   halo: "lantern-halo",
   scroll: { start: 0.88, end: -0.1, smoothing: 350 },
-  lanterns: [
-    { name: "lantern-near", x: 0.73, y: 0.33, w: 0.24, travel: 0.34, dx: 0.14, amp: 5, period: 7.2, phase: 0, blur: 0.25, body: [216, 124, 1068, 1112] },
-    { name: "lantern-mid", x: 0.36, y: 0.42, w: 0.12, travel: 0.41, dx: -0.13, amp: 4, period: 9.6, phase: 1.7, blur: 0.35, body: [449, 374, 862, 836] },
-    { name: "lantern-far-a", x: 0.55, y: 0.52, w: 0.06, travel: 0.24, dx: 0.035, amp: 2, period: 12, phase: 3.6, blur: 0.55, body: [394, 331, 901, 873] },
-    { name: "lantern-far-b", x: 0.75, y: 0.6, w: 0.08, travel: 0.31, dx: 0.06, amp: 3, period: 10.8, phase: 2.8, blur: 0.45, body: [452, 360, 885, 843] },
-  ],
+  /*
+    Để trống: section dưới (loveStory) mở bằng cảnh ảnh tan có đèn riêng bay
+    lên sau khi ảnh tan, nên đèn ở đường nối không trôi lên đè ảnh nữa.
+    Bỏ `loveStory.photo` thì bật lại bốn đèn này:
+      { name: "lantern-near", x: 0.73, y: 0.33, w: 0.24, travel: 0.34, dx: 0.14, amp: 5, period: 7.2, phase: 0, blur: 0.25, body: [216, 124, 1068, 1112] },
+      { name: "lantern-mid", x: 0.36, y: 0.42, w: 0.12, travel: 0.41, dx: -0.13, amp: 4, period: 9.6, phase: 1.7, blur: 0.35, body: [449, 374, 862, 836] },
+      { name: "lantern-far-a", x: 0.55, y: 0.52, w: 0.06, travel: 0.24, dx: 0.035, amp: 2, period: 12, phase: 3.6, blur: 0.55, body: [394, 331, 901, 873] },
+      { name: "lantern-far-b", x: 0.75, y: 0.6, w: 0.08, travel: 0.31, dx: 0.06, amp: 3, period: 10.8, phase: 2.8, blur: 0.45, body: [452, 360, 885, 843] },
+  */
+  lanterns: [] as SkyBridgeLantern[],
 } satisfies {
   upper: SectionId;
   lower: SectionId;
@@ -366,19 +384,7 @@ export const skyBridge = {
   lowerBackground: BackgroundName;
   halo: ElementName | null;
   scroll: { start: number; end: number; smoothing: number };
-  lanterns: {
-    name: ElementName;
-    x: number;
-    y: number;
-    w: number;
-    travel: number;
-    dx: number;
-    amp: number;
-    period: number;
-    phase: number;
-    blur: number;
-    body: [number, number, number, number];
-  }[];
+  lanterns: SkyBridgeLantern[];
 };
 
 /**
@@ -535,16 +541,38 @@ export const hero = {
 /* -------------------------------------------------------------- LOVE STORY */
 
 export const loveStory = {
-  title: "Từ một lời ước hẹn được gửi lên bầu trời đến lời hứa gắn bó trọn đời",
+  /** Tagline mở chuyện tình. Xuống dòng bằng \n. */
+  title: "“TỪ MỘT ĐIỀU ƯỚC GỬI LÊN BẦU TRỜI\nĐẾN LỜI HẸN ƯỚC TRỌN ĐỜI”",
   /**
-   * Ảnh nền của tiêu đề, tràn hết màn hình như thước phim: tiêu đề nằm trên
-   * phần trời của ảnh. Chọn ảnh có khoảng trời tối ở phía trên. Bỏ `photo` là tiêu đề đứng một mình như cũ.
+   * Cảnh mở chuyện tình, ghim kín màn hình trong lúc cuộn: ảnh hiện trước,
+   * cuộn tiếp thì ảnh tan dần, đèn trời bay lên và tagline (`title`) hiện ra
+   * đúng chỗ ảnh vừa tan — chữ không bao giờ nằm đè lên ảnh.
+   * Bỏ `photo` là tiêu đề đứng một mình như cũ.
+   *
+   * `lanterns`: đèn bay lên trong cảnh. Toạ độ là phần của khung (một cột
+   * giữa màn, rộng bằng khối chữ): `x` tâm ngang, `w` bề rộng, `from` → `to`
+   * là mép trên của đèn lúc xuất phát (dưới màn hình, > 1) và lúc dừng.
+   * `delay` (0–0.5) là lúc đèn cất cánh trên tiến trình cuộn của cảnh.
    */
   photo: {
     src: "/images/love-story.jpg",
     alt: "Huy hôn má Phương, Phương cầm giấy chứng nhận kết hôn, sau lưng là pháo hoa trên thành phố",
     focus: "50% 70%",
-  } as { src: string; alt: string; focus?: string } | undefined,
+    lanterns: [
+      { name: "lantern-near", x: 0.78, w: 0.46, from: 1.05, to: 0.02, delay: 0.14 },
+      { name: "lantern-mid", x: 0.2, w: 0.34, from: 1.2, to: 0.1, delay: 0.22 },
+      { name: "lantern-far-a", x: 0.5, w: 0.18, from: 1.35, to: 0.0, delay: 0.3 },
+      { name: "lantern-far-b", x: 0.3, w: 0.2, from: 1.25, to: 0.7, delay: 0.38 },
+      { name: "lantern-mid", x: 0.74, w: 0.26, from: 1.15, to: 0.66, delay: 0.44 },
+    ],
+  } as
+    | {
+        src: string;
+        alt: string;
+        focus?: string;
+        lanterns?: { name: ElementName; x: number; w: number; from: number; to: number; delay: number }[];
+      }
+    | undefined,
   /**
    * Mỗi chương là một mốc trên dòng thời gian: ngày → tên mốc → đoạn kể.
    */
@@ -628,7 +656,7 @@ export const gallery = {
 /* ------------------------------------------------------------ WEDDING INFO */
 
 export const weddingInfo = {
-  title: "Ngày Trọng Đại",
+  title: "Bữa tiệc ấm cúng mừng hạnh phúc",
   /** Đi sau giờ trên thiệp: "17:00 · Đón khách" */
   timeCaption: "Đón khách",
   venueLabel: "Địa điểm",

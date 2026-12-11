@@ -29,6 +29,8 @@ export const OPEN_EVENT = "glow:open";
  *                        và nhoè lại khi cuộn qua; tự phát khi tới, rời khung thì dừng;
  *                        phát xong thì `[data-film]` nhận `is-ended` — dòng
  *                        chữ hiện lên (globals.css). Chạm để xem lại.
+ *   [data-dissolve]      cảnh ghim kín màn hình: cuộn --dissolve 0 → 1, CSS
+ *                        chia pha ảnh tan → đèn bay → chữ hiện (globals.css)
  *
  * Section chỉ cần gắn attribute, không section nào tự gọi GSAP — nhờ vậy
  * chúng vẫn là server component và không có hai hệ animation chạy song song.
@@ -47,7 +49,12 @@ export function Motion() {
       const filmCleanups = Array.from(document.querySelectorAll<HTMLElement>("[data-film]"), (node) =>
         film(node, false),
       );
-      return () => filmCleanups.forEach((fn) => fn());
+      // Cảnh tan vẫn theo cuộn (chỉ là mờ dần), CSS đã bỏ phần trôi và phóng
+      const dissolves = Array.from(document.querySelectorAll<HTMLElement>("[data-dissolve]"), dissolve);
+      return () => {
+        filmCleanups.forEach((fn) => fn());
+        dissolves.flat().forEach((tween) => tween.scrollTrigger?.kill());
+      };
     }
 
     const flights = gsap.utils.toArray<HTMLElement>("[data-flight]");
@@ -104,6 +111,8 @@ export function Motion() {
         cleanups.push(film(node, true));
       }
 
+      for (const node of gsap.utils.toArray<HTMLElement>("[data-dissolve]")) dissolve(node);
+
       for (const node of gsap.utils.toArray<HTMLElement>("[data-parallax]")) {
         gsap.to(node, {
           yPercent: -Number(node.dataset.parallax),
@@ -150,6 +159,33 @@ export function Motion() {
   }, []);
 
   return null;
+}
+
+/**
+ * Cảnh tan: lúc trượt vào, --enter làm mép trên ảnh tan vào trời. Suốt quãng khung được ghim (đỉnh `.dissolve` chạm mép trên → đáy
+ * chạm mép dưới), --dissolve chạy 0 → 1 theo cuộn. Mọi pha nằm ở CSS.
+ */
+function dissolve(root: HTMLElement) {
+  // Trượt vào: mép trên ảnh tan dần nét lại cho tới khi khung chạm mép trên
+  const enter = gsap.fromTo(
+    root,
+    { "--enter": 0 },
+    {
+      "--enter": 1,
+      ease: "none",
+      scrollTrigger: { trigger: root, start: "top bottom", end: "top top", scrub: true },
+    },
+  );
+  const scrub = gsap.fromTo(
+    root,
+    { "--dissolve": 0 },
+    {
+      "--dissolve": 1,
+      ease: "none",
+      scrollTrigger: { trigger: root, start: "top top", end: "bottom bottom", scrub: 0.6 },
+    },
+  );
+  return [enter, scrub];
 }
 
 /**
