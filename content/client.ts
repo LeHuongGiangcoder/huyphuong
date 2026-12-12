@@ -593,9 +593,11 @@ export const loveStory = {
   chapters: [] as { date: string; title: string; body: string }[],
   /**
    * Thước phim khép lại dòng thời gian. Cuộn qua mốc cuối thì video mở ra kín
-   * màn hình và tự phát (tắt tiếng — nhạc nền vẫn chạy); phát xong chạm vào để
-   * xem lại. Có `tagline` thì khung hình cuối tối xuống và dòng đó hiện lên. Cuộn tiếp thì
-   * mép video nhoè dần và tan xuống album.
+   * màn hình và tự phát (tắt tiếng — nhạc nền vẫn chạy). Cuộn tiếp thì mép video
+   * nhoè dần và tan xuống album.
+   * `loop: true` là phát lặp mãi; file nên có giây cuối tan vào khung đầu để
+   * chỗ nối không giật. Không `loop` thì phát một lần, chạm vào để xem lại, và
+   * nếu có `tagline` thì khung hình cuối tối xuống cho dòng đó hiện lên.
    * Bỏ cả khối `film` là section quay về chỉ có dòng thời gian.
    *
    * File gốc quay điện thoại rất nặng — xuất lại bằng ffmpeg trước khi đặt vào:
@@ -606,7 +608,8 @@ export const loveStory = {
     src: "/videos/couple-film.mp4",
     poster: "/videos/couple-film.jpg",
     label: "Video Huy và Phương thả đèn trời ở Chiang Mai",
-  } as { src: string; poster: string; label: string; tagline?: string } | undefined,
+    loop: true,
+  } as { src: string; poster: string; label: string; loop?: boolean; tagline?: string } | undefined,
 };
 
 /* ---------------------------------------------------------------- GALLERY */
@@ -648,6 +651,11 @@ export const gallery = {
     { src: "/images/gallery-13.jpg", alt: "Trên sân thượng giữa lòng thành phố" },
     { src: "/images/gallery-14.jpg", alt: "Nâng ly bên chiếc hộp nhẫn" },
     { src: "/images/gallery-15.jpg", alt: "Nụ hôn ngày tốt nghiệp", shape: "square", focus: "52% 30%" },
+    { src: "/images/gallery-16.jpg", alt: "Nắm tay qua đường dưới hàng cây nở trắng, Hàn Quốc" },
+    { src: "/images/gallery-17.jpg", alt: "Nụ hôn bên bức tường áp phích xưa, Bangkok" },
+    { src: "/images/gallery-18.jpg", alt: "Nắm tay trên bến cảng Amalfi, Ý", shape: "square", focus: "45% 50%" },
+    { src: "/images/gallery-19.jpg", alt: "Trước quả địa cầu Universal Studios, Singapore", focus: "50% 85%" },
+    { src: "/images/gallery-20.jpg", alt: "Cùng cười trên băng ghế gỗ", shape: "square", focus: "44% 50%" },
   ] satisfies GalleryShot[],
 };
 
@@ -757,6 +765,17 @@ export const thankYou = {
     "Sự hiện diện của quý khách là món quà ý nghĩa hơn mọi lời nói.",
   ],
   signature: "Quý Huy & Hà Phương",
+  /**
+   * Ảnh khép lại trang, nằm dưới lời cảm ơn: đỉnh ảnh tan vào trời đèn phía
+   * trên, đáy chạm cuối trang. Nên là ảnh dọc có khoảng trời ở nửa trên.
+   * Bỏ `photo` là màn cuối chỉ còn chữ trên trời đèn.
+   */
+  photo: {
+    src: "/images/thank-you.jpg",
+    alt: "Huy và Phương ngước nhìn pháo hoa và đèn trời ở Chiang Mai",
+    width: 900,
+    height: 1600,
+  } as { src: string; alt: string; width: number; height: number } | undefined,
 };
 
 /* ------------------------------------------------------------------ NHẠC */

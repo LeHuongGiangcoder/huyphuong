@@ -135,6 +135,7 @@ export function LoveStory() {
               poster={film.poster}
               aria-label={film.label}
               muted
+              loop={film.loop}
               playsInline
               preload="none"
               className="absolute inset-0 h-full w-full object-cover"
