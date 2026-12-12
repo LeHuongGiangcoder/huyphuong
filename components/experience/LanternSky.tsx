@@ -108,6 +108,7 @@ export function LanternSky() {
     const pausedAtOpen = pausedSoFar();
     let width = 0;
     let height = 0;
+    let dpr = 1;
     let frame = 0;
     let visible = true;
     let alive = true;
@@ -126,12 +127,11 @@ export function LanternSky() {
 
     const layout = () => {
       const box = root.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = box.width;
       height = box.height;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       // Đỉnh tháp lúc chưa zoom (offset* không bị transform ảnh hưởng)
       const tipX = temple.offsetLeft + temple.offsetWidth * S.templeTip.x;
@@ -303,7 +303,12 @@ export function LanternSky() {
       temple.style.filter = `brightness(${0.72 + 0.18 * lit})`;
       horizon.style.opacity = String(lit);
 
-      ctx.clearRect(0, 0, width, height);
+      // Đặt lại hệ toạ độ MỖI khung hình: iPhone thiếu bộ nhớ hoặc chuyển app có
+      // thể thu hồi canvas rồi trả lại với transform mặc định — chỉ đặt một lần
+      // ở layout() thì cảnh co còn một nửa và đèn kéo vệt vì không xoá hết canvas
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (t < 0) return;
 
       const s = Math.sqrt((width * height) / (DESIGN_W * DESIGN_H));
