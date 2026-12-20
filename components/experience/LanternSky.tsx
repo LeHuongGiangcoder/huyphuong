@@ -177,13 +177,21 @@ export function LanternSky() {
       const settled = t > T.arcStart + T.arcDuration;
       const shimmer = 0.82 + Math.sin(now / 900) * 0.12;
 
+      // Hai chân vòm tan dần — trên màn rộng chùa không đủ cao để che chúng
+      const fadeFeet = (rgb: string, alpha: number) => {
+        const g = ctx.createLinearGradient(0, cy, 0, cy + r * 0.24);
+        g.addColorStop(0, `rgba(${rgb}, ${alpha})`);
+        g.addColorStop(1, `rgba(${rgb}, 0)`);
+        return g;
+      };
+
       ctx.save();
       ctx.lineCap = "round";
       ctx.shadowColor = "rgba(247, 187, 105, 0.9)";
 
       // Quầng mềm bên ngoài, cho vòm có cảm giác phát sáng chứ không phải nét vẽ
       ctx.shadowBlur = 0;
-      ctx.strokeStyle = `rgba(247, 187, 105, ${settled ? 0.22 * shimmer : 0.26})`;
+      ctx.strokeStyle = fadeFeet("247, 187, 105", settled ? 0.22 * shimmer : 0.26);
       ctx.lineWidth = Math.max(8, 22 * k);
       ctx.beginPath();
       ctx.arc(cx, cy, r, from, head);
@@ -191,7 +199,7 @@ export function LanternSky() {
 
       // Vệt sáng còn lại sau đầu sao
       ctx.shadowBlur = 14 * k * 2;
-      ctx.strokeStyle = `rgba(255, 236, 200, ${settled ? shimmer : 0.85})`;
+      ctx.strokeStyle = fadeFeet("255, 236, 200", settled ? shimmer : 0.85);
       ctx.lineWidth = Math.max(1.4, 3 * k);
       ctx.beginPath();
       ctx.arc(cx, cy, r, from, head);
@@ -291,7 +299,7 @@ export function LanternSky() {
       const seconds = (now - mountedAt) / 1000;
 
       // Camera
-      const cam = t < 0 ? 0 : easeInOut((t - T.cameraStart) / T.cameraDuration);
+      const cam = t < 0 ? 0 : ease((t - T.cameraStart) / T.cameraDuration);
       const zoom = 1 + (geo.zoom - 1) * cam;
       const transform = `scale(${zoom})`;
       sky.style.transform = transform;
@@ -370,20 +378,25 @@ export function LanternSky() {
           thì màn hình chỉ còn thấy phần dưới, đúng vùng tranh ngả hồng) — sắc tím
           hồng chỉ còn ở dải chân trời sau chùa, ở cả lúc đèn bay lẫn lúc hero */}
       <div className="sky-shade-top absolute inset-0" />
-      <canvas ref={canvasRef} className="absolute inset-0 size-full" />
-      <div ref={templeLayerRef} className="absolute inset-0 will-change-transform">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          ref={templeRef}
-          src={S.assets.temple}
-          alt=""
-          /* Căn giữa bằng calc chứ không translate: layout() đọc offsetLeft để tìm đỉnh tháp */
-          className="fade-bottom absolute -bottom-[0.7%] left-[calc(50%-min(55%,55svh))] w-[min(110%,110svh)] opacity-0"
-        />
-      </div>
-      {/* Đáy cảnh tan vào màu dải trời ở đường nối (--sky-bottom) — cuộn xuống
-          không thấy đường cắt giữa trời tím của hero và section sau */}
+      {/* Đáy TRỜI tan vào màu dải trời ở đường nối (--sky-bottom), không để lộ
+          đường cắt với section sau. Nằm dưới đèn và chùa: phủ lên trên thì
+          tranh chùa bị xỉn. */}
       <div className="dissolve-bottom absolute inset-x-0 bottom-0 h-[38%]" />
+      <canvas ref={canvasRef} className="fade-bottom-edge absolute inset-0 size-full" />
+      {/* Mép tan đặt ở khung ĐỨNG YÊN chứ không ở ảnh: camera phóng ảnh lên thì
+          dải tan vẫn nằm gọn sát đáy màn hình, phần chùa phía trên giữ nguyên màu */}
+      <div className="fade-bottom-edge absolute inset-0">
+        <div ref={templeLayerRef} className="absolute inset-0 will-change-transform">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            ref={templeRef}
+            src={S.assets.temple}
+            alt=""
+            /* Căn giữa bằng calc chứ không translate: layout() đọc offsetLeft để tìm đỉnh tháp */
+            className="absolute -bottom-[0.7%] left-[calc(50%-min(55%,55svh))] w-[min(110%,110svh)] opacity-0"
+          />
+        </div>
+      </div>
     </div>
   );
 }

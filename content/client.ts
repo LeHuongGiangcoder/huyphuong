@@ -489,24 +489,17 @@ export const lanternScene = {
     /** Đèn lớn bắt đầu bay lên */
     release: 2000,
     flightDuration: 3900,
-    /** Camera tiến lại gần tháp */
-    cameraStart: 4500,
-    cameraDuration: 3200,
+    /** Camera tiến lại gần tháp — bắt đầu từ lúc đèn lớn còn đang bay, đi chậm */
+    cameraStart: 3400,
+    cameraDuration: 5400,
     /** Vòm sáng chạy theo hình bán nguyệt qua đỉnh tháp */
-    arcStart: 6900,
+    arcStart: 7200,
     arcDuration: 2000,
     /** Tên cô dâu chú rể hiện trên tháp */
     hero: 8400,
     /** Màn mở thiệp gỡ hẳn, trang mở khoá cuộn */
     complete: 9600,
   },
-  /**
-   * Hiện đủ rồi thì trang tự cuộn xuống một chút — gợi ý cho khách biết bên
-   * dưới còn thiệp. `at` (ms, tính từ cú chạm) trùng lúc vào lời; `distance`
-   * là phần chiều cao màn hình. Khách đã tự cuộn thì không cuộn hộ.
-   * Để `null` thì tắt.
-   */
-  scrollHint: { at: 10500, distance: 0.22 } as { at: number; distance: number } | null,
   /**
    * Video chen giữa màn mở thiệp và hero — xem `coupleVideoInterlude` ngay
    * dưới. Đang TẮT: null = không có video. Bật lại: `interlude: coupleVideoInterlude`.

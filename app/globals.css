@@ -581,6 +581,12 @@ body[data-locked="true"] {
     mask-image: linear-gradient(#000 0 72%, transparent 100%);
   }
 
+  /* Chỉ tan một dải hẹp sát đáy khung — tan bằng độ trong, không phủ màu */
+  .fade-bottom-edge {
+    -webkit-mask-image: linear-gradient(#000 84%, rgb(0 0 0 / 0.5) 93%, transparent 99%);
+    mask-image: linear-gradient(#000 84%, rgb(0 0 0 / 0.5) 93%, transparent 99%);
+  }
+
   /* Video ngang đặt trong khung dọc: mép trên dưới tan vào nền.
      Chỉ khi máy cầm dọc — nằm ngang thì video phủ kín, không cần tan mép. */
   @media (orientation: portrait) {
