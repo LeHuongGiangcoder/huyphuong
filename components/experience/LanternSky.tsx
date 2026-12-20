@@ -369,19 +369,20 @@ export function LanternSky() {
 
   return (
     <div ref={rootRef} aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      <div ref={skyRef} className="absolute inset-0 will-change-transform">
-        {/* eslint-disable-next-line @next/next/no-img-element -- ảnh nền đã tối ưu sẵn ở 1080×1920 */}
-        <img src={S.assets.sky} alt="" className="sky-grade-night absolute inset-0 size-full object-cover" />
-        <div ref={horizonRef} className="night-horizon absolute -inset-x-[20%] top-[64%] -bottom-[20%] opacity-0" />
+      {/* Đáy TRỜI tan hết trước khi chạm mép section, lộ dải trời chung phía sau.
+          Tan bằng mask chứ không phủ màu lên: phủ thì ở màn hình tỉ lệ lẻ, tranh
+          rò ra một đường kẻ 1px đúng chỗ nối với section sau. */}
+      <div className="fade-sky-bottom absolute inset-0">
+        <div ref={skyRef} className="absolute inset-0 will-change-transform">
+          {/* eslint-disable-next-line @next/next/no-img-element -- ảnh nền đã tối ưu sẵn ở 1080×1920 */}
+          <img src={S.assets.sky} alt="" className="sky-grade-night absolute inset-0 size-full object-cover" />
+          <div ref={horizonRef} className="night-horizon absolute -inset-x-[20%] top-[64%] -bottom-[20%] opacity-0" />
+        </div>
+        {/* Màn đêm phủ nửa trên KHUNG NHÌN (không theo tranh: camera phóng vào chùa
+            thì màn hình chỉ còn thấy phần dưới, đúng vùng tranh ngả hồng) — sắc tím
+            hồng chỉ còn ở dải chân trời sau chùa, ở cả lúc đèn bay lẫn lúc hero */}
+        <div className="sky-shade-top absolute inset-0" />
       </div>
-      {/* Màn đêm phủ nửa trên KHUNG NHÌN (không theo tranh: camera phóng vào chùa
-          thì màn hình chỉ còn thấy phần dưới, đúng vùng tranh ngả hồng) — sắc tím
-          hồng chỉ còn ở dải chân trời sau chùa, ở cả lúc đèn bay lẫn lúc hero */}
-      <div className="sky-shade-top absolute inset-0" />
-      {/* Đáy TRỜI tan vào màu dải trời ở đường nối (--sky-bottom), không để lộ
-          đường cắt với section sau. Nằm dưới đèn và chùa: phủ lên trên thì
-          tranh chùa bị xỉn. */}
-      <div className="dissolve-bottom absolute inset-x-0 bottom-0 h-[38%]" />
       <canvas ref={canvasRef} className="fade-bottom-edge absolute inset-0 size-full" />
       {/* Mép tan đặt ở khung ĐỨNG YÊN chứ không ở ảnh: camera phóng ảnh lên thì
           dải tan vẫn nằm gọn sát đáy màn hình, phần chùa phía trên giữ nguyên màu */}
